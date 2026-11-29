@@ -1,8 +1,8 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { PracticeConfig, SiteSettings } from "@/types/portfolio";
 
 interface GateModalProps {
@@ -12,8 +12,27 @@ interface GateModalProps {
   settings: SiteSettings;
 }
 
-export function GateModal({ isOpen, onSelectPractice, practices, settings }: GateModalProps) {
+const DEFAULT_HOVER_BG: Record<string, string> = {
+  mg: "#C6D0EB",
+  ai: "#DBC7C9",
+  ve: "#C6DAD1",
+};
+
+export function GateModal({
+  isOpen,
+  onSelectPractice,
+  practices,
+  settings,
+}: GateModalProps) {
+  const [hoveredKey, setHoveredKey] = useState<string | null>(null);
+
   if (!isOpen) return null;
+
+  const hoveredPractice = practices.find((p) => p.key === hoveredKey) || null;
+  const activeBg = hoveredPractice
+    ? hoveredPractice.hoverBg || DEFAULT_HOVER_BG[hoveredPractice.key] || "#D5D9E6"
+    : "#E1DDD3";
+  const shapeAccent = hoveredPractice ? hoveredPractice.accent : "#141311";
 
   return (
     <AnimatePresence>
@@ -21,96 +40,250 @@ export function GateModal({ isOpen, onSelectPractice, practices, settings }: Gat
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="fixed inset-0 z-[100] flex flex-col justify-between bg-paper p-6 md:p-12 overflow-y-auto"
+        style={{ backgroundColor: activeBg }}
+        className="fixed inset-0 z-[100] flex flex-col justify-between overflow-y-auto overflow-x-hidden transition-colors duration-500 ease-out"
       >
-        {/* Header / Eyebrow */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between border-b border-rule pb-6 gap-4">
-          <div className="flex items-center gap-3">
-            <span className="inline-block px-3 py-1 bg-ink text-paper text-xs uppercase tracking-widest font-mono font-medium rounded-full">
-              {settings.gateBadge || "Portfolio"}
-            </span>
-            <span className="font-mono text-xs text-ink-muted tracking-tight">
-              {settings.gateEyebrow || "Creative Portfolio · Global"}
-            </span>
+        {/* Decorative Geometric Background Shapes (morph color on option hover) */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+          {/* Top-left vertical accent bar passing across top rule */}
+          <div
+            className="absolute left-[3%] top-0 w-10 sm:w-14 h-36 sm:h-48 transition-all duration-500"
+            style={{
+              backgroundColor: shapeAccent,
+              opacity: hoveredPractice ? 0.52 : 0.14,
+            }}
+          />
+
+          {/* Top-left-center small tilted dark shard triangle */}
+          <svg
+            className="absolute left-[18.5%] -top-1 w-8 h-8 transition-all duration-500"
+            viewBox="0 0 40 40"
+          >
+            <polygon
+              points="4,0 38,6 16,32"
+              fill={hoveredPractice ? hoveredPractice.accentDeep || shapeAccent : "#141311"}
+              opacity={hoveredPractice ? 0.45 : 0.35}
+            />
+          </svg>
+
+          {/* Top-center directional arrow */}
+          <svg
+            className="hidden sm:block absolute top-[20px] left-1/2 -translate-x-1/2 w-28 h-6 transition-all duration-500"
+            viewBox="0 0 120 24"
+            fill="none"
+          >
+            <line
+              x1="4"
+              y1="12"
+              x2="110"
+              y2="12"
+              stroke={shapeAccent}
+              strokeWidth="1.4"
+              opacity={hoveredPractice ? 0.55 : 0.15}
+            />
+            <polyline
+              points="100,6 112,12 100,18"
+              stroke={shapeAccent}
+              strokeWidth="1.4"
+              fill="none"
+              opacity={hoveredPractice ? 0.55 : 0.15}
+            />
+          </svg>
+
+          {/* Top-right large triangle */}
+          <svg
+            className="absolute right-[7%] top-[10%] w-20 h-20 sm:w-28 sm:h-28 transition-all duration-500"
+            viewBox="0 0 100 100"
+          >
+            <polygon
+              points="46,8 92,88 8,86"
+              fill={shapeAccent}
+              opacity={hoveredPractice ? 0.55 : 0.15}
+            />
+          </svg>
+
+          {/* Left dot matrix pattern */}
+          <div
+            className="hidden sm:grid absolute left-0 top-[29%] grid-cols-12 gap-2.5 p-2 transition-opacity duration-500"
+            style={{ opacity: hoveredPractice ? 0.35 : 0.18 }}
+          >
+            {Array.from({ length: 72 }).map((_, i) => (
+              <span
+                key={i}
+                className="w-[2.5px] h-[2.5px] rounded-full transition-colors duration-500"
+                style={{ backgroundColor: shapeAccent }}
+              />
+            ))}
           </div>
-          <div className="font-mono text-xs text-ink-faint">
-            {settings.location}
+
+          {/* Right dot matrix pattern + play triangle */}
+          <div className="hidden sm:block absolute right-[2%] top-[52%]">
+            <svg
+              className="w-3.5 h-3.5 -ml-2 mb-1 transition-all duration-500"
+              viewBox="0 0 16 16"
+            >
+              <polygon
+                points="2,2 14,8 2,14"
+                fill={shapeAccent}
+                opacity={hoveredPractice ? 0.8 : 0.25}
+              />
+            </svg>
+            <div
+              className="grid grid-cols-6 gap-2.5 transition-opacity duration-500"
+              style={{ opacity: hoveredPractice ? 0.38 : 0.2 }}
+            >
+              {Array.from({ length: 60 }).map((_, i) => (
+                <span
+                  key={i}
+                  className="w-[2.5px] h-[2.5px] rounded-full transition-colors duration-500"
+                  style={{ backgroundColor: shapeAccent }}
+                />
+              ))}
+            </div>
           </div>
+
+          {/* Bottom-left circle overlapping divider above option 01 */}
+          <div
+            className="absolute left-[3.5%] bottom-[132px] md:bottom-[152px] w-16 h-16 rounded-full transition-all duration-500"
+            style={{
+              backgroundColor: shapeAccent,
+              opacity: hoveredPractice ? 0.42 : 0.14,
+            }}
+          />
+
+          {/* Bottom-right soft circle accent */}
+          <div
+            className="absolute -right-6 bottom-0 w-24 h-24 rounded-full transition-all duration-500"
+            style={{
+              backgroundColor: shapeAccent,
+              opacity: hoveredPractice ? 0.22 : 0.12,
+            }}
+          />
         </div>
 
-        {/* Central Gate Message */}
-        <div className="my-auto py-12 max-w-5xl mx-auto w-full">
-          <div className="mb-4">
-            <h1 className="font-display text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold tracking-tight leading-[0.95]">
+        {/* Top Header Bar */}
+        <header className="relative z-20 flex items-center justify-between px-6 sm:px-10 h-14 sm:h-16 border-b border-rule shrink-0">
+          <div className="font-display text-base sm:text-lg font-bold tracking-tight text-ink">
+            {settings.ownerName || settings.siteName}
+          </div>
+          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-ink-muted">
+            {settings.gateBadge || "Portfolio"}
+          </div>
+        </header>
+
+        {/* Main Hero Split Area */}
+        <div className="relative flex-1 flex items-center w-full max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-20 py-10 sm:py-12 min-h-[360px]">
+          {/* Left Editorial Headline Block */}
+          <div className="relative z-20 max-w-2xl">
+            <div className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.2em] text-ink-muted mb-5">
+              {settings.gateEyebrow}
+            </div>
+
+            <h1 className="font-display text-5xl sm:text-7xl lg:text-[5.25rem] font-extrabold tracking-[-0.03em] leading-[0.94] text-ink">
               {settings.gateHeadline?.map((segment, idx) => (
                 <span
                   key={idx}
-                  className={segment.accent ? "text-accent underline decoration-accent/40" : "text-ink"}
+                  className="block"
+                  style={
+                    segment.accent && hoveredPractice
+                      ? { color: hoveredPractice.accent }
+                      : undefined
+                  }
                 >
-                  {segment.text}{" "}
+                  {segment.text}
                 </span>
               ))}
             </h1>
+
+            <p className="font-body text-base sm:text-lg text-ink-muted max-w-md mt-6 leading-relaxed">
+              {settings.gateLede ||
+                "Pick a practice and the site cuts to it. Different work, different numbers."}
+            </p>
           </div>
-          <p className="font-body text-lg sm:text-2xl text-ink-muted max-w-2xl font-normal leading-relaxed mt-4">
-            {settings.gateLede || "Pick a practice and the portfolio cuts to it. Different work, different numbers."}
-          </p>
 
-          {/* Dual Practice Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12">
-            {practices.map((practice, idx) => (
-              <motion.button
+          {/* Right Side-Profile Editorial Portrait */}
+          {settings.gateImage?.url && (
+            <div className="pointer-events-none hidden md:flex items-end justify-end absolute right-[6%] lg:right-[14%] bottom-[-110px] lg:bottom-[-130px] h-[95%] lg:h-[108%] z-10">
+              <img
+                src={settings.gateImage.url}
+                alt={settings.gateImage.alt || settings.ownerName}
+                className="h-full w-auto object-contain object-bottom mix-blend-multiply contrast-110 opacity-95 select-none"
+                style={{
+                  objectPosition: settings.gateImage.position || "50% 20%",
+                }}
+              />
+            </div>
+          )}
+        </div>
+
+        {/* Bottom Docked 3-Option Selection Strip */}
+        <div
+          className={`relative z-30 w-full border-t border-rule grid grid-cols-1 ${
+            practices.length === 3
+              ? "md:grid-cols-3"
+              : practices.length === 2
+              ? "md:grid-cols-2"
+              : "md:grid-cols-1"
+          } divide-y md:divide-y-0 md:divide-x divide-rule shrink-0`}
+        >
+          {practices.map((practice, idx) => {
+            const isHovered = hoveredKey === practice.key;
+            return (
+              <button
                 key={practice.key}
-                whileHover={{ scale: 1.015, y: -4 }}
-                whileTap={{ scale: 0.99 }}
+                type="button"
+                onMouseEnter={() => setHoveredKey(practice.key)}
+                onMouseLeave={() => setHoveredKey(null)}
+                onFocus={() => setHoveredKey(practice.key)}
+                onBlur={() => setHoveredKey(null)}
                 onClick={() => onSelectPractice(practice.key)}
-                className="group relative flex flex-col justify-between p-8 rounded-2xl border border-rule bg-paper/60 backdrop-blur-sm hover:border-ink hover:shadow-2xl transition-all duration-300 text-left overflow-hidden"
+                style={{
+                  backgroundColor: isHovered ? practice.accent : "transparent",
+                }}
+                className="group relative flex items-center justify-between gap-4 px-6 sm:px-8 lg:px-10 py-7 sm:py-9 text-left transition-colors duration-300 ease-out focus:outline-none"
               >
-                {/* Accent top stripe */}
-                <div
-                  className="absolute top-0 left-0 right-0 h-2 transition-transform duration-300 group-hover:scale-y-125"
-                  style={{ backgroundColor: practice.accent }}
-                />
-
-                <div>
-                  <div className="flex items-center justify-between mb-8">
+                <div className="min-w-0 pr-2">
+                  <div className="flex items-baseline gap-2.5 mb-2">
                     <span
-                      className="font-mono text-2xl font-bold tracking-tight"
-                      style={{ color: practice.accent }}
+                      className={`font-mono text-[11px] font-semibold transition-colors duration-300 ${
+                        isHovered ? "text-white/75" : ""
+                      }`}
+                      style={!isHovered ? { color: practice.accent } : undefined}
                     >
                       {practice.gateNumber || `0${idx + 1}`}
                     </span>
-                    <span
-                      className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-rule group-hover:border-ink group-hover:bg-ink group-hover:text-paper transition-all duration-300"
+
+                    <h2
+                      className={`font-display text-2xl sm:text-3xl font-extrabold tracking-tight transition-colors duration-300 ${
+                        isHovered ? "text-white" : "text-ink"
+                      }`}
                     >
-                      <ArrowUpRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </span>
+                      {practice.gateTitle || practice.name}
+                    </h2>
                   </div>
 
-                  <h3 className="font-display text-3xl sm:text-4xl font-bold text-ink mb-3 group-hover:text-accent transition-colors">
-                    {practice.gateTitle || practice.name}
-                  </h3>
-
-                  <p className="font-body text-base text-ink-muted leading-relaxed">
+                  <p
+                    className={`font-body text-xs sm:text-sm leading-relaxed max-w-sm transition-colors duration-300 ${
+                      isHovered ? "text-white/90" : "text-ink-muted"
+                    }`}
+                  >
                     {practice.gateDescription}
                   </p>
                 </div>
 
-                <div className="mt-8 pt-6 border-t border-rule-soft flex items-center justify-between font-mono text-xs text-ink-faint">
-                  <span>Enter practice</span>
-                  <span className="font-semibold group-hover:translate-x-1 transition-transform">
-                    View work &rarr;
-                  </span>
-                </div>
-              </motion.button>
-            ))}
-          </div>
-        </div>
-
-        {/* Footer info */}
-        <div className="border-t border-rule pt-6 flex flex-col sm:flex-row items-center justify-between text-xs font-mono text-ink-faint gap-2">
-          <span>{settings.ownerName}</span>
-          <span>Dual Practice Portfolio · Click either option to enter</span>
+                {/* Circular Arrow Trigger */}
+                <span
+                  className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full border flex items-center justify-center shrink-0 transition-all duration-300 ${
+                    isHovered
+                      ? "border-white/45 text-white translate-x-1"
+                      : "border-ink/20 text-ink"
+                  }`}
+                >
+                  <ArrowRight className="w-4 h-4" />
+                </span>
+              </button>
+            );
+          })}
         </div>
       </motion.div>
     </AnimatePresence>

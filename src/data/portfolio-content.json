@@ -3,17 +3,22 @@
     "siteName": "Kola Gokul Maruthi",
     "ownerName": "Kola Gokul Maruthi",
     "ownerTitle": "Video Editor & Creative Director",
-    "location": "Bengaluru, India · Available Globally",
+    "location": "Bengaluru, IST · Working Globally",
     "email": "maruthi.creative@gmail.com",
     "calendarUrl": "https://calendly.com",
     "gateEnabled": true,
-    "gateBadge": "Portfolio 2026",
-    "gateEyebrow": "Creative Director · Video Editor · Remote Globally",
+    "gateBadge": "Portfolio",
+    "gateEyebrow": "Video Editor · Bengaluru, IST · Working Globally",
     "gateHeadline": [
-      { "text": "Two practices", "accent": null },
-      { "text": "One editor", "accent": true }
+      { "text": "Three practices", "accent": null },
+      { "text": "One editor", "accent": null }
     ],
-    "gateLede": "Pick a practice and the portfolio cuts to it. Different work, different numbers.",
+    "gateLede": "Pick a practice and the site cuts to it. Different work, different numbers.",
+    "gateImage": {
+      "url": "/images/gate-portrait.jpg",
+      "alt": "Editorial studio portrait",
+      "position": "50% 20%"
+    },
     "navLinks": [
       { "label": "Work", "href": "#work" },
       { "label": "Proof", "href": "#proof" },
@@ -27,8 +32,8 @@
       { "label": "GitHub", "url": "https://github.com/LingamalluRitesh/KOLA-GOKUL-MARUTHI" }
     ],
     "seo": {
-      "title": "Kola Gokul Maruthi — Motion Graphics & AI Filmmaking",
-      "description": "Motion graphics for DTC brands and YouTube channels, and ultra-realistic AI film for studios. Judged on views, watch time, and ROAS.",
+      "title": "Kola Gokul Maruthi — Motion Graphics, AI Video & Video Editor",
+      "description": "Motion graphics for DTC brands, ultra-realistic AI video for studios, and retention-driven narrative video editing. Judged on views, watch time, and ROAS.",
       "ogImage": "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1200&h=630&q=80"
     }
   },
@@ -39,6 +44,7 @@
       "accent": "#013CD8",
       "accentDeep": "#022F97",
       "accentLift": "#6E93FF",
+      "hoverBg": "#C6D0EB",
       "gateNumber": "01",
       "gateTitle": "Motion Graphics",
       "gateDescription": "DTC ads, SaaS, Launch Video and long and short form talking head videos.",
@@ -86,8 +92,8 @@
         { "label": "Revisions", "value": "Two rounds included", "note": "Frame.io interactive review with timestamped notes. Zero back-and-forth friction." },
         { "label": "Delivery", "value": "Platform ready", "note": "9:16, 4:5, 1:1, and 16:9 masters plus burned-in and SRT subtitles and clean project files." }
       ],
-      "crossSellHeading": "Need ultra realistic AI work instead? short films, dramas, AI ads.",
-      "crossSellButton": "Switch to AI Film",
+      "crossSellHeading": "Need AI filmmaking or narrative editing instead?",
+      "crossSellButton": "Switch to AI Video",
       "targetPracticeKey": "ai",
       "ctaEyebrow": "Open for Q3 · 2 slots available",
       "ctaHeadline": [
@@ -107,12 +113,13 @@
     },
     {
       "key": "ai",
-      "name": "AI Film & Cinema",
+      "name": "AI Video",
       "accent": "#8C1D2F",
       "accentDeep": "#6B1424",
       "accentLift": "#E0576E",
+      "hoverBg": "#DBC7C9",
       "gateNumber": "02",
-      "gateTitle": "AI Film",
+      "gateTitle": "AI Video",
       "gateDescription": "Ultra realistic cinematic AI video. Short films, dramas, AI and DTC ads and UGC.",
       "heroEyebrow": ["AI filmmaking", "DTC ads", "Dramas · Commercials"],
       "heroHeadline": [
@@ -123,7 +130,7 @@
       "heroSub": "Ultra realistic cinematic video for brands and startups: short films, dramas, DTC and UGC ads. Realism is the only version an audience doesn't scroll past.",
       "heroImage": {
         "url": "https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=1200&q=80",
-        "alt": "Cinematic AI Film Visual"
+        "alt": "Cinematic AI Video Visual"
       },
       "metrics": [
         { "label": "Films & dramas delivered", "value": "12", "suffix": "+" },
@@ -158,9 +165,9 @@
         { "label": "Revisions", "value": "Three rounds included", "note": "Regenerating failed shots is handled internally, never billed as extra." },
         { "label": "Delivery", "value": "4K Cinema Master", "note": "Fully color-graded and sound-mixed with vertical 9:16 cutdowns on request." }
       ],
-      "crossSellHeading": "Need motion graphics for paid ads or YouTube long form instead?",
-      "crossSellButton": "Switch to Motion Graphics",
-      "targetPracticeKey": "mg",
+      "crossSellHeading": "Looking for motion graphics or long-form video editing?",
+      "crossSellButton": "Switch to Video Editor",
+      "targetPracticeKey": "ve",
       "ctaEyebrow": "Taking two productions this quarter",
       "ctaHeadline": [
         { "text": "Send me a scene you", "accent": null },
@@ -176,6 +183,79 @@
       "ctaPrimary": "Book a 15 min call",
       "ctaSecondary": "See the work",
       "footerTagline": "Ultra realistic AI film, UGC ads and Dramas · Bengaluru, IST"
+    },
+    {
+      "key": "ve",
+      "name": "Video Editor",
+      "accent": "#145E43",
+      "accentDeep": "#0C3F2C",
+      "accentLift": "#48A883",
+      "hoverBg": "#C6DAD1",
+      "gateNumber": "03",
+      "gateTitle": "Video Editor",
+      "gateDescription": "YouTube documentaries, founder essays, podcasts, commercials, and retention-driven cuts.",
+      "heroEyebrow": ["YouTube Essays", "Documentaries", "Commercial Cuts"],
+      "heroHeadline": [
+        { "text": "Narrative cuts", "accent": null },
+        { "text": "built to hold", "accent": true },
+        { "text": "every second", "accent": null }
+      ],
+      "heroSub": "Long-form YouTube documentaries, high-stakes commercial sizzles, and rhythmic pacing that keeps viewers locked from frame one to the final beat.",
+      "heroImage": {
+        "url": "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Video Editing Timeline Studio"
+      },
+      "metrics": [
+        { "label": "Organic views edited", "value": "8.5M", "suffix": "+" },
+        { "label": "Avg video retention", "value": "64", "suffix": "%" },
+        { "label": "Channels & studios", "value": "18", "suffix": "+" },
+        { "label": "Hours on timeline", "value": "4,200", "suffix": "+" }
+      ],
+      "clientsLabel": "Creators & Media Teams",
+      "clients": ["Founder Essays", "Vanco Media", "TechBreakdown", "Dragonfruit", "Studio North", "Elevate"],
+      "workHeading": "Edits, paced around the retention graph.",
+      "workingHeading": "Clean timelines, crisp sound design, and zero missed deadlines.",
+      "processSteps": [
+        {
+          "number": "01",
+          "title": "Story assembly & A-roll radio edit",
+          "description": "Stripping dead air, tightening storytelling beats, and locking the narrative arc before adding a single graphic."
+        },
+        {
+          "number": "02",
+          "title": "B-roll layering, sound & pacing",
+          "description": "Precision J/L cuts, intentional risers, music stems, and custom visual rhythm calibrated to eliminate mid-roll drop-offs."
+        },
+        {
+          "number": "03",
+          "title": "Color grade, mix & shorts extraction",
+          "description": "Broadcast loudness leveling (-14 LUFS), Rec.709 film color pass, and vertical highlight clips carved from the master."
+        }
+      ],
+      "facts": [
+        { "label": "Turnaround", "value": "72h – 5 days", "note": "Fast assembly cuts for weekly channels and multi-cam documentary workflows." },
+        { "label": "Workflow", "value": "Premiere & DaVinci", "note": "Frame.io review links, organized proxies, and clean XML/project handoff." },
+        { "label": "Revisions", "value": "Two rounds included", "note": "Frame-accurate notes resolved same day so your publish schedule never slips." },
+        { "label": "Audio & Grade", "value": "Mastered in-house", "note": "Full sound design, dialogue cleanup, music licensing stems, and film LUT grade." }
+      ],
+      "crossSellHeading": "Need motion graphics or AI video productions instead?",
+      "crossSellButton": "Switch to Motion Graphics",
+      "targetPracticeKey": "mg",
+      "ctaEyebrow": "Accepting 2 retainer channels",
+      "ctaHeadline": [
+        { "text": "Send me your", "accent": null },
+        { "text": "raw footage", "accent": true },
+        { "text": "and watch it breathe.", "accent": null }
+      ],
+      "ctaBody": "Tell me your channel format and publish cadence on a quick call—I'll map out how we lift your average view duration.",
+      "ctaPoints": [
+        "Replies within one working day",
+        "Retainer & per-video pricing available",
+        "Dedicated Frame.io & Slack channel"
+      ],
+      "ctaPrimary": "Book a 15 min call",
+      "ctaSecondary": "See the work",
+      "footerTagline": "Precision video editing & storytelling · Bengaluru, IST"
     }
   ],
   "projects": [
@@ -365,6 +445,74 @@
       "videoUrl": "https://www.youtube.com/watch?v=21X5lGlDOfg",
       "resolvedPoster": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80",
       "featured": true
+    },
+    {
+      "id": "p-ve-1",
+      "slug": "youtube-documentary-deep-dive",
+      "title": "How Startups Break Scale",
+      "clientName": "TechBreakdown",
+      "category": "YouTube Documentary",
+      "practiceKey": "ve",
+      "format": "long",
+      "year": 2026,
+      "duration": "18:42",
+      "results": "68% Avg Retention",
+      "description": "18-minute narrative essay edited with archival pulls, rhythmic sound risers, and structured act breaks.",
+      "videoSource": "youtube",
+      "videoUrl": "https://www.youtube.com/watch?v=jNQXAC9IVRw",
+      "resolvedPoster": "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1200&q=80",
+      "featured": true
+    },
+    {
+      "id": "p-ve-2",
+      "slug": "founder-podcast-hook-cut",
+      "title": "Founder Podcast Cold Open",
+      "clientName": "Vanco Media",
+      "category": "Talking Head & Podcast",
+      "practiceKey": "ve",
+      "format": "short",
+      "year": 2026,
+      "duration": "0:48",
+      "results": "920K Reels Views",
+      "description": "Multi-cam podcast clip tightened to zero dead air with rapid B-roll reaction cuts and custom sound bed.",
+      "videoSource": "youtube",
+      "videoUrl": "https://www.youtube.com/watch?v=wo6QF1QOaJE",
+      "resolvedPoster": "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=800&q=80",
+      "featured": true
+    },
+    {
+      "id": "p-ve-3",
+      "slug": "athletic-brand-sizzle-reel",
+      "title": "Apex Performance Anthem",
+      "clientName": "Studio North",
+      "category": "Commercial Cut",
+      "practiceKey": "ve",
+      "format": "long",
+      "year": 2026,
+      "duration": "1:30",
+      "results": "Watch-Through 74%",
+      "description": "High-tempo commercial edit built around speed-ramps, percussive foley hits, and Kodak 2383 film emulation.",
+      "videoSource": "youtube",
+      "videoUrl": "https://www.youtube.com/watch?v=e-ORhEE9VVg",
+      "resolvedPoster": "https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=1200&q=80",
+      "featured": false
+    },
+    {
+      "id": "p-ve-4",
+      "slug": "day-in-life-creator-cut",
+      "title": "60-Second Studio Walkthrough",
+      "clientName": "Founder Essays",
+      "category": "Short-Form Edit",
+      "practiceKey": "ve",
+      "format": "short",
+      "year": 2025,
+      "duration": "0:58",
+      "results": "Shares 14K+",
+      "description": "Match-cut storytelling sequence turning 4 hours of handheld vlog footage into a punchy vertical narrative.",
+      "videoSource": "youtube",
+      "videoUrl": "https://www.youtube.com/watch?v=ScMzIvxBSi4",
+      "resolvedPoster": "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=800&q=80",
+      "featured": false
     }
   ],
   "testimonials": [

@@ -14,14 +14,15 @@ import { ContactSection } from "@/components/ContactSection";
 export default function PortfolioPage() {
   const [data, setData] = useState<PortfolioData>(defaultData as unknown as PortfolioData);
   const [activePracticeKey, setActivePracticeKey] = useState<string>("mg");
+  const [hoveredPracticeKey, setHoveredPracticeKey] = useState<string | null>(null);
   const [isGateOpen, setIsGateOpen] = useState<boolean>(false);
   const [isMounted, setIsMounted] = useState<boolean>(false);
 
   // Fetch updated data from API if available
   useEffect(() => {
     setIsMounted(true);
-    const savedPractice = localStorage.getItem("selected_practice");
-    const hasSeenGate = localStorage.getItem("has_seen_gate");
+    const savedPractice = sessionStorage.getItem("selected_practice") || localStorage.getItem("selected_practice");
+    const hasSeenGate = sessionStorage.getItem("has_seen_gate_session");
 
     if (savedPractice) {
       setActivePracticeKey(savedPractice);
@@ -47,13 +48,16 @@ export default function PortfolioPage() {
       });
   }, []);
 
-  // Find active practice config
+  // Find active practice config and preview practice when hovering Navbar options
   const activePractice =
     data.practices.find((p) => p.key === activePracticeKey) || data.practices[0];
+  const hoveredPractice =
+    hoveredPracticeKey ? data.practices.find((p) => p.key === hoveredPracticeKey) || null : null;
+  const visualPractice = hoveredPractice || activePractice;
 
-  // Update CSS Variables on root whenever activePractice changes (color morphing!)
+  // Update CSS Variables on root whenever activePractice or hoveredPractice changes (color morphing!)
   useEffect(() => {
-    if (!activePractice) return;
+    if (!visualPractice) return;
     const hexToRgb = (hex: string) => {
       const cleaned = hex.replace("#", "").trim();
       const full = cleaned.length === 3
@@ -64,19 +68,24 @@ export default function PortfolioPage() {
       return `${(num >> 16) & 255} ${(num >> 8) & 255} ${num & 255}`;
     };
 
+    const paperHex = hoveredPractice?.hoverBg || "#E1DDD3";
     const root = document.documentElement;
-    root.style.setProperty("--color-accent", activePractice.accent);
-    root.style.setProperty("--color-accent-rgb", hexToRgb(activePractice.accent));
-    root.style.setProperty("--color-accent-deep", activePractice.accentDeep);
-    root.style.setProperty("--color-accent-deep-rgb", hexToRgb(activePractice.accentDeep));
-    root.style.setProperty("--color-accent-lift", activePractice.accentLift);
-    root.style.setProperty("--color-accent-lift-rgb", hexToRgb(activePractice.accentLift));
-  }, [activePractice]);
+    root.style.setProperty("--color-paper", paperHex);
+    root.style.setProperty("--color-paper-rgb", hexToRgb(paperHex));
+    root.style.setProperty("--color-accent", visualPractice.accent);
+    root.style.setProperty("--color-accent-rgb", hexToRgb(visualPractice.accent));
+    root.style.setProperty("--color-accent-deep", visualPractice.accentDeep);
+    root.style.setProperty("--color-accent-deep-rgb", hexToRgb(visualPractice.accentDeep));
+    root.style.setProperty("--color-accent-lift", visualPractice.accentLift);
+    root.style.setProperty("--color-accent-lift-rgb", hexToRgb(visualPractice.accentLift));
+  }, [visualPractice, hoveredPractice]);
 
   const handleSelectPractice = (practiceKey: string) => {
     setActivePracticeKey(practiceKey);
+    setHoveredPracticeKey(null);
     localStorage.setItem("selected_practice", practiceKey);
-    localStorage.setItem("has_seen_gate", "true");
+    sessionStorage.setItem("selected_practice", practiceKey);
+    sessionStorage.setItem("has_seen_gate_session", "true");
     setIsGateOpen(false);
   };
 
@@ -105,6 +114,7 @@ export default function PortfolioPage() {
         practices={data.practices}
         activePractice={activePractice}
         onSelectPractice={handleSelectPractice}
+        onHoverPractice={setHoveredPracticeKey}
         onOpenGate={() => setIsGateOpen(true)}
         settings={data.settings}
       />

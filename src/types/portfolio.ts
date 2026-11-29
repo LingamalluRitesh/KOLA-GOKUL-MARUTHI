@@ -49,11 +49,12 @@ export interface ProjectItem {
 }
 
 export interface PracticeConfig {
-  key: string; // e.g. "mg" or "ai"
+  key: string; // e.g. "mg" | "ai" | "ve"
   name: string;
   accent: string;       // e.g. #013CD8
   accentDeep: string;   // e.g. #022F97
   accentLift: string;   // e.g. #6E93FF
+  hoverBg?: string;     // e.g. #C6D0EB (Gate hover tint)
   gateNumber: string;   // e.g. "01"
   gateTitle: string;    // e.g. "Motion Graphics"
   gateDescription: string;
@@ -95,6 +96,11 @@ export interface SiteSettings {
   gateBadge: string;
   gateHeadline: TextSegment[];
   gateLede: string;
+  gateImage?: {
+    url: string;
+    alt?: string;
+    position?: string;
+  };
   navLinks: { label: string; href: string }[];
   navCtaLabel: string;
   socials: { label: string; url: string }[];

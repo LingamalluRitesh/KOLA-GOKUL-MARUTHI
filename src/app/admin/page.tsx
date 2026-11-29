@@ -409,9 +409,9 @@ export default function AdminPage() {
             <div className="space-y-8">
               <div className="pb-6 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <h2 className="font-mono text-xl font-bold">Dual Practice & Color Themes</h2>
+                  <h2 className="font-mono text-xl font-bold">Practices & Color Themes ({data.practices.length})</h2>
                   <p className="font-mono text-xs text-white/50 mt-1">
-                    Control both practices (Motion Graphics vs AI Film) and their live-morphing color palettes
+                    Control all practices (Motion Graphics, AI Video, Video Editor) and their live hover & active palettes
                   </p>
                 </div>
 
@@ -473,9 +473,9 @@ export default function AdminPage() {
                     Color Palette (Live CSS Variables for this Practice)
                   </h3>
 
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                     <div>
-                      <label className="block font-mono text-xs text-white/70 mb-2">Primary Accent</label>
+                      <label className="block font-mono text-xs text-white/70 mb-2">Primary Accent (Box Fill)</label>
                       <div className="flex items-center gap-3">
                         <input
                           type="color"
@@ -487,6 +487,24 @@ export default function AdminPage() {
                           type="text"
                           value={currentPractice.accent}
                           onChange={(e) => updatePractice(activePracticeIndex, "accent", e.target.value)}
+                          className="flex-1 px-3 py-2 rounded-lg bg-black/40 border border-white/10 font-mono text-xs text-white"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block font-mono text-xs text-white/70 mb-2">Hover Screen Tint</label>
+                      <div className="flex items-center gap-3">
+                        <input
+                          type="color"
+                          value={currentPractice.hoverBg || "#C6D0EB"}
+                          onChange={(e) => updatePractice(activePracticeIndex, "hoverBg", e.target.value)}
+                          className="w-10 h-10 rounded-lg cursor-pointer bg-transparent border-0"
+                        />
+                        <input
+                          type="text"
+                          value={currentPractice.hoverBg || "#C6D0EB"}
+                          onChange={(e) => updatePractice(activePracticeIndex, "hoverBg", e.target.value)}
                           className="flex-1 px-3 py-2 rounded-lg bg-black/40 border border-white/10 font-mono text-xs text-white"
                         />
                       </div>
@@ -530,8 +548,17 @@ export default function AdminPage() {
                   </div>
                 </div>
 
-                {/* Hero Headlines & Subheadline */}
+                {/* Gate Description & Hero Headlines */}
                 <div className="space-y-4">
+                  <div>
+                    <label className="block font-mono text-xs text-white/70 mb-2">Gate Card Description</label>
+                    <input
+                      type="text"
+                      value={currentPractice.gateDescription}
+                      onChange={(e) => updatePractice(activePracticeIndex, "gateDescription", e.target.value)}
+                      className="w-full px-4 py-2.5 rounded-xl bg-[#1c1a18] border border-white/10 font-mono text-xs text-white"
+                    />
+                  </div>
                   <div>
                     <label className="block font-mono text-xs text-white/70 mb-2">Hero Subheadline</label>
                     <textarea
@@ -724,6 +751,41 @@ export default function AdminPage() {
                       type="text"
                       value={data.settings.gateLede}
                       onChange={(e) => updateSettings("gateLede", e.target.value)}
+                      className="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/10 font-mono text-xs text-white"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block font-mono text-xs text-white/70 mb-2">Gate Portrait Image URL</label>
+                    <input
+                      type="text"
+                      value={data.settings.gateImage?.url || ""}
+                      onChange={(e) =>
+                        updateSettings("gateImage", {
+                          ...data.settings.gateImage,
+                          url: e.target.value,
+                        })
+                      }
+                      placeholder="/images/gate-portrait.jpg or https://..."
+                      className="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/10 font-mono text-xs text-white"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block font-mono text-xs text-white/70 mb-2">Gate Headline (Line 1 / Line 2)</label>
+                    <input
+                      type="text"
+                      value={data.settings.gateHeadline?.map((s) => s.text).join(" / ") || ""}
+                      onChange={(e) =>
+                        updateSettings(
+                          "gateHeadline",
+                          e.target.value
+                            .split("/")
+                            .map((part) => ({ text: part.trim(), accent: null }))
+                            .filter((s) => s.text)
+                        )
+                      }
+                      placeholder="Three practices / One editor"
                       className="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/10 font-mono text-xs text-white"
                     />
                   </div>
@@ -945,8 +1007,11 @@ export default function AdminPage() {
                   onChange={(e) => setEditingProject({ ...editingProject, practiceKey: e.target.value })}
                   className="w-full px-3 py-2 rounded bg-black/40 border border-white/10 font-mono text-xs text-white"
                 >
-                  <option value="mg">Motion Graphics (mg)</option>
-                  <option value="ai">AI Film & Cinema (ai)</option>
+                  {data.practices.map((p) => (
+                    <option key={p.key} value={p.key}>
+                      {p.gateTitle || p.name} ({p.key})
+                    </option>
+                  ))}
                 </select>
               </div>
 

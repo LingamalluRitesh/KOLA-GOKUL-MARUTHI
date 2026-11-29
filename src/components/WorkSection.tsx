@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Play, Sparkles, Filter } from "lucide-react";
 import { ProjectItem, PracticeConfig } from "@/types/portfolio";
@@ -15,6 +15,11 @@ export function WorkSection({ practice, projects }: WorkSectionProps) {
   const [selectedFormat, setSelectedFormat] = useState<"all" | "short" | "long">("all");
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
+
+  useEffect(() => {
+    setSelectedFormat("all");
+    setActiveCategory("all");
+  }, [practice.key]);
 
   // Filter projects by current active practice
   const practiceProjects = projects.filter(
