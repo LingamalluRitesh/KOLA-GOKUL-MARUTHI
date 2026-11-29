@@ -55,7 +55,7 @@ export default function AdminPage() {
   }, []);
 
   const loadContent = () => {
-    fetch("/api/content")
+    fetch("/api/content", { cache: "no-store" })
       .then((res) => res.json())
       .then((json) => setData(json))
       .catch((err) => console.error("Error loading content:", err));

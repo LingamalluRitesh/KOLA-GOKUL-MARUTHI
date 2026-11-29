@@ -96,7 +96,7 @@ export function GateModal({ isOpen, onSelectPractice, practices, settings }: Gat
                   </p>
                 </div>
 
-                <div className="mt-8 pt-6 border-t border-rule/60 flex items-center justify-between font-mono text-xs text-ink-faint">
+                <div className="mt-8 pt-6 border-t border-rule-soft flex items-center justify-between font-mono text-xs text-ink-faint">
                   <span>Enter practice</span>
                   <span className="font-semibold group-hover:translate-x-1 transition-transform">
                     View work &rarr;

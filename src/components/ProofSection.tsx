@@ -54,7 +54,7 @@ export function ProofSection({ practice, testimonials = [] }: ProofSectionProps)
                 </p>
               </div>
 
-              <div className="mt-8 pt-4 border-t border-rule/60 flex items-center gap-2 font-mono text-xs text-ink-faint">
+              <div className="mt-8 pt-4 border-t border-rule-soft flex items-center gap-2 font-mono text-xs text-ink-faint">
                 <CheckCircle2 className="w-4 h-4" style={{ color: practice.accent }} />
                 <span>Phase {idx + 1} Pipeline</span>
               </div>
@@ -88,7 +88,7 @@ export function ProofSection({ practice, testimonials = [] }: ProofSectionProps)
                     {fact.value}
                   </div>
                 </div>
-                <p className="font-body text-xs text-ink-muted leading-relaxed pt-3 border-t border-rule/60">
+                <p className="font-body text-xs text-ink-muted leading-relaxed pt-3 border-t border-rule-soft">
                   {fact.note}
                 </p>
               </div>
@@ -114,7 +114,7 @@ export function ProofSection({ practice, testimonials = [] }: ProofSectionProps)
                     &ldquo;{t.quote}&rdquo;
                   </p>
 
-                  <div className="flex items-center gap-3 pt-4 border-t border-rule/60">
+                  <div className="flex items-center gap-3 pt-4 border-t border-rule-soft">
                     <div
                       className="w-10 h-10 rounded-full flex items-center justify-center font-display font-bold text-paper text-sm"
                       style={{ backgroundColor: practice.accent }}

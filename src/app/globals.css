@@ -6,14 +6,19 @@
 
 :root {
   --color-paper: #E1DDD3;
+  --color-paper-rgb: 225 221 211;
   --color-ink: #141311;
-  --color-ink-muted: #524F49;
-  --color-ink-faint: #8C877D;
-  --color-ink-subtle: #B8B3A8;
-  --color-rule: rgba(20, 19, 17, 0.12);
+  --color-ink-rgb: 20 19 17;
+  --color-ink-muted-rgb: 82 79 73;
+  --color-ink-faint-rgb: 140 135 125;
+  --color-ink-subtle-rgb: 184 179 168;
+  --color-rule-rgb: 20 19 17;
   --color-accent: #013CD8;
+  --color-accent-rgb: 1 60 216;
   --color-accent-deep: #022F97;
+  --color-accent-deep-rgb: 2 47 151;
   --color-accent-lift: #6E93FF;
+  --color-accent-lift-rgb: 110 147 255;
 }
 
 html {

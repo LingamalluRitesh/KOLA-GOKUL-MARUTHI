@@ -8,19 +8,23 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        paper: "var(--color-paper, #E1DDD3)",
+        paper: "rgb(var(--color-paper-rgb) / <alpha-value>)",
         ink: {
-          DEFAULT: "var(--color-ink, #141311)",
-          muted: "var(--color-ink-muted, #524F49)",
-          faint: "var(--color-ink-faint, #8C877D)",
-          subtle: "var(--color-ink-subtle, #B8B3A8)",
+          DEFAULT: "rgb(var(--color-ink-rgb) / <alpha-value>)",
+          muted: "rgb(var(--color-ink-muted-rgb) / <alpha-value>)",
+          faint: "rgb(var(--color-ink-faint-rgb) / <alpha-value>)",
+          subtle: "rgb(var(--color-ink-subtle-rgb) / <alpha-value>)",
         },
         accent: {
-          DEFAULT: "var(--color-accent, #013CD8)",
-          deep: "var(--color-accent-deep, #022F97)",
-          lift: "var(--color-accent-lift, #6E93FF)",
+          DEFAULT: "rgb(var(--color-accent-rgb) / <alpha-value>)",
+          deep: "rgb(var(--color-accent-deep-rgb) / <alpha-value>)",
+          lift: "rgb(var(--color-accent-lift-rgb) / <alpha-value>)",
         },
-        rule: "var(--color-rule, rgba(20, 19, 17, 0.12))",
+        rule: {
+          DEFAULT: "rgba(20, 19, 17, 0.12)",
+          soft: "rgba(20, 19, 17, 0.07)",
+          mid: "rgba(20, 19, 17, 0.10)",
+        },
       },
       fontFamily: {
         display: ["'Bricolage Grotesque'", "sans-serif"],
@@ -30,6 +34,7 @@ module.exports = {
       animation: {
         "marquee-x": "marquee 35s linear infinite",
         "pulse-subtle": "pulseSubtle 3s ease-in-out infinite",
+        "spin-slow": "spin 8s linear infinite",
       },
       keyframes: {
         marquee: {

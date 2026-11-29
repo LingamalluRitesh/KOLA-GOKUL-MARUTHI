@@ -22,7 +22,7 @@ export function Navbar({
 }: NavbarProps) {
   return (
     <header className="sticky top-0 z-40 w-full backdrop-blur-md bg-paper/85 border-b border-rule">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 sm:h-20 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
         {/* Brand / Logo */}
         <div className="flex items-center gap-4">
           <a
@@ -40,7 +40,7 @@ export function Navbar({
           <button
             onClick={onOpenGate}
             title="Switch practice via Gate"
-            className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-rule/80 hover:border-ink text-xs font-mono text-ink-muted hover:text-ink transition-all"
+            className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-rule-mid hover:border-ink text-xs font-mono text-ink-muted hover:text-ink transition-all"
           >
             <Compass className="w-3.5 h-3.5" />
             <span>Practices</span>

@@ -100,6 +100,15 @@ export function VideoModal({ project, onClose, accentColor }: VideoModalProps) {
                 className="w-full h-full [&>iframe]:w-full [&>iframe]:h-full"
                 dangerouslySetInnerHTML={{ __html: project.embedCode }}
               />
+            ) : project.videoSource === "direct" && project.videoUrl ? (
+              <video
+                src={project.videoUrl}
+                poster={project.resolvedPoster}
+                controls
+                autoPlay
+                playsInline
+                className="w-full h-full object-contain"
+              />
             ) : embedUrl ? (
               <iframe
                 src={embedUrl}
@@ -141,7 +150,7 @@ export function VideoModal({ project, onClose, accentColor }: VideoModalProps) {
               )}
             </div>
 
-            <div className="flex items-center gap-4 text-xs font-mono text-ink-faint pt-2 border-t border-rule/60">
+            <div className="flex items-center gap-4 text-xs font-mono text-ink-faint pt-2 border-t border-rule-soft">
               {project.duration && (
                 <span className="flex items-center gap-1">
                   <Clock className="w-3.5 h-3.5" />

@@ -20,14 +20,6 @@ export default function PortfolioPage() {
   // Fetch updated data from API if available
   useEffect(() => {
     setIsMounted(true);
-    fetch("/api/content")
-      .then((res) => (res.ok ? res.json() : null))
-      .then((remoteData) => {
-        if (remoteData) setData(remoteData);
-      })
-      .catch((err) => console.log("Using cached initial content:", err));
-
-    // Check if user has previously selected a practice
     const savedPractice = localStorage.getItem("selected_practice");
     const hasSeenGate = localStorage.getItem("has_seen_gate");
 
@@ -35,9 +27,24 @@ export default function PortfolioPage() {
       setActivePracticeKey(savedPractice);
     }
 
-    if (!hasSeenGate && (defaultData.settings as any)?.gateEnabled) {
-      setIsGateOpen(true);
-    }
+    fetch("/api/content", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((remoteData: PortfolioData | null) => {
+        if (remoteData) {
+          setData(remoteData);
+          if (!hasSeenGate && remoteData.settings?.gateEnabled) {
+            setIsGateOpen(true);
+          }
+        } else if (!hasSeenGate && (defaultData.settings as any)?.gateEnabled) {
+          setIsGateOpen(true);
+        }
+      })
+      .catch((err) => {
+        console.log("Using cached initial content:", err);
+        if (!hasSeenGate && (defaultData.settings as any)?.gateEnabled) {
+          setIsGateOpen(true);
+        }
+      });
   }, []);
 
   // Find active practice config
@@ -47,10 +54,23 @@ export default function PortfolioPage() {
   // Update CSS Variables on root whenever activePractice changes (color morphing!)
   useEffect(() => {
     if (!activePractice) return;
+    const hexToRgb = (hex: string) => {
+      const cleaned = hex.replace("#", "").trim();
+      const full = cleaned.length === 3
+        ? cleaned.split("").map((c) => c + c).join("")
+        : cleaned;
+      const num = parseInt(full, 16);
+      if (isNaN(num)) return "1 60 216";
+      return `${(num >> 16) & 255} ${(num >> 8) & 255} ${num & 255}`;
+    };
+
     const root = document.documentElement;
     root.style.setProperty("--color-accent", activePractice.accent);
+    root.style.setProperty("--color-accent-rgb", hexToRgb(activePractice.accent));
     root.style.setProperty("--color-accent-deep", activePractice.accentDeep);
+    root.style.setProperty("--color-accent-deep-rgb", hexToRgb(activePractice.accentDeep));
     root.style.setProperty("--color-accent-lift", activePractice.accentLift);
+    root.style.setProperty("--color-accent-lift-rgb", hexToRgb(activePractice.accentLift));
   }, [activePractice]);
 
   const handleSelectPractice = (practiceKey: string) => {

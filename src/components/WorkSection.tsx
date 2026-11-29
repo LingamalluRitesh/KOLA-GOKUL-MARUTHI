@@ -75,7 +75,7 @@ export function WorkSection({ practice, projects }: WorkSectionProps) {
                   onClick={() => setSelectedFormat(tab.id as any)}
                   className={`px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium transition-all ${
                     isSelected
-                      ? "bg-paper text-ink shadow-xs border border-rule/60 font-semibold"
+                      ? "bg-paper text-ink shadow-sm border border-rule-soft font-semibold"
                       : "text-ink-muted hover:text-ink"
                   }`}
                 >
@@ -96,7 +96,7 @@ export function WorkSection({ practice, projects }: WorkSectionProps) {
                   className={`px-3 py-1 rounded-full text-xs font-mono transition-all ${
                     activeCategory === cat
                       ? "text-paper font-semibold"
-                      : "text-ink-muted hover:text-ink hover:bg-ink/5 border border-rule/50"
+                      : "text-ink-muted hover:text-ink hover:bg-ink/5 border border-rule-soft"
                   }`}
                   style={activeCategory === cat ? { backgroundColor: practice.accent } : undefined}
                 >
@@ -198,7 +198,7 @@ export function WorkSection({ practice, projects }: WorkSectionProps) {
                         )}
                       </div>
 
-                      <div className="mt-4 pt-3 border-t border-rule/60 flex items-center justify-between font-mono text-xs text-ink-faint">
+                      <div className="mt-4 pt-3 border-t border-rule-soft flex items-center justify-between font-mono text-xs text-ink-faint">
                         <span>{project.category}</span>
                         <span className="font-semibold text-ink group-hover:text-accent group-hover:translate-x-0.5 transition-all">
                           Watch video &rarr;
