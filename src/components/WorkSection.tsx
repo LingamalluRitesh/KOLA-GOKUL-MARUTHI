@@ -22,9 +22,10 @@ export function WorkSection({ practice, projects }: WorkSectionProps) {
   }, [practice.key]);
 
   // Filter projects by current active practice
-  const practiceProjects = projects.filter(
-    (p) => p.practiceKey === practice.key || p.practiceKey === "both"
-  );
+  const practiceProjects = projects.filter((p) => {
+    const keys = (p.practiceKey || "").split(",").map((k) => k.trim());
+    return keys.includes(practice.key) || keys.includes("both");
+  });
 
   // Extract unique categories for this practice
   const categories = [

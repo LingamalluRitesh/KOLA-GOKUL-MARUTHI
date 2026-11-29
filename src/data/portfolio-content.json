@@ -1,40 +1,63 @@
 {
   "settings": {
-    "siteName": "Kola Gokul Maruthi",
+    "siteName": "Gokul Maruthi",
     "ownerName": "Kola Gokul Maruthi",
-    "ownerTitle": "Video Editor & Creative Director",
-    "location": "Bengaluru, IST · Working Globally",
-    "email": "maruthi.creative@gmail.com",
-    "calendarUrl": "https://calendly.com",
+    "ownerTitle": "Video Editor",
+    "location": "Remote · India (IST)",
+    "email": "kolagokulamaruthi@gmail.com",
+    "calendarUrl": "tel:+919963416329",
     "gateEnabled": true,
     "gateBadge": "Portfolio",
-    "gateEyebrow": "Video Editor · Bengaluru, IST · Working Globally",
+    "gateEyebrow": "Video Editor · B.Tech Graduate · 8 Months Experience · Remote",
     "gateHeadline": [
-      { "text": "Three practices", "accent": null },
-      { "text": "One editor", "accent": null }
+      {
+        "text": "Three practices",
+        "accent": null
+      },
+      {
+        "text": "One editor",
+        "accent": null
+      }
     ],
-    "gateLede": "Pick a practice and the site cuts to it. Different work, different numbers.",
+    "gateLede": "Every client brief is a story waiting to be told. Pick a practice to explore my work.",
     "gateImage": {
       "url": "/images/maruthi-portrait.png",
-      "alt": "Kola Gokul Maruthi portrait",
+      "alt": "Kola Gokul Maruthi",
       "position": "50% 15%"
     },
     "navLinks": [
-      { "label": "Work", "href": "#work" },
-      { "label": "Proof", "href": "#proof" },
-      { "label": "How I work", "href": "#working" }
+      {
+        "label": "Work",
+        "href": "#work"
+      },
+      {
+        "label": "Proof",
+        "href": "#proof"
+      },
+      {
+        "label": "How I work",
+        "href": "#working"
+      }
     ],
-    "navCtaLabel": "Book a call",
+    "navCtaLabel": "Work with Me",
     "socials": [
-      { "label": "LinkedIn", "url": "https://linkedin.com" },
-      { "label": "Instagram", "url": "https://instagram.com" },
-      { "label": "X", "url": "https://x.com" },
-      { "label": "GitHub", "url": "https://github.com/LingamalluRitesh/KOLA-GOKUL-MARUTHI" }
+      {
+        "label": "YouTube (@Gokul_editz18)",
+        "url": "https://www.youtube.com/@gokul_editz_18"
+      },
+      {
+        "label": "Phone: 9963416329",
+        "url": "tel:+919963416329"
+      },
+      {
+        "label": "Email",
+        "url": "mailto:kolagokulamaruthi@gmail.com"
+      }
     ],
     "seo": {
-      "title": "Kola Gokul Maruthi — Motion Graphics, AI Video & Video Editor",
-      "description": "Motion graphics for DTC brands, ultra-realistic AI video for studios, and retention-driven narrative video editing. Judged on views, watch time, and ROAS.",
-      "ogImage": "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1200&h=630&q=80"
+      "title": "Kola Gokul Maruthi — Video Editor, Motion Graphics & AI Videos",
+      "description": "Video Editor with 8 months of experience in social media content creation and digital marketing (5 months social media + 3 months at What Works agency). Skilled in video editing, color correction, motion graphics, and audio enhancement.",
+      "ogImage": "https://gokulmaruthiportfolio.my.canva.site/videoeditor/_assets/media/c3f5dc8f637f8df09ac2400168415da4.jpg"
     }
   },
   "practices": [
@@ -47,69 +70,130 @@
       "hoverBg": "#C6D0EB",
       "gateNumber": "01",
       "gateTitle": "Motion Graphics",
-      "gateDescription": "DTC ads, SaaS, Launch Video and long and short form talking head videos.",
-      "heroEyebrow": ["Talking Head", "DTC ads", "Launch Videos"],
-      "heroHeadline": [
-        { "text": "Motion graphics", "accent": null },
-        { "text": "judged by the", "accent": null },
-        { "text": "dashboard", "accent": true }
+      "gateDescription": "Motion Graphics, Poster Design, Ads, YouTube Banners, Thumbnails, Flyers, Logos & Kinetic Reels.",
+      "heroEyebrow": [
+        "Motion Graphics",
+        "Poster & Ad Design",
+        "YouTube Banners & Thumbnails"
       ],
-      "heroSub": "I make DTC ads, launch films and founder-led content. Premium Motion Design. I ask what number needs to move before I open the timeline. Every choice after that serves it.",
+      "heroHeadline": [
+        {
+          "text": "Motion graphics",
+          "accent": null
+        },
+        {
+          "text": "smart and",
+          "accent": null
+        },
+        {
+          "text": "professional",
+          "accent": true
+        }
+      ],
+      "heroSub": "Video Editing, Poster Design, Ads, YouTube Banners, Thumbnails, Flyers, Visiting Cards, Social Media Posters, Resume & Logo Design—bringing 2D graphics into tactile 3D spaces.",
       "heroImage": {
-        "url": "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=80",
-        "alt": "Motion Graphics Studio Display"
+        "url": "/images/maruthi-portrait.png",
+        "alt": "Gokul Maruthi"
       },
       "metrics": [
-        { "label": "Ad spend influenced", "value": "$340K", "prefix": null, "suffix": null },
-        { "label": "Average CTR", "value": "2.2", "suffix": "%" },
-        { "label": "Avg 3-sec hook rate", "value": "38", "suffix": "%" },
-        { "label": "Videos shipped", "value": "240", "suffix": "+" }
+        {
+          "label": "Total Experience",
+          "value": "8",
+          "suffix": " Mo"
+        },
+        {
+          "label": "What Works Agency",
+          "value": "3",
+          "suffix": " Mo"
+        },
+        {
+          "label": "Social Media Content",
+          "value": "5",
+          "suffix": " Mo"
+        },
+        {
+          "label": "Education",
+          "value": "B.Tech",
+          "suffix": null
+        }
       ],
-      "clientsLabel": "Brands & Channels",
-      "clients": ["Dramabox", "Grounding Co", "Ulyfe", "Egniter", "United Nations", "Modulate AI"],
-      "workHeading": "Work, filed by the number it had to move.",
-      "workingHeading": "Remote, on your timezone, with the boring parts already solved.",
+      "clientsLabel": "Brands & Projects Featured",
+      "clients": [
+        "What Works Agency",
+        "Gokul Editz",
+        "Sidarth Hospitals",
+        "SR Housing",
+        "The Spaces MTC",
+        "Garuda Academy"
+      ],
+      "workHeading": "My Works — Motion Graphics & Kinetic Reels.",
+      "workingHeading": "Smart and professional editing, delivered within deadlines.",
       "processSteps": [
         {
           "number": "01",
-          "title": "You send the brief and the data",
-          "description": "Send over raw footage, target audience notes, and past campaign readouts. We dissect the exact drop-off timestamps."
+          "title": "Understanding the Client Brief",
+          "description": "Every client brief is a story waiting to be told—aligning on brand goals, platform format, and promotional angle."
         },
         {
           "number": "02",
-          "title": "I cut variants, not one hero",
-          "description": "3 hook iterations, dynamic caption designs, and kinetic visual pacing designed specifically to arrest mobile thumbs."
+          "title": "Motion Graphics & Visual Design",
+          "description": "Crafting kinetic typography, lower-thirds, posters, YouTube thumbnails, banners, logos, and flyers."
         },
         {
           "number": "03",
-          "title": "We read the result and re-cut",
-          "description": "Within 72 hours of launch, we study retention drop-offs, double down on winning hooks, and ship second-wave iterations."
+          "title": "Color, Audio & Deadline Delivery",
+          "description": "Color correction, audio enhancement, and crisp platform-ready renders delivered reliably on schedule."
         }
       ],
       "facts": [
-        { "label": "Turnaround", "value": "48 hours", "note": "First cut on short-form delivered within 48h. Long-form scoped per release." },
-        { "label": "Overlap", "value": "IST · 5h UK / 9h US", "note": "Mornings and late evenings held for seamless collaboration across global teams." },
-        { "label": "Revisions", "value": "Two rounds included", "note": "Frame.io interactive review with timestamped notes. Zero back-and-forth friction." },
-        { "label": "Delivery", "value": "Platform ready", "note": "9:16, 4:5, 1:1, and 16:9 masters plus burned-in and SRT subtitles and clean project files." }
+        {
+          "label": "Experience",
+          "value": "8 Months",
+          "note": "5 months editing engaging social media content + 3 months at What Works digital marketing agency."
+        },
+        {
+          "label": "Designing",
+          "value": "Brand Suite",
+          "note": "Logo design, Visiting Cards, Letterheads, Flyers, Thumbnails, Brochures, Resumes & Banners."
+        },
+        {
+          "label": "3D & Spatial",
+          "value": "Environmental",
+          "note": "Bringing 2D images into 3D spaces—graphic design made physical and tactile."
+        },
+        {
+          "label": "Studio",
+          "value": "Remote",
+          "note": "@Gokul_editz18 · Direct collaboration via Email & Phone (9963416329)."
+        }
       ],
-      "crossSellHeading": "Need AI filmmaking or narrative editing instead?",
+      "crossSellHeading": "Explore AI Videos or full Video Editing works instead.",
       "crossSellButton": "Switch to AI Video",
       "targetPracticeKey": "ai",
-      "ctaEyebrow": "Open for Q3 · 2 slots available",
+      "ctaEyebrow": "Work with Me · Remote Studio",
       "ctaHeadline": [
-        { "text": "Send me your", "accent": null },
-        { "text": "worst performing", "accent": true },
-        { "text": "ad", "accent": null }
+        {
+          "text": "Every client brief",
+          "accent": null
+        },
+        {
+          "text": "is a story",
+          "accent": true
+        },
+        {
+          "text": "waiting to be told",
+          "accent": null
+        }
       ],
-      "ctaBody": "I'll tell you on a 15 min call what I'd change and what I'd expect it to move, before you pay me anything.",
+      "ctaBody": "Video Editor with 8 months of social media and digital marketing agency experience. Reach out directly by phone or email to start your project.",
       "ctaPoints": [
-        "Replies within one working day",
-        "Invoicing in USD, GBP, EUR or INR",
-        "NDA on request prior to footage exchange"
+        "Email: kolagokulamaruthi@gmail.com",
+        "Phone: +91 9963416329",
+        "YouTube / Studio: @Gokul_editz18 (Remote)"
       ],
-      "ctaPrimary": "Book a 15 min call",
+      "ctaPrimary": "Call 9963416329",
       "ctaSecondary": "See the work",
-      "footerTagline": "Motion graphics for brands that count · Bengaluru, IST"
+      "footerTagline": "Kola Gokul Maruthi · Video Editor & Motion Designer · Remote"
     },
     {
       "key": "ai",
@@ -120,69 +204,129 @@
       "hoverBg": "#DBC7C9",
       "gateNumber": "02",
       "gateTitle": "AI Video",
-      "gateDescription": "Ultra realistic cinematic AI video. Short films, dramas, AI and DTC ads and UGC.",
-      "heroEyebrow": ["AI filmmaking", "DTC ads", "Dramas · Commercials"],
-      "heroHeadline": [
-        { "text": "AI footage", "accent": null },
-        { "text": "nobody clocks", "accent": true },
-        { "text": "as AI", "accent": null }
+      "gateDescription": "AI video teaser cuts, AI VFX reels, promotional brand visuals, and digital marketing ads.",
+      "heroEyebrow": [
+        "AI Videos",
+        "AI Video Teaser Cuts",
+        "AI VFX Reels"
       ],
-      "heroSub": "Ultra realistic cinematic video for brands and startups: short films, dramas, DTC and UGC ads. Realism is the only version an audience doesn't scroll past.",
+      "heroHeadline": [
+        {
+          "text": "AI videos &",
+          "accent": null
+        },
+        {
+          "text": "teaser cuts",
+          "accent": true
+        },
+        {
+          "text": "for brands",
+          "accent": null
+        }
+      ],
+      "heroSub": "AI video teaser cuts and visually striking AI commercial reels created for social media engagement and digital marketing campaigns.",
       "heroImage": {
-        "url": "https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=1200&q=80",
-        "alt": "Cinematic AI Video Visual"
+        "url": "/images/maruthi-portrait.png",
+        "alt": "Gokul Maruthi"
       },
       "metrics": [
-        { "label": "Films & dramas delivered", "value": "12", "suffix": "+" },
-        { "label": "Avg watch through", "value": "70", "suffix": "%" },
-        { "label": "Faster production with AI", "value": "3", "suffix": "x" },
-        { "label": "Times Square featured", "value": "1", "suffix": " spot" }
+        {
+          "label": "Total Experience",
+          "value": "8",
+          "suffix": " Mo"
+        },
+        {
+          "label": "AI Productions",
+          "value": "5",
+          "suffix": " cuts"
+        },
+        {
+          "label": "What Works Agency",
+          "value": "3",
+          "suffix": " Mo"
+        },
+        {
+          "label": "Studio",
+          "value": "Remote",
+          "suffix": null
+        }
       ],
-      "clientsLabel": "Studios & Brands",
-      "clients": ["FRND", "PocketFM", "Advanced Agent Marketing", "Elevate Superfoods", "Dramabox", "Silentball"],
-      "workHeading": "Cinema, judged by whether the audience believed it.",
-      "workingHeading": "A film pipeline, not a prompt service. Directed shot by shot.",
+      "clientsLabel": "Brands & Projects Featured",
+      "clients": [
+        "Gokul Editz",
+        "Sidarth Hospitals",
+        "The Spaces MTC",
+        "Setspace",
+        "What Works Agency"
+      ],
+      "workHeading": "My Works — AI Video Teasers & Commercial Reels.",
+      "workingHeading": "Smart and professional editing, delivered within deadlines.",
       "processSteps": [
         {
           "number": "01",
-          "title": "Character and world bible",
-          "description": "Locking actor seeds, lighting palettes, and costume consistency across all scenes before rendering a single second."
+          "title": "Concept & Prompt Direction",
+          "description": "Every client brief is a story waiting to be told—translating product or film concepts into cohesive AI visuals."
         },
         {
           "number": "02",
-          "title": "Directed generative camera moves",
-          "description": "Composing physical camera movements, depth pans, and natural micro-expressions rather than random morphs."
+          "title": "Editorial Pacing & VFX",
+          "description": "Combining generated shots with motion typography, smooth transitions, and impactful visual hooks."
         },
         {
           "number": "03",
-          "title": "Cinematic grade and audio Foley",
-          "description": "Full cinema-grade color timing, realistic film grain integration, and spatial sound design that cements the illusion."
+          "title": "Color Correction & Audio Mix",
+          "description": "Finalizing with color grading and audio enhancement for high-quality social and brand delivery."
         }
       ],
       "facts": [
-        { "label": "Turnaround", "value": "1 week / episode", "note": "Daily progress updates with transparent communication and dailies reviews." },
-        { "label": "Consistency", "value": "Character & set locked", "note": "Reference libraries per role so faces and wardrobe never morph or drift." },
-        { "label": "Revisions", "value": "Three rounds included", "note": "Regenerating failed shots is handled internally, never billed as extra." },
-        { "label": "Delivery", "value": "4K Cinema Master", "note": "Fully color-graded and sound-mixed with vertical 9:16 cutdowns on request." }
+        {
+          "label": "Experience",
+          "value": "8 Months",
+          "note": "Social media content creation and digital marketing agency experience at What Works."
+        },
+        {
+          "label": "Capabilities",
+          "value": "AI & VFX",
+          "note": "AI video teasers, VFX promotional ads, and branded social media reels."
+        },
+        {
+          "label": "Qualification",
+          "value": "B.Tech",
+          "note": "Engineering graduate pursuing video editing and visual craft full-time."
+        },
+        {
+          "label": "Contact",
+          "value": "9963416329",
+          "note": "kolagokulamaruthi@gmail.com · Available remotely (@Gokul_editz18)."
+        }
       ],
-      "crossSellHeading": "Looking for motion graphics or long-form video editing?",
+      "crossSellHeading": "Looking for Motion Graphics or Video Editing projects?",
       "crossSellButton": "Switch to Video Editor",
       "targetPracticeKey": "ve",
-      "ctaEyebrow": "Taking two productions this quarter",
+      "ctaEyebrow": "Work with Me · Remote Studio",
       "ctaHeadline": [
-        { "text": "Send me a scene you", "accent": null },
-        { "text": "can't afford", "accent": true },
-        { "text": "to shoot.", "accent": null }
+        {
+          "text": "Get in touch",
+          "accent": null
+        },
+        {
+          "text": "for AI videos",
+          "accent": true
+        },
+        {
+          "text": "& teasers",
+          "accent": null
+        }
       ],
-      "ctaBody": "Let's collaborate and create something smashing. We'll explore creative feasibility on a quick call.",
+      "ctaBody": "Creating promotional videos, advertisements, and brand-focused AI visuals delivered on schedule.",
       "ctaPoints": [
-        "Replies within one working day",
-        "Invoicing in USD, GBP, EUR or INR",
-        "Full copyright & IP assignment to you"
+        "Email: kolagokulamaruthi@gmail.com",
+        "Phone: +91 9963416329",
+        "YouTube / Studio: @Gokul_editz18 (Remote)"
       ],
-      "ctaPrimary": "Book a 15 min call",
+      "ctaPrimary": "Call 9963416329",
       "ctaSecondary": "See the work",
-      "footerTagline": "Ultra realistic AI film, UGC ads and Dramas · Bengaluru, IST"
+      "footerTagline": "Kola Gokul Maruthi · AI Videos & Visual Storytelling · Remote"
     },
     {
       "key": "ve",
@@ -193,340 +337,477 @@
       "hoverBg": "#C6DAD1",
       "gateNumber": "03",
       "gateTitle": "Video Editor",
-      "gateDescription": "YouTube documentaries, founder essays, podcasts, commercials, and retention-driven cuts.",
-      "heroEyebrow": ["YouTube Essays", "Documentaries", "Commercial Cuts"],
-      "heroHeadline": [
-        { "text": "Narrative cuts", "accent": null },
-        { "text": "built to hold", "accent": true },
-        { "text": "every second", "accent": null }
+      "gateDescription": "Wedding Videos & Invitations, Trailer Cuts, Short Films, Instagram Reels, AI Videos, Corporate Ads & Cover Songs.",
+      "heroEyebrow": [
+        "Instagram Reels",
+        "Trailer Cuts",
+        "Short Films",
+        "Corporate Ads",
+        "Wedding Videos & Invitations",
+        "AI Videos",
+        "Cover Song"
       ],
-      "heroSub": "Long-form YouTube documentaries, high-stakes commercial sizzles, and rhythmic pacing that keeps viewers locked from frame one to the final beat.",
+      "heroHeadline": [
+        {
+          "text": "My work is",
+          "accent": null
+        },
+        {
+          "text": "smart and",
+          "accent": true
+        },
+        {
+          "text": "professional",
+          "accent": null
+        }
+      ],
+      "heroSub": "My name is Gokul Maruthi, I am a Video Editor and B.Tech graduate. Video editing is my passion and interest—with 8 months of experience in social media content creation and 3 months at What Works digital marketing agency.",
       "heroImage": {
-        "url": "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1200&q=80",
-        "alt": "Video Editing Timeline Studio"
+        "url": "/images/maruthi-portrait.png",
+        "alt": "Gokul Maruthi"
       },
       "metrics": [
-        { "label": "Organic views edited", "value": "8.5M", "suffix": "+" },
-        { "label": "Avg video retention", "value": "64", "suffix": "%" },
-        { "label": "Channels & studios", "value": "18", "suffix": "+" },
-        { "label": "Hours on timeline", "value": "4,200", "suffix": "+" }
+        {
+          "label": "Total Experience",
+          "value": "8",
+          "suffix": " Mo"
+        },
+        {
+          "label": "Social Media Editing",
+          "value": "5",
+          "suffix": " Mo"
+        },
+        {
+          "label": "What Works Agency",
+          "value": "3",
+          "suffix": " Mo"
+        },
+        {
+          "label": "Works Featured",
+          "value": "20",
+          "suffix": " videos"
+        }
       ],
-      "clientsLabel": "Creators & Media Teams",
-      "clients": ["Founder Essays", "Vanco Media", "TechBreakdown", "Dragonfruit", "Studio North", "Elevate"],
-      "workHeading": "Edits, paced around the retention graph.",
-      "workingHeading": "Clean timelines, crisp sound design, and zero missed deadlines.",
+      "clientsLabel": "Brands & Projects Featured",
+      "clients": [
+        "What Works Agency",
+        "Gokul Editz",
+        "Sidarth Hospitals",
+        "SR Housing",
+        "Garuda Academy",
+        "The Spaces MTC"
+      ],
+      "workHeading": "My Works — Reels, Trailers, Short Films & Corporate Ads.",
+      "workingHeading": "Skilled in video editing, color correction, motion graphics, and audio enhancement.",
       "processSteps": [
         {
           "number": "01",
-          "title": "Story assembly & A-roll radio edit",
-          "description": "Stripping dead air, tightening storytelling beats, and locking the narrative arc before adding a single graphic."
+          "title": "Story-First Assembly",
+          "description": "Every client brief is a story waiting to be told—structuring reels, trailers, short films, and ads for engagement."
         },
         {
           "number": "02",
-          "title": "B-roll layering, sound & pacing",
-          "description": "Precision J/L cuts, intentional risers, music stems, and custom visual rhythm calibrated to eliminate mid-roll drop-offs."
+          "title": "Editing, Color & Motion",
+          "description": "Precision cutting paired with color correction, motion graphics, and brand-focused visual storytelling."
         },
         {
           "number": "03",
-          "title": "Color grade, mix & shorts extraction",
-          "description": "Broadcast loudness leveling (-14 LUFS), Rec.709 film color pass, and vertical highlight clips carved from the master."
+          "title": "Audio Enhancement & Delivery",
+          "description": "Clean sound design, dialogue and music polish, and delivering high-quality projects within deadlines."
         }
       ],
       "facts": [
-        { "label": "Turnaround", "value": "72h – 5 days", "note": "Fast assembly cuts for weekly channels and multi-cam documentary workflows." },
-        { "label": "Workflow", "value": "Premiere & DaVinci", "note": "Frame.io review links, organized proxies, and clean XML/project handoff." },
-        { "label": "Revisions", "value": "Two rounds included", "note": "Frame-accurate notes resolved same day so your publish schedule never slips." },
-        { "label": "Audio & Grade", "value": "Mastered in-house", "note": "Full sound design, dialogue cleanup, music licensing stems, and film LUT grade." }
+        {
+          "label": "Social Media",
+          "value": "5 Months",
+          "note": "Edited engaging short-form reels and promotional content for social media platforms."
+        },
+        {
+          "label": "Agency Work",
+          "value": "3 Months",
+          "note": "Worked at What Works digital marketing agency creating ads and brand-focused videos."
+        },
+        {
+          "label": "Video Options",
+          "value": "7 Formats",
+          "note": "Wedding Videos & Invitations, Trailer Cuts, Short Films, Instagram Reels, AI Videos, Corporate Ads & Cover Songs."
+        },
+        {
+          "label": "Reach Out",
+          "value": "Remote",
+          "note": "kolagokulamaruthi@gmail.com · 9963416329 · @Gokul_editz18."
+        }
       ],
-      "crossSellHeading": "Need motion graphics or AI video productions instead?",
+      "crossSellHeading": "Explore Motion Graphics or AI Video works instead.",
       "crossSellButton": "Switch to Motion Graphics",
       "targetPracticeKey": "mg",
-      "ctaEyebrow": "Accepting 2 retainer channels",
+      "ctaEyebrow": "Work with Me · Remote Studio",
       "ctaHeadline": [
-        { "text": "Send me your", "accent": null },
-        { "text": "raw footage", "accent": true },
-        { "text": "and watch it breathe.", "accent": null }
+        {
+          "text": "Let's tell your",
+          "accent": null
+        },
+        {
+          "text": "brand's story",
+          "accent": true
+        },
+        {
+          "text": "together",
+          "accent": null
+        }
       ],
-      "ctaBody": "Tell me your channel format and publish cadence on a quick call—I'll map out how we lift your average view duration.",
+      "ctaBody": "Available remotely for Wedding Videos & Invitations, Trailer Cuts, Short Films, Instagram Reels, AI Videos, and Corporate Ads.",
       "ctaPoints": [
-        "Replies within one working day",
-        "Retainer & per-video pricing available",
-        "Dedicated Frame.io & Slack channel"
+        "Email: kolagokulamaruthi@gmail.com",
+        "Phone: +91 9963416329",
+        "YouTube / Studio: @Gokul_editz18 (Remote)"
       ],
-      "ctaPrimary": "Book a 15 min call",
+      "ctaPrimary": "Call 9963416329",
       "ctaSecondary": "See the work",
-      "footerTagline": "Precision video editing & storytelling · Bengaluru, IST"
+      "footerTagline": "Kola Gokul Maruthi · Video Editor · B.Tech · Remote"
     }
   ],
   "projects": [
     {
-      "id": "p-mg-1",
-      "slug": "hydration-serum-hook-test",
-      "title": "Hydration Serum Hook Test",
-      "clientName": "Advanced Agent Marketing",
-      "category": "Talking Head Video",
-      "practiceKey": "mg",
-      "format": "short",
-      "year": 2026,
-      "duration": "0:31",
-      "results": "Hook Rate +42%",
-      "description": "Four openings tested from one shoot day; the pour shot moved to frame one with kinetic captions.",
-      "videoSource": "youtube",
-      "videoUrl": "https://www.youtube.com/watch?v=wo6QF1QOaJE",
-      "resolvedPoster": "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=800&q=80",
-      "featured": true
-    },
-    {
-      "id": "p-mg-2",
-      "slug": "creatine-launch-kinetic-type",
-      "title": "Creatine Launch Kinetic Type",
-      "clientName": "Advanced Agent Marketing",
-      "category": "DTC Ads",
-      "practiceKey": "mg",
-      "format": "short",
-      "year": 2026,
-      "duration": "0:24",
-      "results": "CTR 2.8%",
-      "description": "Led with direct objection handling; typography dynamically animated for sound-off mobile browsing.",
-      "videoSource": "youtube",
-      "videoUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-      "resolvedPoster": "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=800&q=80",
-      "featured": true
-    },
-    {
-      "id": "p-mg-3",
-      "slug": "static-catalogue-motion-ads",
-      "title": "Static Catalogue Motion Ads",
-      "clientName": "Advanced Agent Marketing",
-      "category": "DTC Ads",
+      "id": "canva-reel-01",
+      "slug": "instagram-reel-01",
+      "title": "Instagram Reel 01",
+      "clientName": "Gokul Editz",
+      "category": "Kinetic Reels",
       "practiceKey": "mg",
       "format": "short",
       "year": 2025,
-      "duration": "0:18",
-      "results": "ROAS 3.4x",
-      "description": "Nine product statics transformed into one seamless high-converting vertical carousel scroll.",
-      "videoSource": "youtube",
-      "videoUrl": "https://www.youtube.com/watch?v=ysz5S6PUM-U",
-      "resolvedPoster": "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=800&q=80",
-      "featured": false
+      "duration": null,
+      "results": "Kinetic Reels",
+      "description": "Talking-head social reel featuring kinetic typography, punchy sound cues, and retention pacing.",
+      "videoSource": "direct",
+      "videoUrl": "https://gokulmaruthiportfolio.my.canva.site/videoeditor/_assets/video/c90e1eef36d174a6e218f7d5f0a3e6a2.mp4",
+      "resolvedPoster": "https://gokulmaruthiportfolio.my.canva.site/videoeditor/_assets/video/a5df56192254f697f33a325360dd98a9.jpg",
+      "featured": true
     },
     {
-      "id": "p-mg-4",
-      "slug": "free-trial-pricing-reveal",
-      "title": "Free Trial Pricing Reveal",
-      "clientName": "Advanced Agent Marketing",
-      "category": "Talking Head Video",
+      "id": "canva-reel-04",
+      "slug": "instagram-reel-04",
+      "title": "Instagram Reel 04",
+      "clientName": "Gokul Editz",
+      "category": "Talking Head Motion",
       "practiceKey": "mg",
       "format": "short",
       "year": 2025,
-      "duration": "0:22",
-      "results": "Conversion +28%",
-      "description": "Price numbers land punchy on-screen so voiceover doesn't have to pause to explain terms.",
-      "videoSource": "youtube",
-      "videoUrl": "https://www.youtube.com/watch?v=ScMzIvxBSi4",
-      "resolvedPoster": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",
-      "featured": false
-    },
-    {
-      "id": "p-mg-5",
-      "slug": "margin-report-talking-head",
-      "title": "Vanco Brand Launch Film",
-      "clientName": "Vanco AI",
-      "category": "Launch Video",
-      "practiceKey": "mg",
-      "format": "long",
-      "year": 2026,
-      "duration": "2:15",
-      "results": "120K Organic Views",
-      "description": "High-octane SaaS release overview combining 3D product renders, screen captures, and live demo UI.",
-      "videoSource": "youtube",
-      "videoUrl": "https://www.youtube.com/watch?v=jNQXAC9IVRw",
-      "resolvedPoster": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80",
+      "duration": null,
+      "results": "Talking Head Motion",
+      "description": "Before & After split-screen talking-head edit with grid background motion and animated captions.",
+      "videoSource": "direct",
+      "videoUrl": "https://gokulmaruthiportfolio.my.canva.site/videoeditor/_assets/video/b3806112faa2041539055324294919ff.mp4",
+      "resolvedPoster": "https://gokulmaruthiportfolio.my.canva.site/videoeditor/_assets/video/02b8f832e6c638a95a84bb72347873f7.jpg",
       "featured": true
     },
     {
-      "id": "p-mg-6",
-      "slug": "founder-story-cold-traffic",
-      "title": "Founder Story Cold Traffic",
-      "clientName": "Dragonfruit",
-      "category": "Talking Head Video",
+      "id": "canva-reel-09",
+      "slug": "instagram-reel-09",
+      "title": "Instagram Reel 09",
+      "clientName": "Sidarth Hospitals",
+      "category": "Brand Motion Ads",
       "practiceKey": "mg",
+      "format": "short",
+      "year": 2025,
+      "duration": null,
+      "results": "Brand Motion Ads",
+      "description": "Healthcare specialist promo featuring animated lower-thirds, clean branding, and color correction.",
+      "videoSource": "direct",
+      "videoUrl": "https://gokulmaruthiportfolio.my.canva.site/videoeditor/_assets/video/3128480eb8b5368f818a5abf5489baf0.mp4",
+      "resolvedPoster": "https://gokulmaruthiportfolio.my.canva.site/videoeditor/_assets/video/552daf3455e15224ab39f230ee6f493b.jpg",
+      "featured": false
+    },
+    {
+      "id": "canva-reel-11",
+      "slug": "instagram-reel-11",
+      "title": "Instagram Reel 11 — Wedding Invite",
+      "clientName": "Pelli Pusthakam",
+      "category": "Wedding Videos & Invitations",
+      "practiceKey": "mg,ve",
+      "format": "short",
+      "year": 2025,
+      "duration": null,
+      "results": "Wedding Videos & Invitations",
+      "description": "Animated Telugu wedding invitation motion graphic with botanical framing and calligraphy reveal.",
+      "videoSource": "direct",
+      "videoUrl": "https://gokulmaruthiportfolio.my.canva.site/videoeditor/_assets/video/2bf57d4aa86e0ed0dc7cc341fe497969.mp4",
+      "resolvedPoster": "https://gokulmaruthiportfolio.my.canva.site/videoeditor/_assets/video/6b8052345bf271145ff04e9354282a37.jpg",
+      "featured": false
+    },
+    {
+      "id": "canva-reel-12",
+      "slug": "instagram-reel-12",
+      "title": "Instagram Reel 12 — Color Grid Motion",
+      "clientName": "Gokul Editz",
+      "category": "Kinetic Reels",
+      "practiceKey": "mg",
+      "format": "short",
+      "year": 2025,
+      "duration": null,
+      "results": "Kinetic Reels",
+      "description": "Dynamic multi-tile color grid motion graphics sequence synced to upbeat transitions.",
+      "videoSource": "direct",
+      "videoUrl": "https://gokulmaruthiportfolio.my.canva.site/videoeditor/_assets/video/5875dbe665fc89c6f125ae235b32cde1.mp4",
+      "resolvedPoster": "https://gokulmaruthiportfolio.my.canva.site/videoeditor/_assets/video/148f1c838522077095ca42c49e074331.jpg",
+      "featured": false
+    },
+    {
+      "id": "canva-ai-teaser",
+      "slug": "ai-video-teaser-cut",
+      "title": "AI Video Teaser Cut",
+      "clientName": "Gokul Editz",
+      "category": "AI Videos",
+      "practiceKey": "ai,ve",
       "format": "long",
       "year": 2025,
-      "duration": "6:12",
-      "results": "65% Avg Retention",
-      "description": "Long-form YouTube narrative built for high average view duration with multi-camera motion design.",
-      "videoSource": "youtube",
-      "videoUrl": "https://www.youtube.com/watch?v=e-ORhEE9VVg",
-      "resolvedPoster": "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1200&q=80",
+      "duration": null,
+      "results": "AI Videos",
+      "description": "Cinematic sunset ocean AI video teaser cut directed with atmospheric grading and pacing.",
+      "videoSource": "direct",
+      "videoUrl": "https://gokulmaruthiportfolio.my.canva.site/videoeditor/_assets/video/43dc92c37d6da499b2cca36ef98f1662.mp4",
+      "resolvedPoster": "https://gokulmaruthiportfolio.my.canva.site/videoeditor/_assets/video/e14fa520cfac114f7ac0426eb49bd140.jpg",
+      "featured": true
+    },
+    {
+      "id": "canva-reel-05",
+      "slug": "instagram-reel-05",
+      "title": "Instagram Reel 05",
+      "clientName": "The Spaces MTC",
+      "category": "AI Commercials",
+      "practiceKey": "ai",
+      "format": "short",
+      "year": 2025,
+      "duration": null,
+      "results": "AI Commercials",
+      "description": "AI-assisted brand promo highlighting a seamless journey from consultation to doorstep delivery.",
+      "videoSource": "direct",
+      "videoUrl": "https://gokulmaruthiportfolio.my.canva.site/videoeditor/_assets/video/4cfe352ad26a445e0c23c08daca735ce.mp4",
+      "resolvedPoster": "https://gokulmaruthiportfolio.my.canva.site/videoeditor/_assets/video/905bf26317eeb228cfc7f7a67699c0ac.jpg",
+      "featured": true
+    },
+    {
+      "id": "canva-reel-06",
+      "slug": "instagram-reel-06",
+      "title": "Instagram Reel 06",
+      "clientName": "The Spaces MTC",
+      "category": "AI Commercials",
+      "practiceKey": "ai",
+      "format": "short",
+      "year": 2025,
+      "duration": null,
+      "results": "AI Commercials",
+      "description": "POV luxury interior chandelier AI visual showcase tailored for high-engagement Instagram Reels.",
+      "videoSource": "direct",
+      "videoUrl": "https://gokulmaruthiportfolio.my.canva.site/videoeditor/_assets/video/9d75c48365253743dfff679e598ca710.mp4",
+      "resolvedPoster": "https://gokulmaruthiportfolio.my.canva.site/videoeditor/_assets/video/93ea81eea7315566cc449228d440890f.jpg",
       "featured": false
     },
     {
-      "id": "p-ai-1",
-      "slug": "ai-ugc-six-creators",
-      "title": "Synthetic UGC Six Creators",
-      "clientName": "Verity Studio",
-      "category": "AI Ad",
+      "id": "canva-reel-08",
+      "slug": "instagram-reel-08",
+      "title": "Instagram Reel 08",
+      "clientName": "Sidarth Hospitals",
+      "category": "AI VFX Reels",
       "practiceKey": "ai",
       "format": "short",
-      "year": 2026,
-      "duration": "0:30",
-      "results": "CPA -35%",
-      "description": "Six consistent synthetic presenters generated and cut as native TikTok/Reels user-generated content.",
-      "videoSource": "youtube",
-      "videoUrl": "https://www.youtube.com/watch?v=kJQP7kiw5Fk",
-      "resolvedPoster": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
+      "year": 2025,
+      "duration": null,
+      "results": "AI VFX Reels",
+      "description": "High-impact fighter jet explosion AI VFX visual crafted for bold social media attention.",
+      "videoSource": "direct",
+      "videoUrl": "https://gokulmaruthiportfolio.my.canva.site/videoeditor/_assets/video/191e1d0036274313417109427c286af3.mp4",
+      "resolvedPoster": "https://gokulmaruthiportfolio.my.canva.site/videoeditor/_assets/video/f2472e36fb415dec7ea4137334af5806.jpg",
       "featured": true
     },
     {
-      "id": "p-ai-2",
-      "slug": "vertical-drama-cold-open",
-      "title": "Vertical Drama Cold Open",
-      "clientName": "Dramabox",
-      "category": "Ultra Realistic UGC",
+      "id": "canva-reel-10",
+      "slug": "instagram-reel-10",
+      "title": "Instagram Reel 10",
+      "clientName": "Setspace",
+      "category": "AI Commercials",
       "practiceKey": "ai",
       "format": "short",
-      "year": 2026,
-      "duration": "0:45",
-      "results": "1.4M Views",
-      "description": "Engineered vertical-native; cinematic camera angles directed for 9:16 screens from storyboard to grade.",
-      "videoSource": "youtube",
-      "videoUrl": "https://www.youtube.com/watch?v=fJ9rUzIMcZQ",
-      "resolvedPoster": "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=800&q=80",
+      "year": 2025,
+      "duration": null,
+      "results": "AI Commercials",
+      "description": "Moody atmospheric AI commercial narrative addressing material quality and durability.",
+      "videoSource": "direct",
+      "videoUrl": "https://gokulmaruthiportfolio.my.canva.site/videoeditor/_assets/video/4b3ea85b7181f78ab150d732f5733a12.mp4",
+      "resolvedPoster": "https://gokulmaruthiportfolio.my.canva.site/videoeditor/_assets/video/8bd9a3a1c46a1ce7b1e3402f0d889c91.jpg",
       "featured": false
     },
     {
-      "id": "p-ai-3",
-      "slug": "series-teaser-score",
-      "title": "Pixar 3D & Neo-Noir",
-      "clientName": "Elevate Superfoods",
-      "category": "DTC Ads",
-      "practiceKey": "ai",
-      "format": "short",
-      "year": 2026,
-      "duration": "0:25",
-      "results": "ROAS 4.1x",
-      "description": "Over 300 generated frames distilled into nineteen shots with locked character physics and lighting.",
-      "videoSource": "youtube",
-      "videoUrl": "https://www.youtube.com/watch?v=3JZ_D3ELwOQ",
-      "resolvedPoster": "https://images.unsplash.com/photo-1563089145-599997674d42?auto=format&fit=crop&w=800&q=80",
-      "featured": true
-    },
-    {
-      "id": "p-ai-4",
-      "slug": "photoreal-product-hero",
-      "title": "Photoreal Product Hero",
-      "clientName": "Grounding Co",
-      "category": "DTC Ads",
-      "practiceKey": "ai",
-      "format": "short",
-      "year": 2026,
-      "duration": "0:20",
-      "results": "Engagement +60%",
-      "description": "Actor face and product container locked across every frame, reading convincingly as a 7-figure commercial shoot.",
-      "videoSource": "youtube",
-      "videoUrl": "https://www.youtube.com/watch?v=L_LUpnjgPso",
-      "resolvedPoster": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80",
-      "featured": false
-    },
-    {
-      "id": "p-ai-5",
-      "slug": "cybernetic-short-film",
-      "title": "The Last Signal (Episodic)",
-      "clientName": "PocketFM Studio",
-      "category": "Cinematic Short",
-      "practiceKey": "ai",
-      "format": "long",
-      "year": 2026,
-      "duration": "4:18",
-      "results": "82% Completion",
-      "description": "Multi-scene sci-fi episodic pilot featuring character face consistency, custom synthesized voices, and dynamic lighting.",
-      "videoSource": "youtube",
-      "videoUrl": "https://www.youtube.com/watch?v=21X5lGlDOfg",
-      "resolvedPoster": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80",
-      "featured": true
-    },
-    {
-      "id": "p-ve-1",
-      "slug": "youtube-documentary-deep-dive",
-      "title": "How Startups Break Scale",
-      "clientName": "TechBreakdown",
-      "category": "YouTube Documentary",
-      "practiceKey": "ve",
-      "format": "long",
-      "year": 2026,
-      "duration": "18:42",
-      "results": "68% Avg Retention",
-      "description": "18-minute narrative essay edited with archival pulls, rhythmic sound risers, and structured act breaks.",
-      "videoSource": "youtube",
-      "videoUrl": "https://www.youtube.com/watch?v=jNQXAC9IVRw",
-      "resolvedPoster": "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1200&q=80",
-      "featured": true
-    },
-    {
-      "id": "p-ve-2",
-      "slug": "founder-podcast-hook-cut",
-      "title": "Founder Podcast Cold Open",
-      "clientName": "Vanco Media",
-      "category": "Talking Head & Podcast",
-      "practiceKey": "ve",
-      "format": "short",
-      "year": 2026,
-      "duration": "0:48",
-      "results": "920K Reels Views",
-      "description": "Multi-cam podcast clip tightened to zero dead air with rapid B-roll reaction cuts and custom sound bed.",
-      "videoSource": "youtube",
-      "videoUrl": "https://www.youtube.com/watch?v=wo6QF1QOaJE",
-      "resolvedPoster": "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=800&q=80",
-      "featured": true
-    },
-    {
-      "id": "p-ve-3",
-      "slug": "athletic-brand-sizzle-reel",
-      "title": "Apex Performance Anthem",
-      "clientName": "Studio North",
-      "category": "Commercial Cut",
-      "practiceKey": "ve",
-      "format": "long",
-      "year": 2026,
-      "duration": "1:30",
-      "results": "Watch-Through 74%",
-      "description": "High-tempo commercial edit built around speed-ramps, percussive foley hits, and Kodak 2383 film emulation.",
-      "videoSource": "youtube",
-      "videoUrl": "https://www.youtube.com/watch?v=e-ORhEE9VVg",
-      "resolvedPoster": "https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=1200&q=80",
-      "featured": false
-    },
-    {
-      "id": "p-ve-4",
-      "slug": "day-in-life-creator-cut",
-      "title": "60-Second Studio Walkthrough",
-      "clientName": "Founder Essays",
-      "category": "Short-Form Edit",
+      "id": "canva-reel-02",
+      "slug": "instagram-reel-02",
+      "title": "Instagram Reel 02",
+      "clientName": "Bridal Studio",
+      "category": "Instagram Reels",
       "practiceKey": "ve",
       "format": "short",
       "year": 2025,
-      "duration": "0:58",
-      "results": "Shares 14K+",
-      "description": "Match-cut storytelling sequence turning 4 hours of handheld vlog footage into a punchy vertical narrative.",
-      "videoSource": "youtube",
-      "videoUrl": "https://www.youtube.com/watch?v=ScMzIvxBSi4",
-      "resolvedPoster": "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=800&q=80",
+      "duration": null,
+      "results": "Instagram Reels",
+      "description": "Clean bridal showcase talking-head edit with picture-in-picture overlay and smooth cuts.",
+      "videoSource": "direct",
+      "videoUrl": "https://gokulmaruthiportfolio.my.canva.site/videoeditor/_assets/video/1b35ec125ae301ff3eb5a371511702e0.mp4",
+      "resolvedPoster": "https://gokulmaruthiportfolio.my.canva.site/videoeditor/_assets/video/62e55fe20ec50236c752da17ab8a016b.jpg",
+      "featured": true
+    },
+    {
+      "id": "canva-reel-03",
+      "slug": "instagram-reel-03-valla-edits",
+      "title": "Instagram Reel 03 — Valla Edit's",
+      "clientName": "Gokul Editz",
+      "category": "Instagram Reels",
+      "practiceKey": "ve",
+      "format": "short",
+      "year": 2025,
+      "duration": null,
+      "results": "Instagram Reels",
+      "description": "Moody overhead bedroom narrative reel with rhythmic sound enhancement and color grading.",
+      "videoSource": "direct",
+      "videoUrl": "https://gokulmaruthiportfolio.my.canva.site/videoeditor/_assets/video/0db8e5012b1135008239f57857aac54a.mp4",
+      "resolvedPoster": "https://gokulmaruthiportfolio.my.canva.site/videoeditor/_assets/video/c889fe0e271e791e55ece01bdc2609e0.jpg",
+      "featured": false
+    },
+    {
+      "id": "canva-reel-07",
+      "slug": "instagram-reel-07",
+      "title": "Instagram Reel 07",
+      "clientName": "The Spaces MTC",
+      "category": "Instagram Reels",
+      "practiceKey": "ve",
+      "format": "short",
+      "year": 2025,
+      "duration": null,
+      "results": "Instagram Reels",
+      "description": "Interior architectural walkthrough reel edited with crisp pacing and visual flow.",
+      "videoSource": "direct",
+      "videoUrl": "https://gokulmaruthiportfolio.my.canva.site/videoeditor/_assets/video/cdad7993e2a7af963d2e8e86f9ad6fbc.mp4",
+      "resolvedPoster": "https://gokulmaruthiportfolio.my.canva.site/videoeditor/_assets/video/9065e21d3ef118636472280432df1894.jpg",
+      "featured": false
+    },
+    {
+      "id": "canva-short-film",
+      "slug": "short-film",
+      "title": "Short Film",
+      "clientName": "Garuda Academy",
+      "category": "Short Films",
+      "practiceKey": "ve",
+      "format": "long",
+      "year": 2025,
+      "duration": null,
+      "results": "Short Films",
+      "description": "Short film showcase opening with animated silhouette sequence and narrative assembly.",
+      "videoSource": "direct",
+      "videoUrl": "https://gokulmaruthiportfolio.my.canva.site/videoeditor/_assets/video/4d890e7f4746677613f4a1ea96a92c45.mp4",
+      "resolvedPoster": "https://gokulmaruthiportfolio.my.canva.site/videoeditor/_assets/video/9cc0c7b22415d7f3f50334362f9e5a11.jpg",
+      "featured": true
+    },
+    {
+      "id": "canva-cover-song",
+      "slug": "cover-song",
+      "title": "Cover Song",
+      "clientName": "Gokul Editz",
+      "category": "Cover Song",
+      "practiceKey": "ve",
+      "format": "long",
+      "year": 2025,
+      "duration": null,
+      "results": "Cover Song",
+      "description": "Music cover song edit synchronized to vocal beats with clean color grading and cuts.",
+      "videoSource": "direct",
+      "videoUrl": "https://gokulmaruthiportfolio.my.canva.site/videoeditor/_assets/video/10fe7c0c85c64b7d5c9d085b0f99ec8e.mp4",
+      "resolvedPoster": "https://gokulmaruthiportfolio.my.canva.site/videoeditor/_assets/video/8ee65da95f2a52541d490305f1c6e24c.jpg",
+      "featured": false
+    },
+    {
+      "id": "canva-corp-ad-01",
+      "slug": "corporate-ad-01",
+      "title": "Corporate Ad 01",
+      "clientName": "SR Housing & Constructions",
+      "category": "Corporate Ads",
+      "practiceKey": "ve",
+      "format": "long",
+      "year": 2025,
+      "duration": null,
+      "results": "Corporate Ads",
+      "description": "Promotional real estate corporate advertisement crafted for brand trust and clarity.",
+      "videoSource": "direct",
+      "videoUrl": "https://gokulmaruthiportfolio.my.canva.site/videoeditor/_assets/video/3f9ead6f11a08395572de69e0eb188bd.mp4",
+      "resolvedPoster": "https://gokulmaruthiportfolio.my.canva.site/videoeditor/_assets/video/9dbd20e1a4cb143de6c77aa1f9ff724e.jpg",
+      "featured": true
+    },
+    {
+      "id": "canva-corp-ad-02",
+      "slug": "corporate-ad-02",
+      "title": "Corporate Ad 02",
+      "clientName": "Garuda Academy",
+      "category": "Corporate Ads",
+      "practiceKey": "ve",
+      "format": "long",
+      "year": 2025,
+      "duration": null,
+      "results": "Corporate Ads",
+      "description": "Digital marketing agency corporate ad cut with crisp voice enhancement and pacing.",
+      "videoSource": "direct",
+      "videoUrl": "https://gokulmaruthiportfolio.my.canva.site/videoeditor/_assets/video/9b2b2a7f8a47275c426999599c4a23c6.mp4",
+      "resolvedPoster": "https://gokulmaruthiportfolio.my.canva.site/videoeditor/_assets/video/c7349aa94853822459ceae300294bcfa.jpg",
+      "featured": false
+    },
+    {
+      "id": "canva-trailer-01",
+      "slug": "trailer-cut-01",
+      "title": "Trailer Cut 01",
+      "clientName": "Gokul Editz",
+      "category": "Trailer Cuts",
+      "practiceKey": "ve",
+      "format": "long",
+      "year": 2025,
+      "duration": null,
+      "results": "Trailer Cuts",
+      "description": "Dramatic action trailer cut with tense pacing, sharp transitions, and sound design.",
+      "videoSource": "direct",
+      "videoUrl": "https://gokulmaruthiportfolio.my.canva.site/videoeditor/_assets/video/c96b0d0dd4e1baeb732116586fe45c5d.mp4",
+      "resolvedPoster": "https://gokulmaruthiportfolio.my.canva.site/videoeditor/_assets/video/f9177ab1352ebe02b33aafa464a24d2c.jpg",
+      "featured": true
+    },
+    {
+      "id": "canva-trailer-02",
+      "slug": "trailer-cut-02",
+      "title": "Trailer Cut 02",
+      "clientName": "Gokul Editz",
+      "category": "Trailer Cuts",
+      "practiceKey": "ve",
+      "format": "long",
+      "year": 2025,
+      "duration": null,
+      "results": "Trailer Cuts",
+      "description": "Immersive audio-driven trailer edit built around spatial risers and rhythmic blackouts.",
+      "videoSource": "direct",
+      "videoUrl": "https://gokulmaruthiportfolio.my.canva.site/videoeditor/_assets/video/31dd2b2284326463c02a4473e8dac107.mp4",
+      "resolvedPoster": "https://gokulmaruthiportfolio.my.canva.site/videoeditor/_assets/video/af83a79002ab1ca9996225df6566a234.jpg",
+      "featured": false
+    },
+    {
+      "id": "canva-trailer-03",
+      "slug": "trailer-cut-03-wedding",
+      "title": "Wedding Highlights & Trailer 03",
+      "clientName": "Gokul Editz",
+      "category": "Wedding Videos & Invitations",
+      "practiceKey": "ve",
+      "format": "long",
+      "year": 2025,
+      "duration": null,
+      "results": "Wedding Videos & Invitations",
+      "description": "Vibrant traditional wedding highlight cut featuring festive pacing and rich color correction.",
+      "videoSource": "direct",
+      "videoUrl": "https://gokulmaruthiportfolio.my.canva.site/videoeditor/_assets/video/0c4bcd5e2a863b5cd725c603219580b0.mp4",
+      "resolvedPoster": "https://gokulmaruthiportfolio.my.canva.site/videoeditor/_assets/video/0d93c3f7f23c10e3c6a41796d2e4aa11.jpg",
       "featured": false
     }
   ],
-  "testimonials": [
-    {
-      "quote": "Kola transformed our raw talking head footage into ads that actually drive positive ROAS. Our hook rate doubled in the first week.",
-      "clientName": "Arjun Mehta",
-      "role": "Head of Growth",
-      "company": "Elevate Superfoods"
-    },
-    {
-      "quote": "The cinematic AI work Kola delivered looked indistinguishable from our studio-shot footage. Unbelievable turnaround time and execution.",
-      "clientName": "Sarah Jenkins",
-      "role": "Creative Producer",
-      "company": "Verity Studios"
-    }
-  ]
+  "testimonials": []
 }

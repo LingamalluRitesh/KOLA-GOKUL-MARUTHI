@@ -1012,6 +1012,10 @@ export default function AdminPage() {
                       {p.gateTitle || p.name} ({p.key})
                     </option>
                   ))}
+                  <option value="mg,ve">Motion Graphics + Video Editor (mg,ve)</option>
+                  <option value="ai,ve">AI Video + Video Editor (ai,ve)</option>
+                  <option value="ve,mg">Video Editor + Motion Graphics (ve,mg)</option>
+                  <option value="both">All Practices (both)</option>
                 </select>
               </div>
 
