@@ -15,9 +15,9 @@
     ],
     "gateLede": "Pick a practice and the site cuts to it. Different work, different numbers.",
     "gateImage": {
-      "url": "/images/gate-portrait.jpg",
-      "alt": "Editorial studio portrait",
-      "position": "50% 20%"
+      "url": "/images/maruthi-portrait.png",
+      "alt": "Kola Gokul Maruthi portrait",
+      "position": "50% 15%"
     },
     "navLinks": [
       { "label": "Work", "href": "#work" },

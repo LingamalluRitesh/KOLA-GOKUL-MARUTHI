@@ -172,14 +172,14 @@ export function GateModal({
         </header>
 
         {/* Main Hero Split Area */}
-        <div className="relative flex-1 flex items-center w-full max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-20 py-10 sm:py-12 min-h-[360px]">
-          {/* Left Editorial Headline Block */}
-          <div className="relative z-20 max-w-2xl">
-            <div className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.2em] text-ink-muted mb-5">
+        <div className="relative flex-1 flex items-center w-full max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-20 pt-8 sm:pt-12 pb-6 min-h-[340px]">
+          {/* Left Editorial Headline Block (Strictly ABOVE portrait: z-20) */}
+          <div className="relative z-20 max-w-xl lg:max-w-2xl">
+            <div className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.2em] text-ink-muted mb-4 sm:mb-5">
               {settings.gateEyebrow}
             </div>
 
-            <h1 className="font-display text-5xl sm:text-7xl lg:text-[5.25rem] font-extrabold tracking-[-0.03em] leading-[0.94] text-ink">
+            <h1 className="font-display text-4xl sm:text-6xl lg:text-[5rem] font-extrabold tracking-[-0.03em] leading-[0.94] text-ink">
               {settings.gateHeadline?.map((segment, idx) => (
                 <span
                   key={idx}
@@ -195,21 +195,32 @@ export function GateModal({
               ))}
             </h1>
 
-            <p className="font-body text-base sm:text-lg text-ink-muted max-w-md mt-6 leading-relaxed">
+            <p className="font-body text-sm sm:text-lg text-ink-muted max-w-md mt-5 sm:mt-6 leading-relaxed">
               {settings.gateLede ||
                 "Pick a practice and the site cuts to it. Different work, different numbers."}
             </p>
           </div>
 
-          {/* Right Side-Profile Editorial Portrait */}
+          {/* Right Blended Portrait (Reduced size, cleanly behind text z-10) */}
           {settings.gateImage?.url && (
-            <div className="pointer-events-none hidden md:flex items-end justify-end absolute right-[6%] lg:right-[14%] bottom-[-110px] lg:bottom-[-130px] h-[95%] lg:h-[108%] z-10">
+            <div className="pointer-events-none flex items-end justify-end absolute right-2 sm:right-[4%] lg:right-[7%] bottom-0 z-10 h-[210px] sm:h-[290px] md:h-[360px] lg:h-[420px] xl:h-[460px] opacity-90 sm:opacity-100">
+              {/* Soft color-matched ambient glow behind subject */}
+              <div
+                className="absolute inset-x-6 bottom-4 top-10 rounded-full blur-3xl transition-colors duration-500 -z-10 opacity-25"
+                style={{
+                  backgroundColor: hoveredPractice ? hoveredPractice.accent : "#8C877D",
+                }}
+              />
               <img
                 src={settings.gateImage.url}
                 alt={settings.gateImage.alt || settings.ownerName}
-                className="h-full w-auto object-contain object-bottom mix-blend-multiply contrast-110 opacity-95 select-none"
+                className="h-full w-auto object-contain object-bottom select-none contrast-[1.03] saturate-[0.94] transition-all duration-500"
                 style={{
-                  objectPosition: settings.gateImage.position || "50% 20%",
+                  objectPosition: settings.gateImage.position || "50% 15%",
+                  WebkitMaskImage:
+                    "linear-gradient(to bottom, black 78%, transparent 100%)",
+                  maskImage:
+                    "linear-gradient(to bottom, black 78%, transparent 100%)",
                 }}
               />
             </div>

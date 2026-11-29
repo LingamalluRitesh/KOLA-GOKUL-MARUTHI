@@ -41,73 +41,102 @@ export function HeroSection({ practice, settings }: HeroSectionProps) {
           </span>
         </motion.div>
 
-        {/* Main Headline */}
-        <div className="max-w-5xl">
-          <motion.h1
-            key={`headline-${practice.key}`}
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="font-display text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-extrabold tracking-tight leading-[0.92] text-ink"
-          >
-            {practice.heroHeadline?.map((segment, idx) => (
-              <span
-                key={idx}
-                className={segment.accent ? "transition-colors duration-500 inline-block" : ""}
-                style={segment.accent ? { color: practice.accent } : undefined}
+        {/* Main Hero Content + Blended Portrait */}
+        <div className="relative flex flex-col md:block">
+          {/* Headline & CTA Stack (Strictly ABOVE photo: z-20) */}
+          <div className="relative z-20 max-w-3xl lg:max-w-4xl">
+            <motion.h1
+              key={`headline-${practice.key}`}
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="font-display text-5xl sm:text-7xl md:text-7xl lg:text-8xl font-extrabold tracking-tight leading-[0.92] text-ink"
+            >
+              {practice.heroHeadline?.map((segment, idx) => (
+                <span
+                  key={idx}
+                  className={segment.accent ? "transition-colors duration-500 inline-block" : ""}
+                  style={segment.accent ? { color: practice.accent } : undefined}
+                >
+                  {segment.text}{" "}
+                </span>
+              ))}
+            </motion.h1>
+
+            <motion.p
+              key={`sub-${practice.key}`}
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              className="font-body text-lg sm:text-2xl text-ink-muted max-w-2xl mt-7 font-normal leading-relaxed"
+            >
+              {practice.heroSub}
+            </motion.p>
+
+            {/* Action Buttons */}
+            <motion.div
+              key={`cta-${practice.key}`}
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+              className="flex flex-wrap items-center gap-4 mt-9"
+            >
+              <a
+                href={settings.calendarUrl || "#contact"}
+                target={settings.calendarUrl.startsWith("http") ? "_blank" : "_self"}
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-mono text-sm font-semibold tracking-tight text-paper transition-all duration-300 shadow-md hover:shadow-xl hover:scale-105"
+                style={{ backgroundColor: practice.accent }}
               >
-                {segment.text}{" "}
-              </span>
-            ))}
-          </motion.h1>
+                <Calendar className="w-4 h-4" />
+                <span>{practice.ctaPrimary || "Book a 15 min call"}</span>
+              </a>
 
-          <motion.p
-            key={`sub-${practice.key}`}
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="font-body text-xl sm:text-2xl md:text-3xl text-ink-muted max-w-3xl mt-8 font-normal leading-relaxed"
-          >
-            {practice.heroSub}
-          </motion.p>
+              <a
+                href="#work"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-mono text-sm font-semibold tracking-tight border border-rule hover:border-ink bg-paper/75 backdrop-blur-sm hover:bg-ink hover:text-paper transition-all duration-300"
+              >
+                <span>{practice.ctaSecondary || "See the work"}</span>
+                <ArrowDown className="w-4 h-4" />
+              </a>
+            </motion.div>
+          </div>
 
-          {/* Action Buttons */}
-          <motion.div
-            key={`cta-${practice.key}`}
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="flex flex-wrap items-center gap-4 mt-10"
-          >
-            <a
-              href={settings.calendarUrl || "#contact"}
-              target={settings.calendarUrl.startsWith("http") ? "_blank" : "_self"}
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-mono text-sm font-semibold tracking-tight text-paper transition-all duration-300 shadow-md hover:shadow-xl hover:scale-105"
-              style={{ backgroundColor: practice.accent }}
+          {/* Blended Portrait (Reduced compact size, sits behind text z-10) */}
+          {settings.gateImage?.url && (
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.25 }}
+              className="pointer-events-none relative mx-auto mt-8 md:mt-0 md:mx-0 md:absolute md:right-0 lg:right-4 md:-bottom-16 z-10 h-[250px] sm:h-[290px] md:h-[310px] lg:h-[360px] xl:h-[390px] flex items-end justify-center md:justify-end"
             >
-              <Calendar className="w-4 h-4" />
-              <span>{practice.ctaPrimary || "Book a 15 min call"}</span>
-            </a>
-
-            <a
-              href="#work"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-mono text-sm font-semibold tracking-tight border border-rule hover:border-ink bg-paper/60 hover:bg-ink hover:text-paper transition-all duration-300"
-            >
-              <span>{practice.ctaSecondary || "See the work"}</span>
-              <ArrowDown className="w-4 h-4" />
-            </a>
-          </motion.div>
+              <div
+                className="absolute inset-6 rounded-full blur-3xl opacity-20 -z-10 transition-colors duration-500"
+                style={{ backgroundColor: practice.accent }}
+              />
+              <img
+                src={settings.gateImage.url}
+                alt={settings.gateImage.alt || settings.ownerName}
+                className="h-full w-auto object-contain object-bottom select-none contrast-[1.03] saturate-[0.94]"
+                style={{
+                  WebkitMaskImage:
+                    "linear-gradient(to bottom, black 75%, transparent 100%)",
+                  maskImage:
+                    "linear-gradient(to bottom, black 75%, transparent 100%)",
+                }}
+              />
+            </motion.div>
+          )}
         </div>
 
-        {/* Dashboard Metrics Cards */}
+        {/* Dashboard Metrics Cards (Strictly ABOVE portrait: z-20) */}
         <motion.div
           id="proof"
           key={`metrics-${practice.key}`}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.35 }}
-          className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mt-16 pt-12 border-t border-rule scroll-mt-24"
+          className="relative z-20 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mt-12 md:mt-16 pt-12 border-t border-rule scroll-mt-24 bg-paper/65 backdrop-blur-sm"
         >
           {practice.metrics?.map((metric, idx) => (
             <div
