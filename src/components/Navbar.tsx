@@ -39,8 +39,11 @@ export function Navbar({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
         {/* Brand / Logo */}
         <div className="flex items-center gap-3 shrink-0">
-          <a
-            href="#top"
+          {/* Brand / Logo returns to Opening Gate */}
+          <button
+            type="button"
+            onClick={onOpenGate}
+            title="Return to opening practice selector"
             className="group flex items-baseline gap-2 font-display text-lg sm:text-2xl font-bold tracking-tight text-ink hover:text-accent transition-colors"
           >
             <span>{settings.ownerName.split(" ")[0]}</span>
@@ -48,16 +51,17 @@ export function Navbar({
               className="inline-block w-2.5 h-2.5 rounded-full transition-colors duration-300"
               style={{ backgroundColor: activePractice.accent }}
             />
-          </a>
+          </button>
 
           {/* Gate Reset Button */}
           <button
+            type="button"
             onClick={onOpenGate}
             title="Switch practice via full-screen Gate"
-            className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-rule-mid hover:border-ink text-xs font-mono text-ink-muted hover:text-ink transition-all"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-rule-mid hover:border-ink text-xs font-mono text-ink-muted hover:text-ink transition-all"
           >
             <Compass className="w-3.5 h-3.5" />
-            <span>Practices</span>
+            <span className="hidden sm:inline">Practices</span>
           </button>
         </div>
 

@@ -18,34 +18,52 @@ export default function PortfolioPage() {
   const [isGateOpen, setIsGateOpen] = useState<boolean>(false);
   const [isMounted, setIsMounted] = useState<boolean>(false);
 
-  // Fetch updated data from API if available
+  // Fetch updated data and sync Gate state with URL (?practice=mg|ai|ve)
   useEffect(() => {
     setIsMounted(true);
-    const savedPractice = sessionStorage.getItem("selected_practice") || localStorage.getItem("selected_practice");
-    const hasSeenGate = sessionStorage.getItem("has_seen_gate_session");
 
-    if (savedPractice) {
-      setActivePracticeKey(savedPractice);
-    }
+    const syncFromUrl = (gateEnabled: boolean, validKeys: string[]) => {
+      const params = new URLSearchParams(window.location.search);
+      const urlPractice = params.get("practice");
+      if (urlPractice && validKeys.includes(urlPractice)) {
+        setActivePracticeKey(urlPractice);
+        setIsGateOpen(false);
+      } else if (gateEnabled) {
+        setIsGateOpen(true);
+      } else {
+        setIsGateOpen(false);
+      }
+    };
+
+    const defaultKeys = (defaultData.practices || []).map((p: any) => p.key);
+    syncFromUrl(Boolean((defaultData.settings as any)?.gateEnabled), defaultKeys);
 
     fetch("/api/content", { cache: "no-store" })
       .then((res) => (res.ok ? res.json() : null))
       .then((remoteData: PortfolioData | null) => {
         if (remoteData) {
           setData(remoteData);
-          if (!hasSeenGate && remoteData.settings?.gateEnabled) {
-            setIsGateOpen(true);
-          }
-        } else if (!hasSeenGate && (defaultData.settings as any)?.gateEnabled) {
-          setIsGateOpen(true);
+          const keys = remoteData.practices.map((p) => p.key);
+          syncFromUrl(Boolean(remoteData.settings?.gateEnabled), keys);
         }
       })
       .catch((err) => {
         console.log("Using cached initial content:", err);
-        if (!hasSeenGate && (defaultData.settings as any)?.gateEnabled) {
-          setIsGateOpen(true);
-        }
       });
+
+    const handlePopState = () => {
+      const params = new URLSearchParams(window.location.search);
+      const urlPractice = params.get("practice");
+      if (urlPractice) {
+        setActivePracticeKey(urlPractice);
+        setIsGateOpen(false);
+      } else {
+        setIsGateOpen(true);
+      }
+    };
+
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
   }, []);
 
   // Find active practice config and preview practice when hovering Navbar options
@@ -83,10 +101,17 @@ export default function PortfolioPage() {
   const handleSelectPractice = (practiceKey: string) => {
     setActivePracticeKey(practiceKey);
     setHoveredPracticeKey(null);
-    localStorage.setItem("selected_practice", practiceKey);
-    sessionStorage.setItem("selected_practice", practiceKey);
-    sessionStorage.setItem("has_seen_gate_session", "true");
     setIsGateOpen(false);
+    window.history.pushState({}, "", `/?practice=${encodeURIComponent(practiceKey)}`);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleOpenGate = () => {
+    setHoveredPracticeKey(null);
+    setIsGateOpen(true);
+    if (window.location.search) {
+      window.history.pushState({}, "", "/");
+    }
   };
 
   if (!isMounted) {
@@ -115,7 +140,7 @@ export default function PortfolioPage() {
         activePractice={activePractice}
         onSelectPractice={handleSelectPractice}
         onHoverPractice={setHoveredPracticeKey}
-        onOpenGate={() => setIsGateOpen(true)}
+        onOpenGate={handleOpenGate}
         settings={data.settings}
       />
 
