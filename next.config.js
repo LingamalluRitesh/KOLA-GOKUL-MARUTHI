@@ -1,20 +1,18 @@
+const isGithubPages = process.env.GITHUB_PAGES === "true";
+const repoName = "KOLA-GOKUL-MARUTHI";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  output: "export",
+  trailingSlash: true,
   reactStrictMode: true,
+  basePath: isGithubPages ? `/${repoName}` : "",
+  assetPrefix: isGithubPages ? `/${repoName}/` : "",
+  env: {
+    NEXT_PUBLIC_BASE_PATH: isGithubPages ? `/${repoName}` : "",
+  },
   images: {
-    domains: [
-      'images.unsplash.com',
-      'res.cloudinary.com',
-      'embed-ssl.wistia.com',
-      'i.ytimg.com',
-      'vumbnail.com',
-    ],
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: '**',
-      },
-    ],
+    unoptimized: true,
   },
 };
 

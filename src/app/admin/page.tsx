@@ -1,14 +1,11 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import defaultData from "@/data/portfolio-content.json";
+import { withBasePath } from "@/lib/utils";
 import {
   PortfolioData,
   ProjectItem,
-  PracticeConfig,
-  MetricItem,
-  ProcessStep,
-  FactItem,
-  TestimonialItem,
 } from "@/types/portfolio";
 import {
   Lock,
@@ -18,7 +15,6 @@ import {
   Trash2,
   Edit3,
   ExternalLink,
-  Sliders,
   FolderKanban,
   User,
   ShieldCheck,
@@ -26,9 +22,25 @@ import {
   Eye,
   LogOut,
   Palette,
-  Layers,
-  Sparkles,
+  Download,
+  Github,
+  RotateCcw,
 } from "lucide-react";
+
+const ALLOWED_PIN_HASHES = [
+  "ad18d45656560dec7dc1335e748b64fcde70d60fcfe9b7d9235017b747ed1111", // maruthi2026
+  "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9", // admin123
+];
+
+async function sha256Hex(text: string): Promise<string> {
+  if (typeof window !== "undefined" && window.crypto?.subtle) {
+    const buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+    return Array.from(new Uint8Array(buf))
+      .map((b) => b.toString(16).padStart(2, "0"))
+      .join("");
+  }
+  return "";
+}
 
 export default function AdminPage() {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
@@ -36,50 +48,63 @@ export default function AdminPage() {
   const [authError, setAuthError] = useState<string>("");
 
   const [data, setData] = useState<PortfolioData | null>(null);
-  const [activeTab, setActiveTab] = useState<"profile" | "practices" | "projects" | "process">("projects");
+  const [activeTab, setActiveTab] = useState<"projects" | "practices" | "profile" | "process" | "publish">("projects");
   const [activePracticeIndex, setActivePracticeIndex] = useState<number>(0);
   const [isSaving, setIsSaving] = useState<boolean>(false);
   const [saveMessage, setSaveMessage] = useState<string>("");
+  const [hasLocalDraft, setHasLocalDraft] = useState<boolean>(false);
+
+  // GitHub static publishing credentials (stored only in browser localStorage)
+  const [ghRepo, setGhRepo] = useState<string>("LingamalluRitesh/KOLA-GOKUL-MARUTHI");
+  const [ghBranch, setGhBranch] = useState<string>("main");
+  const [ghToken, setGhToken] = useState<string>("");
 
   // Project editing modal state
   const [editingProject, setEditingProject] = useState<ProjectItem | null>(null);
   const [isProjectModalOpen, setIsProjectModalOpen] = useState<boolean>(false);
 
-  // Check auth session
+  const loadContent = () => {
+    try {
+      const draft = localStorage.getItem("portfolio_draft_data");
+      if (draft) {
+        setData(JSON.parse(draft) as PortfolioData);
+        setHasLocalDraft(true);
+        return;
+      }
+    } catch {
+      // ignore corrupted draft
+    }
+    setData(defaultData as unknown as PortfolioData);
+    setHasLocalDraft(false);
+  };
+
+  // Check auth session & saved GitHub settings
   useEffect(() => {
     const token = localStorage.getItem("portfolio_admin_auth");
+    const savedRepo = localStorage.getItem("portfolio_gh_repo");
+    const savedBranch = localStorage.getItem("portfolio_gh_branch");
+    const savedGhToken = localStorage.getItem("portfolio_gh_token");
+    if (savedRepo) setGhRepo(savedRepo);
+    if (savedBranch) setGhBranch(savedBranch);
+    if (savedGhToken) setGhToken(savedGhToken);
+
     if (token) {
       setIsAuthenticated(true);
       loadContent();
     }
   }, []);
 
-  const loadContent = () => {
-    fetch("/api/content", { cache: "no-store" })
-      .then((res) => res.json())
-      .then((json) => setData(json))
-      .catch((err) => console.error("Error loading content:", err));
-  };
-
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setAuthError("");
-    try {
-      const res = await fetch("/api/auth", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ pin: pinInput }),
-      });
-      const json = await res.json();
-      if (json.success) {
-        localStorage.setItem("portfolio_admin_auth", json.token);
-        setIsAuthenticated(true);
-        loadContent();
-      } else {
-        setAuthError(json.message || "Invalid access PIN. Try 'maruthi2026'");
-      }
-    } catch {
-      setAuthError("Failed to authenticate");
+    const hash = await sha256Hex(pinInput.trim());
+    const fallbackMatch = !hash && (pinInput.trim() === "maruthi2026" || pinInput.trim() === "admin123");
+    if (ALLOWED_PIN_HASHES.includes(hash) || fallbackMatch) {
+      localStorage.setItem("portfolio_admin_auth", hash || "authenticated");
+      setIsAuthenticated(true);
+      loadContent();
+    } else {
+      setAuthError("Invalid access PIN. Try 'maruthi2026'");
     }
   };
 
@@ -88,29 +113,102 @@ export default function AdminPage() {
     setIsAuthenticated(false);
   };
 
-  const handleSaveAll = async () => {
+  const handleSaveDraft = () => {
     if (!data) return;
+    localStorage.setItem("portfolio_draft_data", JSON.stringify(data));
+    setHasLocalDraft(true);
+    setSaveMessage("Saved local preview! Click View Preview to test.");
+    setTimeout(() => setSaveMessage(""), 4000);
+  };
+
+  const handleResetDraft = () => {
+    localStorage.removeItem("portfolio_draft_data");
+    setData(defaultData as unknown as PortfolioData);
+    setHasLocalDraft(false);
+    setSaveMessage("Draft cleared. Restored published portfolio data.");
+    setTimeout(() => setSaveMessage(""), 4000);
+  };
+
+  const handleDownloadJson = () => {
+    if (!data) return;
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "portfolio-content.json";
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const handlePublishGithub = async () => {
+    if (!data) return;
+    if (!ghToken.trim()) {
+      setActiveTab("publish");
+      setSaveMessage("Enter your GitHub Token in Publish & GitHub tab first.");
+      setTimeout(() => setSaveMessage(""), 4500);
+      return;
+    }
+
     setIsSaving(true);
     setSaveMessage("");
     try {
-      const token = localStorage.getItem("portfolio_admin_auth");
-      const res = await fetch("/api/content", {
-        method: "POST",
+      localStorage.setItem("portfolio_gh_repo", ghRepo.trim());
+      localStorage.setItem("portfolio_gh_branch", ghBranch.trim());
+      localStorage.setItem("portfolio_gh_token", ghToken.trim());
+      localStorage.setItem("portfolio_draft_data", JSON.stringify(data));
+      setHasLocalDraft(true);
+
+      const filePath = "src/data/portfolio-content.json";
+      const apiBase = `https://api.github.com/repos/${ghRepo.trim()}/contents/${filePath}`;
+
+      // 1. Get existing file SHA
+      const getRes = await fetch(`${apiBase}?ref=${encodeURIComponent(ghBranch.trim())}`, {
         headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
+          Authorization: `Bearer ${ghToken.trim()}`,
+          Accept: "application/vnd.github+json",
         },
-        body: JSON.stringify(data),
       });
-      const json = await res.json();
-      if (json.success) {
-        setSaveMessage("All changes saved successfully! Live site updated.");
-        setTimeout(() => setSaveMessage(""), 4000);
-      } else {
-        setSaveMessage("Error saving changes: " + (json.error || "Unknown"));
+      if (!getRes.ok) {
+        const errJson = await getRes.json().catch(() => ({}));
+        throw new Error(errJson.message || `GitHub fetch failed (${getRes.status})`);
       }
+      const fileMeta = await getRes.json();
+
+      // 2. Encode UTF-8 JSON to Base64 and commit update
+      const jsonText = JSON.stringify(data, null, 2) + "\n";
+      const bytes = new TextEncoder().encode(jsonText);
+      let binary = "";
+      for (let i = 0; i < bytes.length; i++) {
+        binary += String.fromCharCode(bytes[i]);
+      }
+      const contentBase64 = btoa(binary);
+
+      const putRes = await fetch(apiBase, {
+        method: "PUT",
+        headers: {
+          Authorization: `Bearer ${ghToken.trim()}`,
+          Accept: "application/vnd.github+json",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          message: "chore(admin): update portfolio content",
+          content: contentBase64,
+          sha: fileMeta.sha,
+          branch: ghBranch.trim(),
+        }),
+      });
+
+      if (!putRes.ok) {
+        const errJson = await putRes.json().catch(() => ({}));
+        throw new Error(errJson.message || `GitHub publish failed (${putRes.status})`);
+      }
+
+      localStorage.removeItem("portfolio_draft_data");
+      setHasLocalDraft(false);
+      setSaveMessage("Published to GitHub! Site will auto-deploy in ~45s.");
+      setTimeout(() => setSaveMessage(""), 6000);
     } catch (err: any) {
-      setSaveMessage("Failed to save: " + err.message);
+      setSaveMessage("Publish error: " + (err?.message || "Unknown error"));
     } finally {
       setIsSaving(false);
     }
@@ -230,18 +328,18 @@ export default function AdminPage() {
           </div>
 
           <a
-            href="/"
+            href={withBasePath(hasLocalDraft ? "/?preview=1" : "/")}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 hover:bg-white/10 text-xs font-mono text-white/70 hover:text-white transition-all border border-white/10"
           >
             <Eye className="w-3 h-3" />
-            <span>View Live Portfolio</span>
+            <span>{hasLocalDraft ? "Preview Draft" : "View Live Portfolio"}</span>
             <ExternalLink className="w-2.5 h-2.5" />
           </a>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5">
           {saveMessage && (
             <span className="font-mono text-xs text-emerald-400 bg-emerald-950/40 border border-emerald-500/40 px-3 py-1 rounded-full flex items-center gap-1.5 animate-fadeIn">
               <CheckCircle className="w-3.5 h-3.5" />
@@ -250,12 +348,20 @@ export default function AdminPage() {
           )}
 
           <button
-            onClick={handleSaveAll}
+            onClick={handleSaveDraft}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white font-mono text-xs font-medium transition-all border border-white/10"
+          >
+            <Save className="w-3.5 h-3.5" />
+            <span>Save Preview</span>
+          </button>
+
+          <button
+            onClick={handlePublishGithub}
             disabled={isSaving}
             className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-mono text-xs font-semibold tracking-wide transition-all shadow-md shadow-blue-600/30 disabled:opacity-50"
           >
-            <Save className="w-3.5 h-3.5" />
-            <span>{isSaving ? "Publishing..." : "Publish Live Changes"}</span>
+            <Github className="w-3.5 h-3.5" />
+            <span>{isSaving ? "Publishing..." : "Publish to GitHub"}</span>
           </button>
 
           <button
@@ -277,6 +383,7 @@ export default function AdminPage() {
             { id: "practices", label: "Practices & Colors", icon: Palette },
             { id: "profile", label: "Profile & SEO", icon: User },
             { id: "process", label: "Process & Proof", icon: ShieldCheck },
+            { id: "publish", label: "GitHub Publish & Export", icon: Github },
           ].map((item) => {
             const Icon = item.icon;
             const isActive = activeTab === item.id;
@@ -954,6 +1061,89 @@ export default function AdminPage() {
                       </div>
                     </div>
                   ))}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* TAB 5: STATIC GITHUB PUBLISH & EXPORT */}
+          {activeTab === "publish" && (
+            <div className="space-y-8">
+              <div className="pb-6 border-b border-white/10">
+                <h2 className="font-mono text-xl font-bold">Static GitHub Pages Publishing</h2>
+                <p className="font-mono text-xs text-white/50 mt-1">
+                  Publish edits directly to your GitHub repo without Node.js—automatically triggering GitHub Pages rebuild.
+                </p>
+              </div>
+
+              <div className="p-6 rounded-2xl bg-[#1c1a18] border border-white/10 space-y-5">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block font-mono text-xs text-white/70 mb-2">GitHub Repository (owner/repo)</label>
+                    <input
+                      type="text"
+                      value={ghRepo}
+                      onChange={(e) => setGhRepo(e.target.value)}
+                      className="w-full px-3 py-2.5 rounded-lg bg-black/40 border border-white/10 font-mono text-xs text-white"
+                    />
+                  </div>
+                  <div>
+                    <label className="block font-mono text-xs text-white/70 mb-2">Branch</label>
+                    <input
+                      type="text"
+                      value={ghBranch}
+                      onChange={(e) => setGhBranch(e.target.value)}
+                      className="w-full px-3 py-2.5 rounded-lg bg-black/40 border border-white/10 font-mono text-xs text-white"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block font-mono text-xs text-white/70 mb-2">
+                    GitHub Personal Access Token (stored privately in this browser only)
+                  </label>
+                  <input
+                    type="password"
+                    value={ghToken}
+                    onChange={(e) => setGhToken(e.target.value)}
+                    placeholder="github_pat_... or ghp_... (Contents: Read & Write)"
+                    className="w-full px-3 py-2.5 rounded-lg bg-black/40 border border-white/10 font-mono text-xs text-white"
+                  />
+                  <p className="font-mono text-[11px] text-white/45 mt-2">
+                    Create a Fine-grained Token in GitHub &rarr; Settings &rarr; Developer settings &rarr; Personal access tokens with Contents (Read &amp; Write) permission for this repo.
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3 pt-2">
+                  <button
+                    type="button"
+                    onClick={handlePublishGithub}
+                    disabled={isSaving}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-mono text-xs font-semibold transition-all disabled:opacity-50"
+                  >
+                    <Github className="w-4 h-4" />
+                    <span>{isSaving ? "Publishing..." : "Commit & Publish Live"}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleDownloadJson}
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-mono text-xs font-medium border border-white/10 transition-all"
+                  >
+                    <Download className="w-4 h-4" />
+                    <span>Download portfolio-content.json</span>
+                  </button>
+
+                  {hasLocalDraft && (
+                    <button
+                      type="button"
+                      onClick={handleResetDraft}
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-900/30 hover:bg-red-900/50 text-red-300 font-mono text-xs font-medium border border-red-500/30 transition-all"
+                    >
+                      <RotateCcw className="w-4 h-4" />
+                      <span>Discard Local Draft</span>
+                    </button>
+                  )}
                 </div>
               </div>
             </div>

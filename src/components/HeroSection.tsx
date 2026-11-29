@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { ArrowDown, Calendar, Sparkles } from "lucide-react";
 import { PracticeConfig, SiteSettings } from "@/types/portfolio";
 import { ClientMarquee } from "./ClientMarquee";
+import { withBasePath } from "@/lib/utils";
 
 interface HeroSectionProps {
   practice: PracticeConfig;
@@ -115,7 +116,7 @@ export function HeroSection({ practice, settings }: HeroSectionProps) {
                 style={{ backgroundColor: practice.accent }}
               />
               <img
-                src={settings.gateImage.url}
+                src={withBasePath(settings.gateImage.url)}
                 alt={settings.gateImage.alt || settings.ownerName}
                 className="h-full w-auto object-contain object-bottom select-none contrast-[1.03] saturate-[0.94]"
                 style={{

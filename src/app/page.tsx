@@ -18,13 +18,27 @@ export default function PortfolioPage() {
   const [isGateOpen, setIsGateOpen] = useState<boolean>(false);
   const [isMounted, setIsMounted] = useState<boolean>(false);
 
-  // Fetch updated data and sync Gate state with URL (?practice=mg|ai|ve)
+  // Sync Gate & optional local preview (?preview=1) with URL (?practice=mg|ai|ve)
   useEffect(() => {
     setIsMounted(true);
 
+    let activeData = defaultData as unknown as PortfolioData;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("preview") === "1") {
+      try {
+        const draft = localStorage.getItem("portfolio_draft_data");
+        if (draft) {
+          activeData = JSON.parse(draft) as PortfolioData;
+          setData(activeData);
+        }
+      } catch {
+        // fallback to compiled JSON
+      }
+    }
+
     const syncFromUrl = (gateEnabled: boolean, validKeys: string[]) => {
-      const params = new URLSearchParams(window.location.search);
-      const urlPractice = params.get("practice");
+      const currentParams = new URLSearchParams(window.location.search);
+      const urlPractice = currentParams.get("practice");
       if (urlPractice && validKeys.includes(urlPractice)) {
         setActivePracticeKey(urlPractice);
         setIsGateOpen(false);
@@ -35,25 +49,12 @@ export default function PortfolioPage() {
       }
     };
 
-    const defaultKeys = (defaultData.practices || []).map((p: any) => p.key);
-    syncFromUrl(Boolean((defaultData.settings as any)?.gateEnabled), defaultKeys);
-
-    fetch("/api/content", { cache: "no-store" })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((remoteData: PortfolioData | null) => {
-        if (remoteData) {
-          setData(remoteData);
-          const keys = remoteData.practices.map((p) => p.key);
-          syncFromUrl(Boolean(remoteData.settings?.gateEnabled), keys);
-        }
-      })
-      .catch((err) => {
-        console.log("Using cached initial content:", err);
-      });
+    const keys = activeData.practices.map((p) => p.key);
+    syncFromUrl(Boolean(activeData.settings?.gateEnabled), keys);
 
     const handlePopState = () => {
-      const params = new URLSearchParams(window.location.search);
-      const urlPractice = params.get("practice");
+      const p = new URLSearchParams(window.location.search);
+      const urlPractice = p.get("practice");
       if (urlPractice) {
         setActivePracticeKey(urlPractice);
         setIsGateOpen(false);
@@ -99,18 +100,24 @@ export default function PortfolioPage() {
   }, [visualPractice, hoveredPractice]);
 
   const handleSelectPractice = (practiceKey: string) => {
+    const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
+    const params = new URLSearchParams(window.location.search);
+    const previewSuffix = params.get("preview") === "1" ? "&preview=1" : "";
     setActivePracticeKey(practiceKey);
     setHoveredPracticeKey(null);
     setIsGateOpen(false);
-    window.history.pushState({}, "", `/?practice=${encodeURIComponent(practiceKey)}`);
+    window.history.pushState({}, "", `${base}/?practice=${encodeURIComponent(practiceKey)}${previewSuffix}`);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const handleOpenGate = () => {
+    const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
+    const params = new URLSearchParams(window.location.search);
+    const previewSuffix = params.get("preview") === "1" ? "?preview=1" : "";
     setHoveredPracticeKey(null);
     setIsGateOpen(true);
     if (window.location.search) {
-      window.history.pushState({}, "", "/");
+      window.history.pushState({}, "", `${base}/${previewSuffix}`);
     }
   };
 

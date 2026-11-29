@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { PracticeConfig, SiteSettings } from "@/types/portfolio";
+import { withBasePath } from "@/lib/utils";
 
 interface GateModalProps {
   isOpen: boolean;
@@ -212,7 +213,7 @@ export function GateModal({
                 }}
               />
               <img
-                src={settings.gateImage.url}
+                src={withBasePath(settings.gateImage.url)}
                 alt={settings.gateImage.alt || settings.ownerName}
                 className="h-full w-auto object-contain object-bottom select-none contrast-[1.03] saturate-[0.94] transition-all duration-500"
                 style={{

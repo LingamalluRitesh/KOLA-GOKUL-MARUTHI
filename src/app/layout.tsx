@@ -1,26 +1,24 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { getPortfolioData } from "@/lib/content-store";
+import defaultData from "@/data/portfolio-content.json";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const data = getPortfolioData();
-  const { seo, siteName } = data.settings;
-  return {
+const { seo, siteName } = defaultData.settings;
+
+export const metadata: Metadata = {
+  title: seo.title || siteName,
+  description: seo.description,
+  openGraph: {
     title: seo.title || siteName,
     description: seo.description,
-    openGraph: {
-      title: seo.title || siteName,
-      description: seo.description,
-      images: [{ url: seo.ogImage }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: seo.title || siteName,
-      description: seo.description,
-      images: [seo.ogImage],
-    },
-  };
-}
+    images: [{ url: seo.ogImage }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: seo.title || siteName,
+    description: seo.description,
+    images: [seo.ogImage],
+  },
+};
 
 export default function RootLayout({
   children,
