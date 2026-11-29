@@ -1,0 +1,384 @@
+{
+  "settings": {
+    "siteName": "Kola Gokul Maruthi",
+    "ownerName": "Kola Gokul Maruthi",
+    "ownerTitle": "Video Editor & Creative Director",
+    "location": "Bengaluru, India · Available Globally",
+    "email": "maruthi.creative@gmail.com",
+    "calendarUrl": "https://calendly.com",
+    "gateEnabled": true,
+    "gateBadge": "Portfolio 2026",
+    "gateEyebrow": "Creative Director · Video Editor · Remote Globally",
+    "gateHeadline": [
+      { "text": "Two practices", "accent": null },
+      { "text": "One editor", "accent": true }
+    ],
+    "gateLede": "Pick a practice and the portfolio cuts to it. Different work, different numbers.",
+    "navLinks": [
+      { "label": "Work", "href": "#work" },
+      { "label": "Proof", "href": "#proof" },
+      { "label": "How I work", "href": "#working" }
+    ],
+    "navCtaLabel": "Book a call",
+    "socials": [
+      { "label": "LinkedIn", "url": "https://linkedin.com" },
+      { "label": "Instagram", "url": "https://instagram.com" },
+      { "label": "X", "url": "https://x.com" },
+      { "label": "GitHub", "url": "https://github.com/LingamalluRitesh/KOLA-GOKUL-MARUTHI" }
+    ],
+    "seo": {
+      "title": "Kola Gokul Maruthi — Motion Graphics & AI Filmmaking",
+      "description": "Motion graphics for DTC brands and YouTube channels, and ultra-realistic AI film for studios. Judged on views, watch time, and ROAS.",
+      "ogImage": "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1200&h=630&q=80"
+    }
+  },
+  "practices": [
+    {
+      "key": "mg",
+      "name": "Motion Graphics",
+      "accent": "#013CD8",
+      "accentDeep": "#022F97",
+      "accentLift": "#6E93FF",
+      "gateNumber": "01",
+      "gateTitle": "Motion Graphics",
+      "gateDescription": "DTC ads, SaaS, Launch Video and long and short form talking head videos.",
+      "heroEyebrow": ["Talking Head", "DTC ads", "Launch Videos"],
+      "heroHeadline": [
+        { "text": "Motion graphics", "accent": null },
+        { "text": "judged by the", "accent": null },
+        { "text": "dashboard", "accent": true }
+      ],
+      "heroSub": "I make DTC ads, launch films and founder-led content. Premium Motion Design. I ask what number needs to move before I open the timeline. Every choice after that serves it.",
+      "heroImage": {
+        "url": "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Motion Graphics Studio Display"
+      },
+      "metrics": [
+        { "label": "Ad spend influenced", "value": "$340K", "prefix": null, "suffix": null },
+        { "label": "Average CTR", "value": "2.2", "suffix": "%" },
+        { "label": "Avg 3-sec hook rate", "value": "38", "suffix": "%" },
+        { "label": "Videos shipped", "value": "240", "suffix": "+" }
+      ],
+      "clientsLabel": "Brands & Channels",
+      "clients": ["Dramabox", "Grounding Co", "Ulyfe", "Egniter", "United Nations", "Modulate AI"],
+      "workHeading": "Work, filed by the number it had to move.",
+      "workingHeading": "Remote, on your timezone, with the boring parts already solved.",
+      "processSteps": [
+        {
+          "number": "01",
+          "title": "You send the brief and the data",
+          "description": "Send over raw footage, target audience notes, and past campaign readouts. We dissect the exact drop-off timestamps."
+        },
+        {
+          "number": "02",
+          "title": "I cut variants, not one hero",
+          "description": "3 hook iterations, dynamic caption designs, and kinetic visual pacing designed specifically to arrest mobile thumbs."
+        },
+        {
+          "number": "03",
+          "title": "We read the result and re-cut",
+          "description": "Within 72 hours of launch, we study retention drop-offs, double down on winning hooks, and ship second-wave iterations."
+        }
+      ],
+      "facts": [
+        { "label": "Turnaround", "value": "48 hours", "note": "First cut on short-form delivered within 48h. Long-form scoped per release." },
+        { "label": "Overlap", "value": "IST · 5h UK / 9h US", "note": "Mornings and late evenings held for seamless collaboration across global teams." },
+        { "label": "Revisions", "value": "Two rounds included", "note": "Frame.io interactive review with timestamped notes. Zero back-and-forth friction." },
+        { "label": "Delivery", "value": "Platform ready", "note": "9:16, 4:5, 1:1, and 16:9 masters plus burned-in and SRT subtitles and clean project files." }
+      ],
+      "crossSellHeading": "Need ultra realistic AI work instead? short films, dramas, AI ads.",
+      "crossSellButton": "Switch to AI Film",
+      "targetPracticeKey": "ai",
+      "ctaEyebrow": "Open for Q3 · 2 slots available",
+      "ctaHeadline": [
+        { "text": "Send me your", "accent": null },
+        { "text": "worst performing", "accent": true },
+        { "text": "ad", "accent": null }
+      ],
+      "ctaBody": "I'll tell you on a 15 min call what I'd change and what I'd expect it to move, before you pay me anything.",
+      "ctaPoints": [
+        "Replies within one working day",
+        "Invoicing in USD, GBP, EUR or INR",
+        "NDA on request prior to footage exchange"
+      ],
+      "ctaPrimary": "Book a 15 min call",
+      "ctaSecondary": "See the work",
+      "footerTagline": "Motion graphics for brands that count · Bengaluru, IST"
+    },
+    {
+      "key": "ai",
+      "name": "AI Film & Cinema",
+      "accent": "#8C1D2F",
+      "accentDeep": "#6B1424",
+      "accentLift": "#E0576E",
+      "gateNumber": "02",
+      "gateTitle": "AI Film",
+      "gateDescription": "Ultra realistic cinematic AI video. Short films, dramas, AI and DTC ads and UGC.",
+      "heroEyebrow": ["AI filmmaking", "DTC ads", "Dramas · Commercials"],
+      "heroHeadline": [
+        { "text": "AI footage", "accent": null },
+        { "text": "nobody clocks", "accent": true },
+        { "text": "as AI", "accent": null }
+      ],
+      "heroSub": "Ultra realistic cinematic video for brands and startups: short films, dramas, DTC and UGC ads. Realism is the only version an audience doesn't scroll past.",
+      "heroImage": {
+        "url": "https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Cinematic AI Film Visual"
+      },
+      "metrics": [
+        { "label": "Films & dramas delivered", "value": "12", "suffix": "+" },
+        { "label": "Avg watch through", "value": "70", "suffix": "%" },
+        { "label": "Faster production with AI", "value": "3", "suffix": "x" },
+        { "label": "Times Square featured", "value": "1", "suffix": " spot" }
+      ],
+      "clientsLabel": "Studios & Brands",
+      "clients": ["FRND", "PocketFM", "Advanced Agent Marketing", "Elevate Superfoods", "Dramabox", "Silentball"],
+      "workHeading": "Cinema, judged by whether the audience believed it.",
+      "workingHeading": "A film pipeline, not a prompt service. Directed shot by shot.",
+      "processSteps": [
+        {
+          "number": "01",
+          "title": "Character and world bible",
+          "description": "Locking actor seeds, lighting palettes, and costume consistency across all scenes before rendering a single second."
+        },
+        {
+          "number": "02",
+          "title": "Directed generative camera moves",
+          "description": "Composing physical camera movements, depth pans, and natural micro-expressions rather than random morphs."
+        },
+        {
+          "number": "03",
+          "title": "Cinematic grade and audio Foley",
+          "description": "Full cinema-grade color timing, realistic film grain integration, and spatial sound design that cements the illusion."
+        }
+      ],
+      "facts": [
+        { "label": "Turnaround", "value": "1 week / episode", "note": "Daily progress updates with transparent communication and dailies reviews." },
+        { "label": "Consistency", "value": "Character & set locked", "note": "Reference libraries per role so faces and wardrobe never morph or drift." },
+        { "label": "Revisions", "value": "Three rounds included", "note": "Regenerating failed shots is handled internally, never billed as extra." },
+        { "label": "Delivery", "value": "4K Cinema Master", "note": "Fully color-graded and sound-mixed with vertical 9:16 cutdowns on request." }
+      ],
+      "crossSellHeading": "Need motion graphics for paid ads or YouTube long form instead?",
+      "crossSellButton": "Switch to Motion Graphics",
+      "targetPracticeKey": "mg",
+      "ctaEyebrow": "Taking two productions this quarter",
+      "ctaHeadline": [
+        { "text": "Send me a scene you", "accent": null },
+        { "text": "can't afford", "accent": true },
+        { "text": "to shoot.", "accent": null }
+      ],
+      "ctaBody": "Let's collaborate and create something smashing. We'll explore creative feasibility on a quick call.",
+      "ctaPoints": [
+        "Replies within one working day",
+        "Invoicing in USD, GBP, EUR or INR",
+        "Full copyright & IP assignment to you"
+      ],
+      "ctaPrimary": "Book a 15 min call",
+      "ctaSecondary": "See the work",
+      "footerTagline": "Ultra realistic AI film, UGC ads and Dramas · Bengaluru, IST"
+    }
+  ],
+  "projects": [
+    {
+      "id": "p-mg-1",
+      "slug": "hydration-serum-hook-test",
+      "title": "Hydration Serum Hook Test",
+      "clientName": "Advanced Agent Marketing",
+      "category": "Talking Head Video",
+      "practiceKey": "mg",
+      "format": "short",
+      "year": 2026,
+      "duration": "0:31",
+      "results": "Hook Rate +42%",
+      "description": "Four openings tested from one shoot day; the pour shot moved to frame one with kinetic captions.",
+      "videoSource": "youtube",
+      "videoUrl": "https://www.youtube.com/watch?v=wo6QF1QOaJE",
+      "resolvedPoster": "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=800&q=80",
+      "featured": true
+    },
+    {
+      "id": "p-mg-2",
+      "slug": "creatine-launch-kinetic-type",
+      "title": "Creatine Launch Kinetic Type",
+      "clientName": "Advanced Agent Marketing",
+      "category": "DTC Ads",
+      "practiceKey": "mg",
+      "format": "short",
+      "year": 2026,
+      "duration": "0:24",
+      "results": "CTR 2.8%",
+      "description": "Led with direct objection handling; typography dynamically animated for sound-off mobile browsing.",
+      "videoSource": "youtube",
+      "videoUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "resolvedPoster": "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=800&q=80",
+      "featured": true
+    },
+    {
+      "id": "p-mg-3",
+      "slug": "static-catalogue-motion-ads",
+      "title": "Static Catalogue Motion Ads",
+      "clientName": "Advanced Agent Marketing",
+      "category": "DTC Ads",
+      "practiceKey": "mg",
+      "format": "short",
+      "year": 2025,
+      "duration": "0:18",
+      "results": "ROAS 3.4x",
+      "description": "Nine product statics transformed into one seamless high-converting vertical carousel scroll.",
+      "videoSource": "youtube",
+      "videoUrl": "https://www.youtube.com/watch?v=ysz5S6PUM-U",
+      "resolvedPoster": "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=800&q=80",
+      "featured": false
+    },
+    {
+      "id": "p-mg-4",
+      "slug": "free-trial-pricing-reveal",
+      "title": "Free Trial Pricing Reveal",
+      "clientName": "Advanced Agent Marketing",
+      "category": "Talking Head Video",
+      "practiceKey": "mg",
+      "format": "short",
+      "year": 2025,
+      "duration": "0:22",
+      "results": "Conversion +28%",
+      "description": "Price numbers land punchy on-screen so voiceover doesn't have to pause to explain terms.",
+      "videoSource": "youtube",
+      "videoUrl": "https://www.youtube.com/watch?v=ScMzIvxBSi4",
+      "resolvedPoster": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",
+      "featured": false
+    },
+    {
+      "id": "p-mg-5",
+      "slug": "margin-report-talking-head",
+      "title": "Vanco Brand Launch Film",
+      "clientName": "Vanco AI",
+      "category": "Launch Video",
+      "practiceKey": "mg",
+      "format": "long",
+      "year": 2026,
+      "duration": "2:15",
+      "results": "120K Organic Views",
+      "description": "High-octane SaaS release overview combining 3D product renders, screen captures, and live demo UI.",
+      "videoSource": "youtube",
+      "videoUrl": "https://www.youtube.com/watch?v=jNQXAC9IVRw",
+      "resolvedPoster": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80",
+      "featured": true
+    },
+    {
+      "id": "p-mg-6",
+      "slug": "founder-story-cold-traffic",
+      "title": "Founder Story Cold Traffic",
+      "clientName": "Dragonfruit",
+      "category": "Talking Head Video",
+      "practiceKey": "mg",
+      "format": "long",
+      "year": 2025,
+      "duration": "6:12",
+      "results": "65% Avg Retention",
+      "description": "Long-form YouTube narrative built for high average view duration with multi-camera motion design.",
+      "videoSource": "youtube",
+      "videoUrl": "https://www.youtube.com/watch?v=e-ORhEE9VVg",
+      "resolvedPoster": "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1200&q=80",
+      "featured": false
+    },
+    {
+      "id": "p-ai-1",
+      "slug": "ai-ugc-six-creators",
+      "title": "Synthetic UGC Six Creators",
+      "clientName": "Verity Studio",
+      "category": "AI Ad",
+      "practiceKey": "ai",
+      "format": "short",
+      "year": 2026,
+      "duration": "0:30",
+      "results": "CPA -35%",
+      "description": "Six consistent synthetic presenters generated and cut as native TikTok/Reels user-generated content.",
+      "videoSource": "youtube",
+      "videoUrl": "https://www.youtube.com/watch?v=kJQP7kiw5Fk",
+      "resolvedPoster": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
+      "featured": true
+    },
+    {
+      "id": "p-ai-2",
+      "slug": "vertical-drama-cold-open",
+      "title": "Vertical Drama Cold Open",
+      "clientName": "Dramabox",
+      "category": "Ultra Realistic UGC",
+      "practiceKey": "ai",
+      "format": "short",
+      "year": 2026,
+      "duration": "0:45",
+      "results": "1.4M Views",
+      "description": "Engineered vertical-native; cinematic camera angles directed for 9:16 screens from storyboard to grade.",
+      "videoSource": "youtube",
+      "videoUrl": "https://www.youtube.com/watch?v=fJ9rUzIMcZQ",
+      "resolvedPoster": "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=800&q=80",
+      "featured": false
+    },
+    {
+      "id": "p-ai-3",
+      "slug": "series-teaser-score",
+      "title": "Pixar 3D & Neo-Noir",
+      "clientName": "Elevate Superfoods",
+      "category": "DTC Ads",
+      "practiceKey": "ai",
+      "format": "short",
+      "year": 2026,
+      "duration": "0:25",
+      "results": "ROAS 4.1x",
+      "description": "Over 300 generated frames distilled into nineteen shots with locked character physics and lighting.",
+      "videoSource": "youtube",
+      "videoUrl": "https://www.youtube.com/watch?v=3JZ_D3ELwOQ",
+      "resolvedPoster": "https://images.unsplash.com/photo-1563089145-599997674d42?auto=format&fit=crop&w=800&q=80",
+      "featured": true
+    },
+    {
+      "id": "p-ai-4",
+      "slug": "photoreal-product-hero",
+      "title": "Photoreal Product Hero",
+      "clientName": "Grounding Co",
+      "category": "DTC Ads",
+      "practiceKey": "ai",
+      "format": "short",
+      "year": 2026,
+      "duration": "0:20",
+      "results": "Engagement +60%",
+      "description": "Actor face and product container locked across every frame, reading convincingly as a 7-figure commercial shoot.",
+      "videoSource": "youtube",
+      "videoUrl": "https://www.youtube.com/watch?v=L_LUpnjgPso",
+      "resolvedPoster": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80",
+      "featured": false
+    },
+    {
+      "id": "p-ai-5",
+      "slug": "cybernetic-short-film",
+      "title": "The Last Signal (Episodic)",
+      "clientName": "PocketFM Studio",
+      "category": "Cinematic Short",
+      "practiceKey": "ai",
+      "format": "long",
+      "year": 2026,
+      "duration": "4:18",
+      "results": "82% Completion",
+      "description": "Multi-scene sci-fi episodic pilot featuring character face consistency, custom synthesized voices, and dynamic lighting.",
+      "videoSource": "youtube",
+      "videoUrl": "https://www.youtube.com/watch?v=21X5lGlDOfg",
+      "resolvedPoster": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80",
+      "featured": true
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "Kola transformed our raw talking head footage into ads that actually drive positive ROAS. Our hook rate doubled in the first week.",
+      "clientName": "Arjun Mehta",
+      "role": "Head of Growth",
+      "company": "Elevate Superfoods"
+    },
+    {
+      "quote": "The cinematic AI work Kola delivered looked indistinguishable from our studio-shot footage. Unbelievable turnaround time and execution.",
+      "clientName": "Sarah Jenkins",
+      "role": "Creative Producer",
+      "company": "Verity Studios"
+    }
+  ]
+}
