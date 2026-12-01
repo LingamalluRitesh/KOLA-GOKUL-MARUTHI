@@ -58,13 +58,15 @@ export function HeroSection({ practice, settings }: HeroSectionProps) {
               className="font-display text-4xl sm:text-6xl md:text-5xl lg:text-7xl xl:text-8xl font-extrabold tracking-tight leading-[0.94] text-ink break-words"
             >
               {practice.heroHeadline?.map((segment, idx) => (
-                <span
-                  key={idx}
-                  className={segment.accent ? "transition-colors duration-500 inline-block" : ""}
-                  style={segment.accent ? { color: practice.accent } : undefined}
-                >
-                  {segment.text}{" "}
-                </span>
+                <React.Fragment key={idx}>
+                  {idx > 0 && " "}
+                  <span
+                    className={segment.accent ? "transition-colors duration-500" : ""}
+                    style={segment.accent ? { color: practice.accent } : undefined}
+                  >
+                    {segment.text}
+                  </span>
+                </React.Fragment>
               ))}
             </motion.h1>
 
@@ -152,7 +154,15 @@ export function HeroSection({ practice, settings }: HeroSectionProps) {
               <div className="font-mono text-[10px] sm:text-xs uppercase tracking-wider text-ink-faint mb-2 sm:mb-3">
                 {metric.label}
               </div>
-              <div className="font-display text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-extrabold tracking-tight text-ink break-words">
+              <div
+                className={
+                  (metric.value?.length ?? 0) > 8
+                    ? "font-display text-xl sm:text-2xl xl:text-3xl font-extrabold tracking-tight text-ink break-words"
+                    : (metric.value?.length ?? 0) > 4
+                      ? "font-display text-xl sm:text-3xl xl:text-4xl font-extrabold tracking-tight text-ink whitespace-nowrap"
+                      : "font-display text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-extrabold tracking-tight text-ink"
+                }
+              >
                 {metric.prefix}
                 <span style={{ color: idx === 0 ? practice.accent : undefined }}>
                   {metric.value}
