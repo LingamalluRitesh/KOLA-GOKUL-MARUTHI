@@ -63,11 +63,30 @@ export default function AdminPage() {
   const [editingProject, setEditingProject] = useState<ProjectItem | null>(null);
   const [isProjectModalOpen, setIsProjectModalOpen] = useState<boolean>(false);
 
+  const sanitizePortraitPaths = (parsed: PortfolioData): PortfolioData => {
+    const legacy = "/images/maruthi-portrait.png";
+    return {
+      ...parsed,
+      settings: {
+        ...parsed.settings,
+        gateImage: parsed.settings?.gateImage?.url === legacy
+          ? { ...parsed.settings.gateImage, url: "/images/gate-portrait.png" }
+          : parsed.settings.gateImage,
+      },
+      practices: (parsed.practices || []).map((p) => ({
+        ...p,
+        heroImage: p.heroImage?.url === legacy
+          ? { ...p.heroImage, url: "/images/hero-portrait.png" }
+          : p.heroImage,
+      })),
+    };
+  };
+
   const loadContent = () => {
     try {
       const draft = localStorage.getItem("portfolio_draft_data");
       if (draft) {
-        setData(JSON.parse(draft) as PortfolioData);
+        setData(sanitizePortraitPaths(JSON.parse(draft) as PortfolioData));
         setHasLocalDraft(true);
         return;
       }
@@ -174,8 +193,9 @@ export default function AdminPage() {
       }
       const fileMeta = await getRes.json();
 
-      // 2. Encode UTF-8 JSON to Base64 and commit update
-      const jsonText = JSON.stringify(data, null, 2) + "\n";
+      // 2. Encode UTF-8 JSON to Base64 and commit update (with sanitized portrait paths)
+      const cleanPayload = sanitizePortraitPaths(data);
+      const jsonText = JSON.stringify(cleanPayload, null, 2) + "\n";
       const bytes = new TextEncoder().encode(jsonText);
       let binary = "";
       for (let i = 0; i < bytes.length; i++) {

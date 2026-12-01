@@ -132,46 +132,49 @@ export default function PortfolioPage() {
   }
 
   return (
-    <main className="min-h-screen bg-paper text-ink selection:bg-accent selection:text-paper relative">
-      {/* Fullscreen Gate Modal (Entrance Mode Selector) */}
-      <GateModal
-        isOpen={isGateOpen}
-        onSelectPractice={handleSelectPractice}
-        practices={data.practices}
-        settings={data.settings}
-      />
+    <main className="min-h-screen w-full overflow-x-hidden bg-paper text-ink selection:bg-accent selection:text-paper relative">
+      {isGateOpen ? (
+        <GateModal
+          isOpen={isGateOpen}
+          onSelectPractice={handleSelectPractice}
+          practices={data.practices}
+          settings={data.settings}
+        />
+      ) : (
+        <>
+          {/* Main Navbar */}
+          <Navbar
+            practices={data.practices}
+            activePractice={activePractice}
+            onSelectPractice={handleSelectPractice}
+            onHoverPractice={setHoveredPracticeKey}
+            onOpenGate={handleOpenGate}
+            settings={data.settings}
+          />
 
-      {/* Main Navbar */}
-      <Navbar
-        practices={data.practices}
-        activePractice={activePractice}
-        onSelectPractice={handleSelectPractice}
-        onHoverPractice={setHoveredPracticeKey}
-        onOpenGate={handleOpenGate}
-        settings={data.settings}
-      />
+          {/* Hero Section */}
+          <HeroSection practice={activePractice} settings={data.settings} />
 
-      {/* Hero Section */}
-      <HeroSection practice={activePractice} settings={data.settings} />
+          {/* Work / Productions Showcase */}
+          <WorkSection practice={activePractice} projects={data.projects} />
 
-      {/* Work / Productions Showcase */}
-      <WorkSection practice={activePractice} projects={data.projects} />
+          {/* Proof / Working Pipeline & Guarantees */}
+          <ProofSection
+            practice={activePractice}
+            testimonials={data.testimonials}
+          />
 
-      {/* Proof / Working Pipeline & Guarantees */}
-      <ProofSection
-        practice={activePractice}
-        testimonials={data.testimonials}
-      />
+          {/* Cross-Sell Practice Switcher */}
+          <CrossSellSection
+            currentPractice={activePractice}
+            allPractices={data.practices}
+            onSwitchPractice={handleSelectPractice}
+          />
 
-      {/* Cross-Sell Practice Switcher */}
-      <CrossSellSection
-        currentPractice={activePractice}
-        allPractices={data.practices}
-        onSwitchPractice={handleSelectPractice}
-      />
-
-      {/* Contact & Booking Section */}
-      <ContactSection practice={activePractice} settings={data.settings} />
+          {/* Contact & Booking Section */}
+          <ContactSection practice={activePractice} settings={data.settings} />
+        </>
+      )}
     </main>
   );
 }

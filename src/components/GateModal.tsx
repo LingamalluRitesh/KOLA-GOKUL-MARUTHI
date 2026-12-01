@@ -36,13 +36,13 @@ export function GateModal({
   const shapeAccent = hoveredPractice ? hoveredPractice.accent : "#141311";
 
   return (
-    <AnimatePresence>
+    <AnimatePresence initial={false}>
       <motion.div
-        initial={{ opacity: 0 }}
+        initial={{ opacity: 1 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         style={{ backgroundColor: activeBg }}
-        className="fixed inset-0 z-[100] flex flex-col justify-between overflow-y-auto overflow-x-hidden transition-colors duration-500 ease-out"
+        className="min-h-[100dvh] w-full max-w-full relative z-[100] flex flex-col justify-between overflow-x-hidden transition-colors duration-500 ease-out"
       >
         {/* Decorative Geometric Background Shapes (morph color on option hover) */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
@@ -163,24 +163,24 @@ export function GateModal({
         </div>
 
         {/* Top Header Bar */}
-        <header className="relative z-20 flex items-center justify-between px-5 sm:px-10 h-14 sm:h-16 border-b border-rule shrink-0 gap-4">
-          <div className="font-display text-base sm:text-lg font-bold tracking-tight text-ink truncate">
+        <header className="relative z-20 flex items-center justify-between px-4 sm:px-8 lg:px-10 h-14 sm:h-16 border-b border-rule shrink-0 gap-3 w-full max-w-full">
+          <div className="font-display text-sm sm:text-lg font-bold tracking-tight text-ink truncate min-w-0">
             {settings.ownerName || settings.siteName}
           </div>
-          <div className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-ink-muted shrink-0">
+          <div className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-ink-muted shrink-0">
             {settings.gateBadge || "Portfolio"}
           </div>
         </header>
 
         {/* Main Hero Split Area (Clean Grid on all viewports: ZERO text/photo overlap) */}
-        <div className="relative flex-1 w-full max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-16 pt-6 sm:pt-10 pb-0 grid grid-cols-1 md:grid-cols-12 items-center md:items-end gap-4 md:gap-8">
+        <div className="relative flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-16 pt-6 sm:pt-10 pb-0 grid grid-cols-1 md:grid-cols-12 items-center md:items-end gap-4 md:gap-8">
           {/* Left Editorial Headline Block */}
-          <div className="md:col-span-7 relative z-20 pb-2 md:pb-12 md:self-center">
-            <div className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.18em] text-ink-muted mb-3 sm:mb-5 break-words">
+          <div className="md:col-span-7 relative z-20 pb-2 md:pb-12 md:self-center min-w-0 w-full">
+            <div className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.18em] text-ink-muted mb-3 sm:mb-5 break-words leading-relaxed">
               {settings.gateEyebrow}
             </div>
 
-            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-[4.75rem] xl:text-[5.25rem] font-extrabold tracking-[-0.03em] leading-[0.95] text-ink">
+            <h1 className="font-display text-[2.25rem] sm:text-5xl md:text-6xl lg:text-[4.75rem] xl:text-[5.25rem] font-extrabold tracking-[-0.03em] leading-[0.96] text-ink break-words">
               {settings.gateHeadline?.map((segment, idx) => (
                 <span
                   key={idx}
@@ -204,7 +204,7 @@ export function GateModal({
 
           {/* Right Blended Side-Profile Portrait (Photo 2, clean dedicated column) */}
           {settings.gateImage?.url && (
-            <div className="md:col-span-5 pointer-events-none relative flex items-end justify-center md:justify-end self-end z-10 h-[190px] sm:h-[240px] md:h-[320px] lg:h-[390px] xl:h-[440px]">
+            <div className="md:col-span-5 pointer-events-none relative flex items-end justify-center md:justify-end self-end z-10 h-[180px] sm:h-[240px] md:h-[320px] lg:h-[390px] xl:h-[440px] min-w-0 w-full">
               {/* Soft color-matched ambient glow behind subject */}
               <div
                 className="absolute inset-x-8 bottom-4 top-10 rounded-full blur-3xl transition-colors duration-500 -z-10 opacity-25"
