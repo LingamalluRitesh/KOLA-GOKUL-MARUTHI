@@ -25,7 +25,7 @@ export function ContactSection({ practice, settings }: ContactSectionProps) {
           </div>
 
           {/* Headline */}
-          <h2 className="font-display text-5xl sm:text-7xl md:text-8xl font-black tracking-tight leading-[0.95] text-ink mb-8">
+          <h2 className="font-display text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tight leading-[0.95] text-ink mb-8 break-words">
             {practice.ctaHeadline?.map((segment, idx) => (
               <span
                 key={idx}
@@ -37,16 +37,16 @@ export function ContactSection({ practice, settings }: ContactSectionProps) {
             ))}
           </h2>
 
-          <p className="font-body text-xl sm:text-2xl text-ink-muted max-w-2xl font-normal leading-relaxed mb-10">
+          <p className="font-body text-lg sm:text-2xl text-ink-muted max-w-2xl font-normal leading-relaxed mb-10">
             {practice.ctaBody || "I'll tell you on a 15 min call what I'd change and what I'd expect it to move, before you pay me anything."}
           </p>
 
           {/* Bullet points */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-12">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-12">
             {practice.ctaPoints?.map((point, idx) => (
-              <div key={idx} className="flex items-center gap-2.5 font-mono text-xs text-ink-muted">
-                <CheckCircle2 className="w-4 h-4 shrink-0" style={{ color: practice.accent }} />
-                <span>{point}</span>
+              <div key={idx} className="flex items-start gap-2.5 font-mono text-xs text-ink-muted min-w-0">
+                <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" style={{ color: practice.accent }} />
+                <span className="break-all sm:break-words">{point}</span>
               </div>
             ))}
           </div>

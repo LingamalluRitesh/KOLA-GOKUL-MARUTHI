@@ -25,7 +25,7 @@ export function ProofSection({ practice, testimonials = [] }: ProofSectionProps)
               Production Process & Guarantees
             </span>
           </div>
-          <h2 className="font-display text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-ink leading-[1.05]">
+          <h2 className="font-display text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-ink leading-[1.05] break-words">
             {practice.workingHeading || "Remote, on your timezone, with the boring parts already solved."}
           </h2>
         </div>

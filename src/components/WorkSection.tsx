@@ -55,20 +55,20 @@ export function WorkSection({ practice, projects }: WorkSectionProps) {
                 Portfolio Showcase · {practice.name}
               </span>
             </div>
-            <h2 className="font-display text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-ink">
+            <h2 className="font-display text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-ink break-words">
               {practice.workHeading || "Work, filed by the number it had to move."}
             </h2>
           </div>
 
-          <div className="font-mono text-xs text-ink-faint">
+          <div className="font-mono text-xs text-ink-faint shrink-0">
             Showing {filteredProjects.length} of {practiceProjects.length} productions
           </div>
         </div>
 
         {/* Filter Controls Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-4 p-2 rounded-2xl bg-paper/60 border border-rule mb-12">
+        <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4 p-2.5 sm:p-3 rounded-2xl bg-paper/60 border border-rule mb-10 sm:mb-12">
           {/* Format Selector */}
-          <div className="flex items-center gap-1 p-1 rounded-xl bg-ink/5">
+          <div className="flex flex-wrap items-center gap-1 p-1 rounded-xl bg-ink/5">
             {[
               { id: "all", label: "All Formats" },
               { id: "short", label: "Short form (9:16)" },
@@ -79,7 +79,7 @@ export function WorkSection({ practice, projects }: WorkSectionProps) {
                 <button
                   key={tab.id}
                   onClick={() => setSelectedFormat(tab.id as any)}
-                  className={`px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium transition-all ${
+                  className={`px-3 sm:px-3.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-mono font-medium transition-all ${
                     isSelected
                       ? "bg-paper text-ink shadow-sm border border-rule-soft font-semibold"
                       : "text-ink-muted hover:text-ink"
@@ -152,18 +152,18 @@ export function WorkSection({ practice, projects }: WorkSectionProps) {
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
 
                       {/* Top Badges */}
-                      <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 z-10">
-                        <span className="px-2.5 py-1 rounded-full text-[11px] font-mono font-medium tracking-tight bg-black/70 backdrop-blur-md text-paper border border-white/10">
+                      <div className="absolute top-3 left-3 right-3 flex flex-wrap items-center justify-between gap-1.5 z-10">
+                        <span className="px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-mono font-medium tracking-tight bg-black/70 backdrop-blur-md text-paper border border-white/10 shrink-0">
                           {isShort ? "9:16 Vertical" : "16:9 Landscape"}
                         </span>
 
                         {project.results && (
                           <span
-                            className="px-2.5 py-1 rounded-full text-[11px] font-mono font-bold tracking-tight text-white flex items-center gap-1 shadow-md"
+                            className="px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-mono font-bold tracking-tight text-white flex items-center gap-1 shadow-md max-w-[65%] truncate"
                             style={{ backgroundColor: practice.accent }}
                           >
-                            <Sparkles className="w-3 h-3" />
-                            {project.results}
+                            <Sparkles className="w-3 h-3 shrink-0" />
+                            <span className="truncate">{project.results}</span>
                           </span>
                         )}
                       </div>

@@ -143,9 +143,9 @@ export function GateModal({
             </div>
           </div>
 
-          {/* Bottom-left circle overlapping divider above option 01 */}
+          {/* Bottom-left circle overlapping divider above option 01 (desktop only so it never overlaps mobile stacked rows) */}
           <div
-            className="absolute left-[3.5%] bottom-[132px] md:bottom-[152px] w-16 h-16 rounded-full transition-all duration-500"
+            className="hidden md:block absolute left-[3.5%] bottom-[132px] lg:bottom-[152px] w-16 h-16 rounded-full transition-all duration-500"
             style={{
               backgroundColor: shapeAccent,
               opacity: hoveredPractice ? 0.42 : 0.14,
@@ -154,7 +154,7 @@ export function GateModal({
 
           {/* Bottom-right soft circle accent */}
           <div
-            className="absolute -right-6 bottom-0 w-24 h-24 rounded-full transition-all duration-500"
+            className="hidden md:block absolute -right-6 bottom-0 w-24 h-24 rounded-full transition-all duration-500"
             style={{
               backgroundColor: shapeAccent,
               opacity: hoveredPractice ? 0.22 : 0.12,
@@ -163,24 +163,24 @@ export function GateModal({
         </div>
 
         {/* Top Header Bar */}
-        <header className="relative z-20 flex items-center justify-between px-6 sm:px-10 h-14 sm:h-16 border-b border-rule shrink-0">
-          <div className="font-display text-base sm:text-lg font-bold tracking-tight text-ink">
+        <header className="relative z-20 flex items-center justify-between px-5 sm:px-10 h-14 sm:h-16 border-b border-rule shrink-0 gap-4">
+          <div className="font-display text-base sm:text-lg font-bold tracking-tight text-ink truncate">
             {settings.ownerName || settings.siteName}
           </div>
-          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-ink-muted">
+          <div className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-ink-muted shrink-0">
             {settings.gateBadge || "Portfolio"}
           </div>
         </header>
 
-        {/* Main Hero Split Area */}
-        <div className="relative flex-1 flex items-center w-full max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-20 pt-8 sm:pt-12 pb-6 min-h-[340px]">
-          {/* Left Editorial Headline Block (Strictly ABOVE portrait: z-20) */}
-          <div className="relative z-20 max-w-xl lg:max-w-2xl">
-            <div className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.2em] text-ink-muted mb-4 sm:mb-5">
+        {/* Main Hero Split Area (Clean Grid on all viewports: ZERO text/photo overlap) */}
+        <div className="relative flex-1 w-full max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-16 pt-6 sm:pt-10 pb-0 grid grid-cols-1 md:grid-cols-12 items-center md:items-end gap-4 md:gap-8">
+          {/* Left Editorial Headline Block */}
+          <div className="md:col-span-7 relative z-20 pb-2 md:pb-12 md:self-center">
+            <div className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.18em] text-ink-muted mb-3 sm:mb-5 break-words">
               {settings.gateEyebrow}
             </div>
 
-            <h1 className="font-display text-4xl sm:text-6xl lg:text-[5rem] font-extrabold tracking-[-0.03em] leading-[0.94] text-ink">
+            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-[4.75rem] xl:text-[5.25rem] font-extrabold tracking-[-0.03em] leading-[0.95] text-ink">
               {settings.gateHeadline?.map((segment, idx) => (
                 <span
                   key={idx}
@@ -196,18 +196,18 @@ export function GateModal({
               ))}
             </h1>
 
-            <p className="font-body text-sm sm:text-lg text-ink-muted max-w-md mt-5 sm:mt-6 leading-relaxed">
+            <p className="font-body text-sm sm:text-base lg:text-lg text-ink-muted max-w-md mt-4 sm:mt-6 leading-relaxed">
               {settings.gateLede ||
                 "Pick a practice and the site cuts to it. Different work, different numbers."}
             </p>
           </div>
 
-          {/* Right Blended Portrait (Reduced size, cleanly behind text z-10) */}
+          {/* Right Blended Side-Profile Portrait (Photo 2, clean dedicated column) */}
           {settings.gateImage?.url && (
-            <div className="pointer-events-none flex items-end justify-end absolute right-2 sm:right-[4%] lg:right-[7%] bottom-0 z-10 h-[210px] sm:h-[290px] md:h-[360px] lg:h-[420px] xl:h-[460px] opacity-90 sm:opacity-100">
+            <div className="md:col-span-5 pointer-events-none relative flex items-end justify-center md:justify-end self-end z-10 h-[190px] sm:h-[240px] md:h-[320px] lg:h-[390px] xl:h-[440px]">
               {/* Soft color-matched ambient glow behind subject */}
               <div
-                className="absolute inset-x-6 bottom-4 top-10 rounded-full blur-3xl transition-colors duration-500 -z-10 opacity-25"
+                className="absolute inset-x-8 bottom-4 top-10 rounded-full blur-3xl transition-colors duration-500 -z-10 opacity-25"
                 style={{
                   backgroundColor: hoveredPractice ? hoveredPractice.accent : "#8C877D",
                 }}
@@ -215,13 +215,13 @@ export function GateModal({
               <img
                 src={withBasePath(settings.gateImage.url)}
                 alt={settings.gateImage.alt || settings.ownerName}
-                className="h-full w-auto object-contain object-bottom select-none contrast-[1.03] saturate-[0.94] transition-all duration-500"
+                className="h-full w-auto max-w-full object-contain object-bottom select-none contrast-[1.03] transition-all duration-500"
                 style={{
                   objectPosition: settings.gateImage.position || "50% 15%",
                   WebkitMaskImage:
-                    "linear-gradient(to bottom, black 78%, transparent 100%)",
+                    "linear-gradient(to bottom, black 82%, transparent 100%)",
                   maskImage:
-                    "linear-gradient(to bottom, black 78%, transparent 100%)",
+                    "linear-gradient(to bottom, black 82%, transparent 100%)",
                 }}
               />
             </div>
@@ -252,7 +252,7 @@ export function GateModal({
                 style={{
                   backgroundColor: isHovered ? practice.accent : "transparent",
                 }}
-                className="group relative flex items-center justify-between gap-4 px-6 sm:px-8 lg:px-10 py-7 sm:py-9 text-left transition-colors duration-300 ease-out focus:outline-none"
+                className="group relative flex items-center justify-between gap-4 px-5 sm:px-7 lg:px-10 py-5 sm:py-6 md:py-8 text-left transition-colors duration-300 ease-out focus:outline-none"
               >
                 <div className="min-w-0 pr-2">
                   <div className="flex items-baseline gap-2.5 mb-2">

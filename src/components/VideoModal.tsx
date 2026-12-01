@@ -65,25 +65,25 @@ export function VideoModal({ project, onClose, accentColor }: VideoModalProps) {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
           transition={{ type: "spring", damping: 25, stiffness: 300 }}
-          className={`relative z-10 w-full max-h-[92vh] flex flex-col bg-paper rounded-2xl border border-rule overflow-hidden shadow-2xl ${
-            project.format === "short" ? "max-w-md" : "max-w-4xl"
+          className={`relative z-10 w-full max-h-[92vh] flex flex-col bg-paper rounded-2xl border border-rule overflow-y-auto shadow-2xl ${
+            project.format === "short" ? "max-w-sm sm:max-w-md" : "max-w-4xl"
           }`}
         >
           {/* Header Bar */}
-          <div className="flex items-center justify-between px-6 py-4 border-b border-rule bg-paper">
-            <div className="flex items-center gap-3">
+          <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 sm:py-4 border-b border-rule bg-paper shrink-0">
+            <div className="flex items-center gap-3 min-w-0">
               <span
-                className="w-2.5 h-2.5 rounded-full"
+                className="w-2.5 h-2.5 rounded-full shrink-0"
                 style={{ backgroundColor: accentColor }}
               />
-              <span className="font-mono text-xs uppercase tracking-wider text-ink-muted">
+              <span className="font-mono text-xs uppercase tracking-wider text-ink-muted truncate">
                 {project.clientName} · {project.category}
               </span>
             </div>
 
             <button
               onClick={onClose}
-              className="p-1.5 rounded-full text-ink-muted hover:text-ink hover:bg-ink/5 transition-colors"
+              className="p-1.5 rounded-full text-ink-muted hover:text-ink hover:bg-ink/5 transition-colors shrink-0"
             >
               <X className="w-5 h-5" />
             </button>
@@ -91,8 +91,8 @@ export function VideoModal({ project, onClose, accentColor }: VideoModalProps) {
 
           {/* Video Player Container */}
           <div
-            className={`relative bg-black w-full overflow-hidden ${
-              project.format === "short" ? "aspect-[9/16]" : "aspect-[16/9]"
+            className={`relative bg-black w-full shrink-0 overflow-hidden mx-auto ${
+              project.format === "short" ? "aspect-[9/16] max-h-[62vh]" : "aspect-[16/9] max-h-[68vh]"
             }`}
           >
             {project.embedCode ? (

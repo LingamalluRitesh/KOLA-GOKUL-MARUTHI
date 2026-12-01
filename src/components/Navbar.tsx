@@ -36,9 +36,9 @@ export function Navbar({
 
   return (
     <header className="sticky top-0 z-40 w-full backdrop-blur-md bg-paper/85 border-b border-rule transition-colors duration-300">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 md:py-0 md:h-20 flex flex-wrap md:flex-nowrap items-center justify-between gap-y-2.5 gap-x-3">
         {/* Brand / Logo */}
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2.5 sm:gap-3 shrink-0 order-1">
           {/* Brand / Logo returns to Opening Gate */}
           <button
             type="button"
@@ -65,52 +65,54 @@ export function Navbar({
           </button>
         </div>
 
-        {/* 3-Practice Toggle Switcher in Navbar */}
-        <div
-          className="flex items-center p-1 rounded-full bg-ink/5 border border-rule overflow-x-auto max-w-full"
-          onMouseLeave={handleMouseLeave}
-        >
-          {practices.map((p) => {
-            const isActive = p.key === activePractice.key;
-            const isHovered = hoveredKey === p.key;
-            const isHighlighted = isHovered || (isActive && !hoveredKey);
+        {/* 3-Practice Toggle Switcher in Navbar (clean dedicated row on mobile, centered on tablet/desktop) */}
+        <div className="w-full md:w-auto flex justify-center order-3 md:order-2">
+          <div
+            className="flex items-center p-1 rounded-full bg-ink/5 border border-rule overflow-x-auto max-w-full"
+            onMouseLeave={handleMouseLeave}
+          >
+            {practices.map((p) => {
+              const isActive = p.key === activePractice.key;
+              const isHovered = hoveredKey === p.key;
+              const isHighlighted = isHovered || (isActive && !hoveredKey);
 
-            return (
-              <button
-                key={p.key}
-                type="button"
-                onMouseEnter={() => handleMouseEnter(p.key)}
-                onFocus={() => handleMouseEnter(p.key)}
-                onBlur={handleMouseLeave}
-                onClick={() => onSelectPractice(p.key)}
-                className={`relative px-3 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-mono font-medium whitespace-nowrap transition-colors duration-300 ${
-                  isHighlighted ? "text-white" : "text-ink-muted hover:text-ink"
-                }`}
-              >
-                {isHighlighted && (
-                  <motion.div
-                    layoutId="activePracticeNavbar"
-                    className="absolute inset-0 rounded-full shadow-sm"
-                    style={{ backgroundColor: p.accent }}
-                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                  />
-                )}
-                <span className="relative z-10 flex items-center gap-1.5">
-                  <span
-                    className={`w-1.5 h-1.5 rounded-full transition-colors ${
-                      isHighlighted ? "bg-white" : ""
-                    }`}
-                    style={!isHighlighted ? { backgroundColor: p.accent } : undefined}
-                  />
-                  <span>{p.gateTitle || p.name}</span>
-                </span>
-              </button>
-            );
-          })}
+              return (
+                <button
+                  key={p.key}
+                  type="button"
+                  onMouseEnter={() => handleMouseEnter(p.key)}
+                  onFocus={() => handleMouseEnter(p.key)}
+                  onBlur={handleMouseLeave}
+                  onClick={() => onSelectPractice(p.key)}
+                  className={`relative px-2.5 sm:px-3.5 lg:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-mono font-medium whitespace-nowrap transition-colors duration-300 ${
+                    isHighlighted ? "text-white" : "text-ink-muted hover:text-ink"
+                  }`}
+                >
+                  {isHighlighted && (
+                    <motion.div
+                      layoutId="activePracticeNavbar"
+                      className="absolute inset-0 rounded-full shadow-sm"
+                      style={{ backgroundColor: p.accent }}
+                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    />
+                  )}
+                  <span className="relative z-10 flex items-center gap-1.5">
+                    <span
+                      className={`w-1.5 h-1.5 rounded-full transition-colors ${
+                        isHighlighted ? "bg-white" : ""
+                      }`}
+                      style={!isHighlighted ? { backgroundColor: p.accent } : undefined}
+                    />
+                    <span>{p.gateTitle || p.name}</span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {/* Nav Links & CTA */}
-        <div className="flex items-center gap-4 sm:gap-6 shrink-0">
+        <div className="flex items-center gap-4 sm:gap-6 shrink-0 order-2 md:order-3">
           <nav className="hidden lg:flex items-center gap-6 font-mono text-xs text-ink-muted">
             {settings.navLinks?.map((link, idx) => (
               <a
@@ -127,7 +129,7 @@ export function Navbar({
             href={settings.calendarUrl || "#contact"}
             target={settings.calendarUrl.startsWith("http") ? "_blank" : "_self"}
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full font-mono text-xs font-semibold tracking-tight text-white transition-all duration-300 hover:shadow-lg hover:scale-105"
+            className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full font-mono text-[11px] sm:text-xs font-semibold tracking-tight text-white transition-all duration-300 hover:shadow-lg hover:scale-105"
             style={{ backgroundColor: activePractice.accent }}
           >
             <span>{settings.navCtaLabel || "Book a call"}</span>

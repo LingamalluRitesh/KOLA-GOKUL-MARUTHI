@@ -657,14 +657,31 @@ export default function AdminPage() {
 
                 {/* Gate Description & Hero Headlines */}
                 <div className="space-y-4">
-                  <div>
-                    <label className="block font-mono text-xs text-white/70 mb-2">Gate Card Description</label>
-                    <input
-                      type="text"
-                      value={currentPractice.gateDescription}
-                      onChange={(e) => updatePractice(activePracticeIndex, "gateDescription", e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-xl bg-[#1c1a18] border border-white/10 font-mono text-xs text-white"
-                    />
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block font-mono text-xs text-white/70 mb-2">Gate Card Description</label>
+                      <input
+                        type="text"
+                        value={currentPractice.gateDescription}
+                        onChange={(e) => updatePractice(activePracticeIndex, "gateDescription", e.target.value)}
+                        className="w-full px-4 py-2.5 rounded-xl bg-[#1c1a18] border border-white/10 font-mono text-xs text-white"
+                      />
+                    </div>
+                    <div>
+                      <label className="block font-mono text-xs text-white/70 mb-2">Hero Portrait Image URL</label>
+                      <input
+                        type="text"
+                        value={currentPractice.heroImage?.url || ""}
+                        onChange={(e) =>
+                          updatePractice(activePracticeIndex, "heroImage", {
+                            ...currentPractice.heroImage,
+                            url: e.target.value,
+                          })
+                        }
+                        placeholder="/images/hero-portrait.png or https://..."
+                        className="w-full px-4 py-2.5 rounded-xl bg-[#1c1a18] border border-white/10 font-mono text-xs text-white"
+                      />
+                    </div>
                   </div>
                   <div>
                     <label className="block font-mono text-xs text-white/70 mb-2">Hero Subheadline</label>
