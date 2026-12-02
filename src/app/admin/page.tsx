@@ -525,7 +525,7 @@ export default function AdminPage() {
                 <div>
                   <h2 className="font-mono text-xl font-bold">Practices & Color Themes ({data.practices.length})</h2>
                   <p className="font-mono text-xs text-white/50 mt-1">
-                    Control all sections (Motion Graphics, AI Video, Video Editor), metrics, tools &amp; skills, and live palettes
+                    Control all sections (Motion Graphics, AI Video, Video Editor, Cinematography), metrics, tools &amp; skills, and live palettes
                   </p>
                 </div>
 
@@ -1373,6 +1373,8 @@ export default function AdminPage() {
                   ))}
                   <option value="mg,ve">Motion Graphics + Video Editor (mg,ve)</option>
                   <option value="ai,ve">AI Video + Video Editor (ai,ve)</option>
+                  <option value="ve,cine">Video Editor + Cinematography (ve,cine)</option>
+                  <option value="mg,ve,cine">Motion Graphics + Video Editor + Cinematography (mg,ve,cine)</option>
                   <option value="ve,mg">Video Editor + Motion Graphics (ve,mg)</option>
                   <option value="both">All Practices (both)</option>
                 </select>

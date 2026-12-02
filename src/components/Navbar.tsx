@@ -29,6 +29,7 @@ export function Navbar({
     damping: 26,
     restDelta: 0.001,
   });
+  const isDense = practices.length >= 4;
 
   const handleMouseEnter = (key: string) => {
     setHoveredKey(key);
@@ -67,11 +68,11 @@ export function Navbar({
             className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-rule-mid hover:border-ink text-xs font-mono text-ink-muted hover:text-ink transition-all"
           >
             <Compass className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Practices</span>
+            <span className={isDense ? "hidden xl:inline" : "hidden sm:inline"}>Practices</span>
           </button>
         </div>
 
-        {/* 3-Practice Toggle Switcher in Navbar */}
+        {/* Practice Toggle Switcher in Navbar */}
         <div className="w-full md:w-auto flex justify-center order-3 md:order-2">
           <div
             className="flex flex-wrap sm:flex-nowrap items-center justify-center gap-0.5 p-1 rounded-2xl sm:rounded-full bg-ink/5 border border-rule max-w-full"
@@ -90,7 +91,11 @@ export function Navbar({
                   onFocus={() => handleMouseEnter(p.key)}
                   onBlur={handleMouseLeave}
                   onClick={() => onSelectPractice(p.key)}
-                  className={`relative px-2.5 sm:px-3.5 lg:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-mono font-medium whitespace-nowrap transition-colors duration-300 ${
+                  className={`relative py-1.5 rounded-full font-mono font-medium whitespace-nowrap transition-colors duration-300 ${
+                    isDense
+                      ? "px-2 sm:px-2.5 lg:px-3 xl:px-3.5 text-[10.5px] lg:text-[11px] xl:text-xs"
+                      : "px-2.5 sm:px-3.5 lg:px-4 text-[11px] sm:text-xs"
+                  } ${
                     isHighlighted ? "text-white" : "text-ink-muted hover:text-ink"
                   }`}
                 >
@@ -118,8 +123,12 @@ export function Navbar({
         </div>
 
         {/* Nav Links & CTA */}
-        <div className="flex items-center gap-4 sm:gap-6 shrink-0 order-2 md:order-3">
-          <nav className="hidden lg:flex items-center gap-6 font-mono text-xs text-ink-muted">
+        <div className="flex items-center gap-4 sm:gap-5 shrink-0 order-2 md:order-3">
+          <nav
+            className={`${
+              isDense ? "hidden xl:flex gap-5" : "hidden lg:flex gap-6"
+            } items-center font-mono text-xs text-ink-muted`}
+          >
             {settings.navLinks?.map((link, idx) => (
               <a
                 key={idx}

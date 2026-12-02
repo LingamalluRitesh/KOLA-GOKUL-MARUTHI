@@ -1,10 +1,18 @@
 import defaultData from "@/data/portfolio-content.json";
 import { PortfolioData, PracticeConfig, ProjectItem } from "@/types/portfolio";
 
+const CINE_MIGRATION_IDS = new Set([
+  "canva-short-film",
+  "canva-cover-song",
+  "canva-trailer-01",
+  "canva-trailer-02",
+  "canva-trailer-03",
+]);
+
 /**
  * Normalizes loaded/draft portfolio JSON so legacy portrait paths are repaired,
- * removed sections (like "se") do not linger from older browser drafts,
- * and tools/skills arrays exist without wiping edits.
+ * retired sections ("se") do not linger, newly added built-in practices ("cine")
+ * backfill cleanly without overwriting existing edits, and tools/skills exist.
  */
 export function normalizePortfolioData(parsed: PortfolioData): PortfolioData {
   const legacyPortrait = "/images/maruthi-portrait.png";
@@ -31,22 +39,35 @@ export function normalizePortfolioData(parsed: PortfolioData): PortfolioData {
     });
 
   const existingKeys = new Set(practices.map((p) => p.key));
+  const addedCine = !existingKeys.has("cine");
   for (const defPractice of defaults.practices || []) {
     if (!existingKeys.has(defPractice.key)) {
       practices.push(defPractice);
     }
   }
 
-  const projects: ProjectItem[] = (parsed.projects || []).filter(
-    (proj) =>
-      proj.practiceKey !== "se" &&
-      proj.id !== "se-template-01" &&
-      proj.id !== "se-template-02"
-  );
+  const projects: ProjectItem[] = (parsed.projects || [])
+    .filter(
+      (proj) =>
+        proj.practiceKey !== "se" &&
+        proj.id !== "se-template-01" &&
+        proj.id !== "se-template-02"
+    )
+    .map((proj) => {
+      if (addedCine && CINE_MIGRATION_IDS.has(proj.id)) {
+        const keys = (proj.practiceKey || "")
+          .split(",")
+          .map((k) => k.trim())
+          .filter(Boolean);
+        if (!keys.includes("cine")) keys.push("cine");
+        return { ...proj, practiceKey: keys.join(",") };
+      }
+      return proj;
+    });
 
   const currentGateH1 = parsed.settings?.gateHeadline?.[0]?.text;
   const gateHeadline =
-    currentGateH1 === "Four practices"
+    currentGateH1 === "Three practices" && addedCine
       ? defaults.settings.gateHeadline
       : parsed.settings?.gateHeadline;
 

@@ -2,20 +2,20 @@
   "settings": {
     "siteName": "Gokul Maruthi",
     "ownerName": "Kola Gokul Maruthi",
-    "ownerTitle": "Video Editor",
+    "ownerTitle": "Video Editor & Cinematographer",
     "location": "Remote · India (IST)",
     "email": "kolagokulamaruthi@gmail.com",
     "calendarUrl": "tel:+919963416329",
     "gateEnabled": true,
     "gateBadge": "Portfolio",
-    "gateEyebrow": "Video Editor · B.Tech Graduate · 1+ Years Experience · Remote",
+    "gateEyebrow": "Cinematographer · Video Editor · B.Tech Graduate · 1+ Years Experience · Remote",
     "gateHeadline": [
       {
-        "text": "Three practices",
+        "text": "Four practices",
         "accent": null
       },
       {
-        "text": "One editor",
+        "text": "One vision",
         "accent": null
       }
     ],
@@ -55,8 +55,8 @@
       }
     ],
     "seo": {
-      "title": "Kola Gokul Maruthi — Video Editor, Motion Graphics & AI Videos",
-      "description": "Video Editor with 1+ years of experience in social media content creation and digital marketing agency productions at What Works. Skilled in video editing, color correction, motion graphics, and audio enhancement.",
+      "title": "Kola Gokul Maruthi — Cinematographer, Video Editor, Motion Graphics & AI Videos",
+      "description": "Cinematographer and Video Editor with 1+ years of experience across social media, What Works digital marketing agency campaigns, short films, cover songs, trailers, motion graphics, and AI video.",
       "ogImage": "https://gokulmaruthiportfolio.my.canva.site/videoeditor/_assets/media/c3f5dc8f637f8df09ac2400168415da4.jpg"
     }
   },
@@ -515,6 +515,157 @@
         "Wedding Videos & Invitations",
         "Color Grading & Audio Enhancement"
       ]
+    },
+    {
+      "key": "cine",
+      "name": "Cinematography",
+      "accent": "#B45309",
+      "accentDeep": "#78350F",
+      "accentLift": "#F59E0B",
+      "hoverBg": "#E4D7C1",
+      "gateNumber": "04",
+      "gateTitle": "Cinematography",
+      "gateDescription": "Cinematic framing, expressive lighting, short films, cover songs, wedding films & DI color grading.",
+      "heroEyebrow": [
+        "Visual Storytelling",
+        "Camera Framing & Lighting",
+        "DI Color Grading"
+      ],
+      "heroHeadline": [
+        {
+          "text": "Frames with",
+          "accent": null
+        },
+        {
+          "text": "cinematic",
+          "accent": true
+        },
+        {
+          "text": "depth & mood",
+          "accent": null
+        }
+      ],
+      "heroSub": "Visual storytelling shaped through intentional shot composition, mood lighting, smooth gimbal movement, and filmic color correction across short films, music covers, trailers, and weddings.",
+      "heroImage": {
+        "url": "/images/hero-portrait.png",
+        "alt": "Gokul Maruthi"
+      },
+      "metrics": [
+        {
+          "label": "Total Experience",
+          "value": "1+ years",
+          "suffix": null
+        },
+        {
+          "label": "What Works Agency",
+          "value": "10 months",
+          "suffix": null
+        },
+        {
+          "label": "Cinematography Cuts",
+          "value": "5",
+          "suffix": " films"
+        },
+        {
+          "label": "Studio",
+          "value": "Remote",
+          "suffix": null
+        }
+      ],
+      "clientsLabel": "Productions & Brands Featured",
+      "clients": [
+        "Gokul Editz",
+        "What Works Agency",
+        "SR Housing",
+        "Spaces by MTC",
+        "Garuda Academy"
+      ],
+      "toolsLabel": "Camera, Lighting & Finishing Tools",
+      "tools": [
+        "DaVinci Resolve",
+        "Adobe Premiere Pro",
+        "Adobe After Effects",
+        "Sony Alpha Cinema",
+        "Gimbal & Rigging",
+        "Color Grading & LUTs"
+      ],
+      "skillsLabel": "Cinematography & Visual Skills",
+      "skills": [
+        "Shot Composition & Framing",
+        "Mood & Key Lighting",
+        "Camera Movement & Blocking",
+        "Short Film Storytelling",
+        "DI Color Correction",
+        "Trailer & Rhythm Pacing"
+      ],
+      "workHeading": "My Works — Short Films, Trailers, Cover Songs & Cinematics.",
+      "workingHeading": "From visual composition on set to the final calibrated color grade.",
+      "processSteps": [
+        {
+          "number": "01",
+          "title": "Visual Treatment & Shot List",
+          "description": "Mapping lens choices, framing ratios, lighting mood, and pacing references to serve the story's emotional core."
+        },
+        {
+          "number": "02",
+          "title": "Framing, Lighting & Movement",
+          "description": "Capturing clean depth of field, motivated key-to-fill contrast, and fluid camera motion ready for seamless cutting."
+        },
+        {
+          "number": "03",
+          "title": "Color Grade & Theatrical Mix",
+          "description": "Balancing skin tones, building cohesive look LUTs, and syncing atmospheric soundscapes for final delivery."
+        }
+      ],
+      "facts": [
+        {
+          "label": "Experience",
+          "value": "1+ years",
+          "note": "Short films, trailers, music cover videos, wedding cinematics, and brand shoots."
+        },
+        {
+          "label": "Color & Finish",
+          "value": "DI Grade",
+          "note": "Look development, contrast shaping, shot matching, and theatrical audio enhancement."
+        },
+        {
+          "label": "Formats",
+          "value": "16:9 / 9:16",
+          "note": "Widescreen cinema narratives and crisp vertical visual reels."
+        },
+        {
+          "label": "Contact",
+          "value": "Remote",
+          "note": "kolagokulamaruthi@gmail.com · 9963416329 · @Gokul_editz18."
+        }
+      ],
+      "crossSellHeading": "Explore Motion Graphics, AI Videos, or Video Editing works.",
+      "crossSellButton": "Switch to Video Editor",
+      "targetPracticeKey": "ve",
+      "ctaEyebrow": "Book Cinematography · Remote & On-Location",
+      "ctaHeadline": [
+        {
+          "text": "Let's frame your",
+          "accent": null
+        },
+        {
+          "text": "next story",
+          "accent": true
+        },
+        {
+          "text": "cinematically",
+          "accent": null
+        }
+      ],
+      "ctaBody": "Available for short films, cover songs, trailer cuts, wedding highlights, and brand shoots with end-to-end visual direction, editing, and color grading.",
+      "ctaPoints": [
+        "Email: kolagokulamaruthi@gmail.com",
+        "Phone: +91 9963416329",
+        "YouTube / Studio: @Gokul_editz18 (Remote)"
+      ],
+      "ctaPrimary": "Call 9963416329",
+      "ctaSecondary": "See the films",
+      "footerTagline": "Kola Gokul Maruthi · Cinematography & Visual Storytelling · Remote"
     }
   ],
   "projects": [
@@ -745,7 +896,7 @@
       "title": "Short Film",
       "clientName": "Garuda Academy",
       "category": "Short Films",
-      "practiceKey": "ve",
+      "practiceKey": "ve,cine",
       "format": "long",
       "year": 2025,
       "duration": null,
@@ -762,7 +913,7 @@
       "title": "Cover Song",
       "clientName": "Gokul Editz",
       "category": "Cover Song",
-      "practiceKey": "ve",
+      "practiceKey": "ve,cine",
       "format": "long",
       "year": 2025,
       "duration": null,
@@ -813,7 +964,7 @@
       "title": "Trailer Cut 01",
       "clientName": "Gokul Editz",
       "category": "Trailer Cuts",
-      "practiceKey": "ve",
+      "practiceKey": "ve,cine",
       "format": "long",
       "year": 2025,
       "duration": null,
@@ -830,7 +981,7 @@
       "title": "Trailer Cut 02",
       "clientName": "Gokul Editz",
       "category": "Trailer Cuts",
-      "practiceKey": "ve",
+      "practiceKey": "ve,cine",
       "format": "long",
       "year": 2025,
       "duration": null,
@@ -847,7 +998,7 @@
       "title": "Wedding Highlights & Trailer 03",
       "clientName": "Gokul Editz",
       "category": "Wedding Videos & Invitations",
-      "practiceKey": "ve",
+      "practiceKey": "ve,cine",
       "format": "long",
       "year": 2025,
       "duration": null,

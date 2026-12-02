@@ -512,6 +512,64 @@ export function getToolMeta(name: string, accent = "#013CD8"): ToolMeta {
     };
   }
 
+  // Cinematography, Camera & Color Tools
+  if (n.includes("sony") || n.includes("camera") || n.includes("arri") || n.includes("red") || n.includes("blackmagic")) {
+    return {
+      role: "Cinema Camera System",
+      bg: "#1A1715",
+      render: () => (
+        <svg viewBox="0 0 36 36" className="w-full h-full" aria-hidden="true">
+          <rect width="36" height="36" rx="8" fill="#181512" />
+          <circle cx="18" cy="18" r="9.5" stroke="#F59E0B" strokeWidth="1.8" fill="none" />
+          <circle cx="18" cy="18" r="5" stroke="#FFFFFF" strokeOpacity="0.85" strokeWidth="1.5" fill="none" />
+          <circle cx="18" cy="18" r="2" fill="#F59E0B" />
+          <circle cx="27.5" cy="9.5" r="1.4" fill="#EF4444" />
+        </svg>
+      ),
+    };
+  }
+  if (n.includes("gimbal") || n.includes("ronin") || n.includes("rig") || n.includes("stabilizer")) {
+    return {
+      role: "Camera Stabilization",
+      bg: "#1E1A16",
+      render: () => (
+        <svg viewBox="0 0 36 36" className="w-full h-full" aria-hidden="true">
+          <rect width="36" height="36" rx="8" fill="#1C1917" />
+          <path d="M18 8v7M11 25h14M18 15a6 6 0 100 6" stroke="#F59E0B" strokeWidth="2" strokeLinecap="round" fill="none" />
+          <circle cx="18" cy="18" r="2.2" fill="#FFFFFF" />
+        </svg>
+      ),
+    };
+  }
+  if (n.includes("lut") || n.includes("grading") || n.includes("color")) {
+    return {
+      role: "DI & Color Pipeline",
+      bg: "#1F1612",
+      render: () => (
+        <svg viewBox="0 0 36 36" className="w-full h-full" aria-hidden="true">
+          <rect width="36" height="36" rx="8" fill="#1D1612" />
+          <path d="M10 24c4-9 12-9 16-12" stroke="#F59E0B" strokeWidth="2.4" strokeLinecap="round" fill="none" />
+          <circle cx="12" cy="13" r="2.2" fill="#EF4444" />
+          <circle cx="18" cy="11.5" r="2.2" fill="#22C55E" />
+          <circle cx="24" cy="13" r="2.2" fill="#3B82F6" />
+        </svg>
+      ),
+    };
+  }
+  if (n.includes("final cut") || n === "fcpx") {
+    return {
+      role: "Cinema NLE",
+      bg: "#18181B",
+      render: () => (
+        <svg viewBox="0 0 36 36" className="w-full h-full" aria-hidden="true">
+          <rect width="36" height="36" rx="8" fill="#18181B" />
+          <polygon points="10,10 26,10 22,16 14,16" fill="#F59E0B" />
+          <rect x="11" y="17" width="14" height="9" rx="2" fill="#E4E4E7" />
+        </svg>
+      ),
+    };
+  }
+
   // Fallback Styled Monogram Tile for any custom tool typed in /admin
   const words = name.trim().split(/\s+/).filter(Boolean);
   const monogram =

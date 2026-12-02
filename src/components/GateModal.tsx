@@ -17,6 +17,7 @@ const DEFAULT_HOVER_BG: Record<string, string> = {
   mg: "#C6D0EB",
   ai: "#DBC7C9",
   ve: "#C6DAD1",
+  cine: "#E4D7C1",
 };
 
 export function GateModal({
