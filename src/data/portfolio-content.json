@@ -98,17 +98,17 @@
       "metrics": [
         {
           "label": "Total Experience",
-          "value": "8",
+          "value": "1+",
           "suffix": " Mo"
         },
         {
           "label": "What Works Agency",
-          "value": "3",
+          "value": "6",
           "suffix": " Mo"
         },
         {
           "label": "Social Media Content",
-          "value": "5",
+          "value": "1+",
           "suffix": " Mo"
         },
         {
@@ -122,7 +122,8 @@
         "What Works Agency",
         "Gokul Editz",
         "Sidarth Hospitals",
-        "The Spaces MTC"
+        "SR Housing",
+        "Spaces by MTC"
       ],
       "workHeading": "My Works — Motion Graphics & Kinetic Reels.",
       "workingHeading": "Smart and professional editing, delivered within deadlines.",
@@ -230,17 +231,17 @@
       "metrics": [
         {
           "label": "Total Experience",
-          "value": "8",
+          "value": "1+",
           "suffix": " Mo"
         },
         {
-          "label": "AI Productions",
+          "label": "spaces by MTC ",
           "value": "5",
           "suffix": " cuts"
         },
         {
           "label": "What Works Agency",
-          "value": "3",
+          "value": "8",
           "suffix": " Mo"
         },
         {
@@ -391,6 +392,8 @@
         "What Works Agency",
         "Gokul Editz",
         "Sidarth Hospitals",
+        "SR Housing",
+        "Garuda Academy",
         "The Spaces MTC"
       ],
       "workHeading": "My Works — Reels, Trailers, Short Films & Corporate Ads.",
