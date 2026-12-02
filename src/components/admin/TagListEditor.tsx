@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { Plus, X } from "lucide-react";
+import { ToolLogo } from "../ToolLogo";
 
 interface TagListEditorProps {
   label: string;
@@ -12,6 +13,8 @@ interface TagListEditorProps {
   placeholder?: string;
   addPlaceholder?: string;
   badgeColorClass?: string;
+  showToolIcons?: boolean;
+  accentColor?: string;
 }
 
 /**
@@ -27,6 +30,8 @@ export function TagListEditor({
   placeholder = "Type items separated by commas...",
   addPlaceholder = "Add single item...",
   badgeColorClass = "bg-white/10 text-white border-white/15",
+  showToolIcons = false,
+  accentColor = "#013CD8",
 }: TagListEditorProps) {
   const [rawText, setRawText] = useState<string>(() => items.join(", "));
   const [singleItem, setSingleItem] = useState<string>("");
@@ -112,8 +117,11 @@ export function TagListEditor({
         {items.map((item, idx) => (
           <span
             key={`${item}-${idx}`}
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border font-mono text-[11px] ${badgeColorClass}`}
+            className={`group inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border font-mono text-[11px] ${badgeColorClass}`}
           >
+            {showToolIcons && (
+              <ToolLogo name={item} accent={accentColor} size="xs" />
+            )}
             <span>{item}</span>
             <button
               type="button"

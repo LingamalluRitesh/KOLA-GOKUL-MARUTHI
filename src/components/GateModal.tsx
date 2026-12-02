@@ -1,10 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useMotionValue } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { PracticeConfig, SiteSettings } from "@/types/portfolio";
-import { withBasePath } from "@/lib/utils";
+import { PortraitStage3D } from "./PortraitStage3D";
 
 interface GateModalProps {
   isOpen: boolean;
@@ -27,6 +27,8 @@ export function GateModal({
   settings,
 }: GateModalProps) {
   const [hoveredKey, setHoveredKey] = useState<string | null>(null);
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
 
   if (!isOpen) return null;
 
@@ -36,12 +38,26 @@ export function GateModal({
     : "#E1DDD3";
   const shapeAccent = hoveredPractice ? hoveredPractice.accent : "#141311";
 
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    pointerX.set(((e.clientX - rect.left) / rect.width) * 2 - 1);
+    pointerY.set(((e.clientY - rect.top) / rect.height) * 2 - 1);
+  };
+
+  const handleMouseLeave = () => {
+    pointerX.set(0);
+    pointerY.set(0);
+  };
+
   return (
     <AnimatePresence initial={false}>
       <motion.div
         initial={{ opacity: 1 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
         style={{ backgroundColor: activeBg }}
         className="min-h-[100dvh] w-full max-w-full relative z-[100] flex flex-col justify-between overflow-x-hidden transition-colors duration-500 ease-out"
       >
@@ -203,27 +219,20 @@ export function GateModal({
             </p>
           </div>
 
-          {/* Right Blended Side-Profile Portrait (Photo 2, clean dedicated column) */}
+          {/* Right Blended 3D Pointer-Reactive Side-Profile Portrait (Photo 2, clean dedicated column) */}
           {settings.gateImage?.url && (
-            <div className="md:col-span-5 pointer-events-none relative flex items-end justify-center md:justify-end self-end z-10 h-[170px] sm:h-[220px] md:h-[290px] lg:h-[360px] xl:h-[400px] min-w-0 w-full">
-              {/* Soft color-matched ambient glow behind subject */}
-              <div
-                className="absolute inset-x-8 bottom-4 top-10 rounded-full blur-3xl transition-colors duration-500 -z-10 opacity-25"
-                style={{
-                  backgroundColor: hoveredPractice ? hoveredPractice.accent : "#8C877D",
-                }}
-              />
-              <img
-                src={withBasePath(settings.gateImage.url)}
+            <div className="md:col-span-5 pointer-events-none relative flex items-end justify-center md:justify-end self-end z-10 h-[180px] sm:h-[225px] md:h-[290px] lg:h-[360px] xl:h-[400px] min-w-0 w-full">
+              <PortraitStage3D
+                src={settings.gateImage.url}
                 alt={settings.gateImage.alt || settings.ownerName}
-                className="h-full w-auto max-w-full object-contain object-bottom select-none contrast-[1.03] transition-all duration-500"
-                style={{
-                  objectPosition: settings.gateImage.position || "50% 15%",
-                  WebkitMaskImage:
-                    "linear-gradient(to bottom, black 82%, transparent 100%)",
-                  maskImage:
-                    "linear-gradient(to bottom, black 82%, transparent 100%)",
-                }}
+                accent={hoveredPractice ? hoveredPractice.accent : "#8C877D"}
+                accentDeep={hoveredPractice?.accentDeep}
+                accentLift={hoveredPractice?.accentLift}
+                pointerX={pointerX}
+                pointerY={pointerY}
+                variant="gate"
+                objectPosition={settings.gateImage.position || "50% 15%"}
+                className="w-full h-full"
               />
             </div>
           )}

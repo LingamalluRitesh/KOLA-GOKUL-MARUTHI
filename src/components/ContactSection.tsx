@@ -27,13 +27,15 @@ export function ContactSection({ practice, settings }: ContactSectionProps) {
           {/* Headline */}
           <h2 className="font-display text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tight leading-[0.95] text-ink mb-8 break-words">
             {practice.ctaHeadline?.map((segment, idx) => (
-              <span
-                key={idx}
-                className={segment.accent ? "transition-colors duration-500 inline-block" : ""}
-                style={segment.accent ? { color: practice.accent } : undefined}
-              >
-                {segment.text}{" "}
-              </span>
+              <React.Fragment key={idx}>
+                {idx > 0 && " "}
+                <span
+                  className={segment.accent ? "transition-colors duration-500" : ""}
+                  style={segment.accent ? { color: practice.accent } : undefined}
+                >
+                  {segment.text}
+                </span>
+              </React.Fragment>
             ))}
           </h2>
 
@@ -53,24 +55,28 @@ export function ContactSection({ practice, settings }: ContactSectionProps) {
 
           {/* Actions */}
           <div className="flex flex-wrap items-center gap-4">
-            <a
+            <motion.a
               href={settings.calendarUrl || `mailto:${settings.email}`}
               target={settings.calendarUrl?.startsWith("http") ? "_blank" : "_self"}
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full font-mono text-sm font-semibold tracking-tight text-paper shadow-xl hover:shadow-2xl hover:scale-105 transition-all"
+              whileHover={{ scale: 1.04, y: -2 }}
+              whileTap={{ scale: 0.97 }}
+              className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full font-mono text-sm font-semibold tracking-tight text-paper shadow-xl hover:shadow-2xl transition-shadow"
               style={{ backgroundColor: practice.accent }}
             >
               <Calendar className="w-4 h-4" />
               <span>{practice.ctaPrimary || "Book a 15 min call"}</span>
-            </a>
+            </motion.a>
 
-            <a
+            <motion.a
               href={`mailto:${settings.email}?subject=Project%20Enquiry%20via%20Portfolio`}
-              className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full font-mono text-sm font-semibold tracking-tight border border-rule hover:border-ink bg-paper hover:bg-ink hover:text-paper transition-all"
+              whileHover={{ scale: 1.03, y: -2 }}
+              whileTap={{ scale: 0.97 }}
+              className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full font-mono text-sm font-semibold tracking-tight border border-rule hover:border-ink bg-paper hover:bg-ink hover:text-paper transition-colors"
             >
               <Mail className="w-4 h-4" />
               <span>Email me instead</span>
-            </a>
+            </motion.a>
           </div>
         </div>
 

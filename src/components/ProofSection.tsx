@@ -1,9 +1,9 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
 import { CheckCircle2, Quote, ShieldCheck } from "lucide-react";
 import { PracticeConfig, TestimonialItem } from "@/types/portfolio";
+import { ReactiveCard } from "./ReactiveCard";
 
 interface ProofSectionProps {
   practice: PracticeConfig;
@@ -33,13 +33,15 @@ export function ProofSection({ practice, testimonials = [] }: ProofSectionProps)
         {/* 3 Step Process Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mb-20">
           {practice.processSteps?.map((step, idx) => (
-            <div
+            <ReactiveCard
               key={idx}
-              className="relative p-8 rounded-2xl border border-rule bg-paper flex flex-col justify-between hover:border-ink hover:shadow-lg transition-all"
+              accent={practice.accent}
+              hoverY={-5}
+              className="p-8 rounded-2xl border border-rule bg-paper flex flex-col justify-between hover:border-ink hover:shadow-lg transition-colors"
             >
-              <div>
+              <div className="relative z-10">
                 <span
-                  className="font-display text-5xl sm:text-6xl font-black block mb-6 transition-colors opacity-30 group-hover:opacity-100"
+                  className="font-display text-5xl sm:text-6xl font-black block mb-6 transition-all opacity-35 group-hover:opacity-100 group-hover:translate-x-1"
                   style={{ color: practice.accent }}
                 >
                   {step.number || `0${idx + 1}`}
@@ -54,11 +56,11 @@ export function ProofSection({ practice, testimonials = [] }: ProofSectionProps)
                 </p>
               </div>
 
-              <div className="mt-8 pt-4 border-t border-rule-soft flex items-center gap-2 font-mono text-xs text-ink-faint">
+              <div className="relative z-10 mt-8 pt-4 border-t border-rule-soft flex items-center gap-2 font-mono text-xs text-ink-faint">
                 <CheckCircle2 className="w-4 h-4" style={{ color: practice.accent }} />
                 <span>Phase {idx + 1} Pipeline</span>
               </div>
-            </div>
+            </ReactiveCard>
           ))}
         </div>
 
@@ -73,11 +75,13 @@ export function ProofSection({ practice, testimonials = [] }: ProofSectionProps)
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {practice.facts?.map((fact, idx) => (
-              <div
+              <ReactiveCard
                 key={idx}
-                className="p-6 rounded-2xl border border-rule bg-paper flex flex-col justify-between"
+                accent={practice.accent}
+                hoverY={-4}
+                className="p-6 rounded-2xl border border-rule hover:border-ink/40 bg-paper flex flex-col justify-between hover:shadow-md transition-colors"
               >
-                <div>
+                <div className="relative z-10">
                   <div className="font-mono text-xs text-ink-faint uppercase tracking-wider mb-2">
                     {fact.label}
                   </div>
@@ -88,10 +92,10 @@ export function ProofSection({ practice, testimonials = [] }: ProofSectionProps)
                     {fact.value}
                   </div>
                 </div>
-                <p className="font-body text-xs text-ink-muted leading-relaxed pt-3 border-t border-rule-soft">
+                <p className="relative z-10 font-body text-xs text-ink-muted leading-relaxed pt-3 border-t border-rule-soft">
                   {fact.note}
                 </p>
-              </div>
+              </ReactiveCard>
             ))}
           </div>
         </div>

@@ -733,12 +733,14 @@ export default function AdminPage() {
                       </div>
                       <TagListEditor
                         label="Tools / Tech Stack"
-                        helperText="Shown in the Tools card"
+                        helperText="Shown with brand logos on the Tools grid"
                         items={currentPractice.tools || []}
                         syncKey={`tools-${currentPractice.key}-${draftRevision}`}
                         onChange={(next) => updatePractice(activePracticeIndex, "tools", next)}
                         placeholder="e.g. Adobe After Effects, TypeScript, Next.js"
                         addPlaceholder="Add tool..."
+                        showToolIcons
+                        accentColor={currentPractice.accent}
                       />
                     </div>
 

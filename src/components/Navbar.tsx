@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useScroll, useSpring } from "framer-motion";
 import { ArrowUpRight, Compass } from "lucide-react";
 import { PracticeConfig, SiteSettings } from "@/types/portfolio";
 
@@ -23,6 +23,12 @@ export function Navbar({
   settings,
 }: NavbarProps) {
   const [hoveredKey, setHoveredKey] = useState<string | null>(null);
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 26,
+    restDelta: 0.001,
+  });
 
   const handleMouseEnter = (key: string) => {
     setHoveredKey(key);
@@ -125,18 +131,27 @@ export function Navbar({
             ))}
           </nav>
 
-          <a
+          <motion.a
             href={settings.calendarUrl || "#contact"}
             target={settings.calendarUrl.startsWith("http") ? "_blank" : "_self"}
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full font-mono text-[11px] sm:text-xs font-semibold tracking-tight text-white transition-all duration-300 hover:shadow-lg hover:scale-105"
+            whileHover={{ scale: 1.04 }}
+            whileTap={{ scale: 0.96 }}
+            className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full font-mono text-[11px] sm:text-xs font-semibold tracking-tight text-white transition-shadow duration-300 hover:shadow-lg"
             style={{ backgroundColor: activePractice.accent }}
           >
             <span>{settings.navCtaLabel || "Book a call"}</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
-          </a>
+          </motion.a>
         </div>
       </div>
+
+      {/* Tactile Spring Scroll Progress Bar */}
+      <motion.div
+        aria-hidden="true"
+        className="h-[2px] w-full origin-left"
+        style={{ scaleX, backgroundColor: activePractice.accent }}
+      />
     </header>
   );
 }

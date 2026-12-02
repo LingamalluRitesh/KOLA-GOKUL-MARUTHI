@@ -147,9 +147,11 @@ export function WorkSection({ practice, projects }: WorkSectionProps) {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0.95 }}
-                    transition={{ duration: 0.4, delay: idx * 0.05 }}
+                    whileHover={{ y: -5 }}
+                    whileTap={{ scale: 0.99 }}
+                    transition={{ duration: 0.35, delay: Math.min(idx * 0.04, 0.25) }}
                     onClick={() => setActiveProject(project)}
-                    className="group relative cursor-pointer flex flex-col justify-between rounded-2xl border border-rule bg-paper/60 hover:border-ink hover:shadow-xl transition-all duration-300 overflow-hidden"
+                    className="group relative cursor-pointer flex flex-col justify-between rounded-2xl border border-rule bg-paper/65 hover:border-ink hover:shadow-2xl transition-colors duration-300 overflow-hidden"
                   >
                     {/* Media Poster Container */}
                     <div
