@@ -716,12 +716,13 @@
       "videoSource": "direct",
       "videoUrl": "https://www.instagram.com/reel/DgZMA1FyOLD/?utm_source=ig_web_copy_link&jplx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
       "resolvedPoster": "https://www.instagram.com/reel/DgZMA1FyOLD/?utm_source=ig_web_copy_link&jplx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
-      "featured": true
+      "featured": true,
+      "liveUrl": "https://www.instagram.com/reel/DgZMA1FyOLD/?utm_source=ig_web_copy_link&jplx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=="
     },
     {
       "id": "canva-reel-01",
       "slug": "instagram-reel-01",
-      "title": "Instagram Reel 01",
+      "title": "Editing Cuts",
       "clientName": "Gokul Editz",
       "category": "Kinetic Reels",
       "practiceKey": "ve",
@@ -738,7 +739,7 @@
     {
       "id": "canva-reel-04",
       "slug": "instagram-reel-04",
-      "title": "Instagram Reel 04",
+      "title": "Talking Head",
       "clientName": "Gokul Editz",
       "category": "Talking Head Motion",
       "practiceKey": "ve",
@@ -755,8 +756,8 @@
     {
       "id": "canva-reel-09",
       "slug": "instagram-reel-09",
-      "title": "Instagram Reel 09",
-      "clientName": "Sidarth Hospitals",
+      "title": "Wedding Related",
+      "clientName": "Pavan Pixora",
       "category": "Brand Motion Ads",
       "practiceKey": "mg",
       "format": "short",
@@ -772,8 +773,8 @@
     {
       "id": "canva-reel-11",
       "slug": "instagram-reel-11",
-      "title": "Instagram Reel 11 — Wedding Invite",
-      "clientName": "Pelli Pusthakam",
+      "title": "Independance day",
+      "clientName": "Retina Paints",
       "category": "Wedding Videos & Invitations",
       "practiceKey": "mg,ve",
       "format": "short",
@@ -789,7 +790,7 @@
     {
       "id": "canva-reel-12",
       "slug": "instagram-reel-12",
-      "title": "Instagram Reel 12 — Color Grid Motion",
+      "title": "Editing Related ",
       "clientName": "Gokul Editz",
       "category": "Kinetic Reels",
       "practiceKey": "ve",
@@ -823,7 +824,7 @@
     {
       "id": "canva-reel-05",
       "slug": "instagram-reel-05",
-      "title": "Instagram Reel 05",
+      "title": "Interior AI Video",
       "clientName": "The Spaces MTC",
       "category": "AI Commercials",
       "practiceKey": "ai",
@@ -840,8 +841,8 @@
     {
       "id": "canva-reel-06",
       "slug": "instagram-reel-06",
-      "title": "Instagram Reel 06",
-      "clientName": "The Spaces MTC",
+      "title": "interior video ",
+      "clientName": "Nyssa de luxuria",
       "category": "AI Commercials",
       "practiceKey": "ai",
       "format": "short",
@@ -857,8 +858,8 @@
     {
       "id": "canva-reel-08",
       "slug": "instagram-reel-08",
-      "title": "Instagram Reel 08",
-      "clientName": "Sidarth Hospitals",
+      "title": "Cheap wood ",
+      "clientName": "Setspaces Modular",
       "category": "AI VFX Reels",
       "practiceKey": "ve",
       "format": "short",
@@ -874,8 +875,8 @@
     {
       "id": "canva-reel-10",
       "slug": "instagram-reel-10",
-      "title": "Instagram Reel 10",
-      "clientName": "Setspace",
+      "title": "About hospitals",
+      "clientName": "Sidarth Hospital",
       "category": "AI Commercials",
       "practiceKey": "ve",
       "format": "short",
@@ -891,8 +892,8 @@
     {
       "id": "canva-reel-02",
       "slug": "instagram-reel-02",
-      "title": "Instagram Reel 02",
-      "clientName": "Bridal Studio",
+      "title": "mangalya ",
+      "clientName": "Gokuleditz",
       "category": "Instagram Reels",
       "practiceKey": "ve",
       "format": "short",
@@ -908,8 +909,8 @@
     {
       "id": "canva-reel-03",
       "slug": "instagram-reel-03-valla-edits",
-      "title": "Instagram Reel 03 — Valla Edit's",
-      "clientName": "Gokul Editz",
+      "title": "interior Related video",
+      "clientName": "Nyssa de luxuoria",
       "category": "Instagram Reels",
       "practiceKey": "ve",
       "format": "short",
@@ -925,8 +926,8 @@
     {
       "id": "canva-reel-07",
       "slug": "instagram-reel-07",
-      "title": "Instagram Reel 07",
-      "clientName": "The Spaces MTC",
+      "title": "Antiboitics",
+      "clientName": "Sidarth Hospital",
       "category": "Instagram Reels",
       "practiceKey": "ve",
       "format": "short",
