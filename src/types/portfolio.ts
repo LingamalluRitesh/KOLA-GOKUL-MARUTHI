@@ -41,15 +41,18 @@ export interface ProjectItem {
   duration?: string | null;
   description?: string | null;
   results?: string | null; // e.g. "ROAS +3.2x" or "4.2M views"
-  videoSource: "direct" | "youtube" | "vimeo" | "wistia" | "cloudinary" | "embed";
+  videoSource: "direct" | "youtube" | "vimeo" | "wistia" | "cloudinary" | "embed" | "none";
   videoUrl?: string | null;
   embedCode?: string | null;
+  liveUrl?: string | null;
+  repoUrl?: string | null;
+  techStack?: string[];
   resolvedPoster: string;
   featured?: boolean;
 }
 
 export interface PracticeConfig {
-  key: string; // e.g. "mg" | "ai" | "ve"
+  key: string; // e.g. "mg" | "ai" | "ve" | "se"
   name: string;
   accent: string;       // e.g. #013CD8
   accentDeep: string;   // e.g. #022F97
@@ -68,6 +71,10 @@ export interface PracticeConfig {
   metrics: MetricItem[];
   clientsLabel: string;
   clients: string[];
+  toolsLabel?: string;
+  tools?: string[];
+  skillsLabel?: string;
+  skills?: string[];
   workHeading: string;
   workingHeading: string;
   processSteps: ProcessStep[];

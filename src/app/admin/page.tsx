@@ -3,6 +3,8 @@
 import React, { useState, useEffect } from "react";
 import defaultData from "@/data/portfolio-content.json";
 import { withBasePath } from "@/lib/utils";
+import { normalizePortfolioData } from "@/lib/normalize-data";
+import { TagListEditor } from "@/components/admin/TagListEditor";
 import {
   PortfolioData,
   ProjectItem,
@@ -53,6 +55,7 @@ export default function AdminPage() {
   const [isSaving, setIsSaving] = useState<boolean>(false);
   const [saveMessage, setSaveMessage] = useState<string>("");
   const [hasLocalDraft, setHasLocalDraft] = useState<boolean>(false);
+  const [draftRevision, setDraftRevision] = useState<number>(0);
 
   // GitHub static publishing credentials (stored only in browser localStorage)
   const [ghRepo, setGhRepo] = useState<string>("LingamalluRitesh/KOLA-GOKUL-MARUTHI");
@@ -63,31 +66,13 @@ export default function AdminPage() {
   const [editingProject, setEditingProject] = useState<ProjectItem | null>(null);
   const [isProjectModalOpen, setIsProjectModalOpen] = useState<boolean>(false);
 
-  const sanitizePortraitPaths = (parsed: PortfolioData): PortfolioData => {
-    const legacy = "/images/maruthi-portrait.png";
-    return {
-      ...parsed,
-      settings: {
-        ...parsed.settings,
-        gateImage: parsed.settings?.gateImage?.url === legacy
-          ? { ...parsed.settings.gateImage, url: "/images/gate-portrait.png" }
-          : parsed.settings.gateImage,
-      },
-      practices: (parsed.practices || []).map((p) => ({
-        ...p,
-        heroImage: p.heroImage?.url === legacy
-          ? { ...p.heroImage, url: "/images/hero-portrait.png" }
-          : p.heroImage,
-      })),
-    };
-  };
-
   const loadContent = () => {
     try {
       const draft = localStorage.getItem("portfolio_draft_data");
       if (draft) {
-        setData(sanitizePortraitPaths(JSON.parse(draft) as PortfolioData));
+        setData(normalizePortfolioData(JSON.parse(draft) as PortfolioData));
         setHasLocalDraft(true);
+        setDraftRevision((r) => r + 1);
         return;
       }
     } catch {
@@ -95,6 +80,7 @@ export default function AdminPage() {
     }
     setData(defaultData as unknown as PortfolioData);
     setHasLocalDraft(false);
+    setDraftRevision((r) => r + 1);
   };
 
   // Check auth session & saved GitHub settings
@@ -144,6 +130,7 @@ export default function AdminPage() {
     localStorage.removeItem("portfolio_draft_data");
     setData(defaultData as unknown as PortfolioData);
     setHasLocalDraft(false);
+    setDraftRevision((r) => r + 1);
     setSaveMessage("Draft cleared. Restored published portfolio data.");
     setTimeout(() => setSaveMessage(""), 4000);
   };
@@ -193,8 +180,8 @@ export default function AdminPage() {
       }
       const fileMeta = await getRes.json();
 
-      // 2. Encode UTF-8 JSON to Base64 and commit update (with sanitized portrait paths)
-      const cleanPayload = sanitizePortraitPaths(data);
+      // 2. Encode UTF-8 JSON to Base64 and commit update (with normalized paths & defaults)
+      const cleanPayload = normalizePortfolioData(data);
       const jsonText = JSON.stringify(cleanPayload, null, 2) + "\n";
       const bytes = new TextEncoder().encode(jsonText);
       let binary = "";
@@ -480,7 +467,7 @@ export default function AdminPage() {
                   >
                     <div className="relative aspect-video rounded-lg overflow-hidden bg-black/50 border border-white/5">
                       <img
-                        src={project.resolvedPoster || "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=80"}
+                        src={withBasePath(project.resolvedPoster || "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=80")}
                         alt={project.title}
                         className="w-full h-full object-cover"
                       />
@@ -538,11 +525,11 @@ export default function AdminPage() {
                 <div>
                   <h2 className="font-mono text-xl font-bold">Practices & Color Themes ({data.practices.length})</h2>
                   <p className="font-mono text-xs text-white/50 mt-1">
-                    Control all practices (Motion Graphics, AI Video, Video Editor) and their live hover & active palettes
+                    Control all sections (Motion Graphics, AI Video, Video Editor, Software Engineering), metrics, tools &amp; skills, and live palettes
                   </p>
                 </div>
 
-                <div className="flex gap-2 p-1 rounded-xl bg-white/5 border border-white/10">
+                <div className="flex flex-wrap gap-2 p-1 rounded-xl bg-white/5 border border-white/10">
                   {data.practices.map((p, idx) => (
                     <button
                       key={p.key}
@@ -713,53 +700,178 @@ export default function AdminPage() {
                     />
                   </div>
 
+                  <TagListEditor
+                    label="Client Brands (comma-separated for marquee ticker)"
+                    helperText="Type commas/spaces freely or click Add"
+                    items={currentPractice.clients || []}
+                    syncKey={`clients-${currentPractice.key}-${draftRevision}`}
+                    onChange={(next) => updatePractice(activePracticeIndex, "clients", next)}
+                    placeholder="e.g. What Works Agency, Gokul Editz, Acme Corp"
+                    addPlaceholder="Add client brand..."
+                  />
+                </div>
+
+                {/* Tools & Skills Editor (Per Practice) */}
+                <div className="p-6 rounded-2xl bg-[#1c1a18] border border-white/10 space-y-6">
                   <div>
-                    <label className="block font-mono text-xs text-white/70 mb-2">
-                      Client Brands (comma-separated for marquee ticker)
-                    </label>
-                    <input
-                      type="text"
-                      value={currentPractice.clients.join(", ")}
-                      onChange={(e) =>
-                        updatePractice(
-                          activePracticeIndex,
-                          "clients",
-                          e.target.value.split(",").map((s) => s.trim()).filter(Boolean)
-                        )
-                      }
-                      className="w-full px-4 py-2.5 rounded-xl bg-[#1c1a18] border border-white/10 font-mono text-xs text-white"
-                    />
+                    <h3 className="font-mono text-sm font-bold">Tools &amp; Skills Showcase ({currentPractice.name})</h3>
+                    <p className="font-mono text-[11px] text-white/50 mt-1">
+                      Add, rename, or remove tools and skills shown on this practice&apos;s page.
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div className="p-4 rounded-xl bg-black/35 border border-white/5 space-y-4">
+                      <div>
+                        <label className="block font-mono text-[11px] text-white/60 mb-1.5">Tools Section Heading</label>
+                        <input
+                          type="text"
+                          value={currentPractice.toolsLabel || "Tools & Software"}
+                          onChange={(e) => updatePractice(activePracticeIndex, "toolsLabel", e.target.value)}
+                          className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 font-mono text-xs text-white"
+                        />
+                      </div>
+                      <TagListEditor
+                        label="Tools / Tech Stack"
+                        helperText="Shown in the Tools card"
+                        items={currentPractice.tools || []}
+                        syncKey={`tools-${currentPractice.key}-${draftRevision}`}
+                        onChange={(next) => updatePractice(activePracticeIndex, "tools", next)}
+                        placeholder="e.g. Adobe After Effects, TypeScript, Next.js"
+                        addPlaceholder="Add tool..."
+                      />
+                    </div>
+
+                    <div className="p-4 rounded-xl bg-black/35 border border-white/5 space-y-4">
+                      <div>
+                        <label className="block font-mono text-[11px] text-white/60 mb-1.5">Skills Section Heading</label>
+                        <input
+                          type="text"
+                          value={currentPractice.skillsLabel || "Core Skills"}
+                          onChange={(e) => updatePractice(activePracticeIndex, "skillsLabel", e.target.value)}
+                          className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 font-mono text-xs text-white"
+                        />
+                      </div>
+                      <TagListEditor
+                        label="Core Skills"
+                        helperText="Shown in the Core Skills card"
+                        items={currentPractice.skills || []}
+                        syncKey={`skills-${currentPractice.key}-${draftRevision}`}
+                        onChange={(next) => updatePractice(activePracticeIndex, "skills", next)}
+                        placeholder="e.g. Motion Graphics, REST APIs, Color Correction"
+                        addPlaceholder="Add skill..."
+                      />
+                    </div>
                   </div>
                 </div>
 
                 {/* Metrics */}
                 <div className="p-6 rounded-2xl bg-[#1c1a18] border border-white/10 space-y-4">
-                  <h3 className="font-mono text-sm font-bold">4 Key Dashboard Metrics</h3>
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <h3 className="font-mono text-sm font-bold">
+                        {currentPractice.metrics.length} Key Dashboard Metrics
+                      </h3>
+                      <p className="font-mono text-[11px] text-white/50 mt-0.5">
+                        Customize label, value, optional prefix (+, $), and optional unit/suffix (e.g. Mo, Yrs, +, or leave blank).
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const newMetrics = [
+                          ...currentPractice.metrics,
+                          { label: "New Metric", value: "0", prefix: "", suffix: "" },
+                        ];
+                        updatePractice(activePracticeIndex, "metrics", newMetrics);
+                      }}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 font-mono text-xs text-white"
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                      <span>Add Metric</span>
+                    </button>
+                  </div>
+
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     {currentPractice.metrics.map((metric, mIdx) => (
-                      <div key={mIdx} className="p-3 rounded-lg bg-black/40 border border-white/5 space-y-2">
-                        <label className="block font-mono text-[10px] text-white/50">Label</label>
-                        <input
-                          type="text"
-                          value={metric.label}
-                          onChange={(e) => {
-                            const newMetrics = [...currentPractice.metrics];
-                            newMetrics[mIdx].label = e.target.value;
-                            updatePractice(activePracticeIndex, "metrics", newMetrics);
-                          }}
-                          className="w-full px-2 py-1 rounded bg-white/5 border border-white/10 font-mono text-xs text-white"
-                        />
-                        <label className="block font-mono text-[10px] text-white/50">Value</label>
-                        <input
-                          type="text"
-                          value={metric.value}
-                          onChange={(e) => {
-                            const newMetrics = [...currentPractice.metrics];
-                            newMetrics[mIdx].value = e.target.value;
-                            updatePractice(activePracticeIndex, "metrics", newMetrics);
-                          }}
-                          className="w-full px-2 py-1 rounded bg-white/5 border border-white/10 font-mono text-xs text-white font-bold"
-                        />
+                      <div key={mIdx} className="p-3 rounded-lg bg-black/40 border border-white/5 space-y-2.5">
+                        <div className="flex items-center justify-between">
+                          <span className="font-mono text-[10px] uppercase tracking-wider text-white/40">
+                            Metric {mIdx + 1}
+                          </span>
+                          {currentPractice.metrics.length > 1 && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const newMetrics = currentPractice.metrics.filter((_, i) => i !== mIdx);
+                                updatePractice(activePracticeIndex, "metrics", newMetrics);
+                              }}
+                              aria-label={`Remove metric ${mIdx + 1}`}
+                              className="text-red-400/70 hover:text-red-300"
+                            >
+                              <Trash2 className="w-3 h-3" />
+                            </button>
+                          )}
+                        </div>
+
+                        <div>
+                          <label className="block font-mono text-[10px] text-white/50 mb-1">Label</label>
+                          <input
+                            type="text"
+                            value={metric.label}
+                            onChange={(e) => {
+                              const newMetrics = [...currentPractice.metrics];
+                              newMetrics[mIdx] = { ...newMetrics[mIdx], label: e.target.value };
+                              updatePractice(activePracticeIndex, "metrics", newMetrics);
+                            }}
+                            className="w-full px-2 py-1 rounded bg-white/5 border border-white/10 font-mono text-xs text-white"
+                          />
+                        </div>
+
+                        <div>
+                          <label className="block font-mono text-[10px] text-white/50 mb-1">Value</label>
+                          <input
+                            type="text"
+                            value={metric.value}
+                            onChange={(e) => {
+                              const newMetrics = [...currentPractice.metrics];
+                              newMetrics[mIdx] = { ...newMetrics[mIdx], value: e.target.value };
+                              updatePractice(activePracticeIndex, "metrics", newMetrics);
+                            }}
+                            className="w-full px-2 py-1 rounded bg-white/5 border border-white/10 font-mono text-xs text-white font-bold"
+                          />
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-2">
+                          <div>
+                            <label className="block font-mono text-[10px] text-white/50 mb-1">Prefix</label>
+                            <input
+                              type="text"
+                              placeholder="Optional"
+                              value={metric.prefix || ""}
+                              onChange={(e) => {
+                                const newMetrics = [...currentPractice.metrics];
+                                newMetrics[mIdx] = { ...newMetrics[mIdx], prefix: e.target.value || null };
+                                updatePractice(activePracticeIndex, "metrics", newMetrics);
+                              }}
+                              className="w-full px-2 py-1 rounded bg-white/5 border border-white/10 font-mono text-xs text-white"
+                            />
+                          </div>
+                          <div>
+                            <label className="block font-mono text-[10px] text-white/50 mb-1">Unit / Suffix</label>
+                            <input
+                              type="text"
+                              placeholder="e.g. Yrs, +"
+                              value={metric.suffix || ""}
+                              onChange={(e) => {
+                                const newMetrics = [...currentPractice.metrics];
+                                newMetrics[mIdx] = { ...newMetrics[mIdx], suffix: e.target.value || null };
+                                updatePractice(activePracticeIndex, "metrics", newMetrics);
+                              }}
+                              className="w-full px-2 py-1 rounded bg-white/5 border border-white/10 font-mono text-xs text-white"
+                            />
+                          </div>
+                        </div>
                       </div>
                     ))}
                   </div>
@@ -983,11 +1095,29 @@ export default function AdminPage() {
           {/* TAB 4: PROCESS & TESTIMONIALS */}
           {activeTab === "process" && (
             <div className="space-y-8">
-              <div className="pb-6 border-b border-white/10">
-                <h2 className="font-mono text-xl font-bold">3-Step Pipeline & Guarantees</h2>
-                <p className="font-mono text-xs text-white/50 mt-1">
-                  How work gets delivered, standard turnaround times, and client reviews
-                </p>
+              <div className="pb-6 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <h2 className="font-mono text-xl font-bold">3-Step Pipeline &amp; Guarantees</h2>
+                  <p className="font-mono text-xs text-white/50 mt-1">
+                    How work gets delivered for {currentPractice.name}, turnaround guarantees, and client reviews
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap gap-2 p-1 rounded-xl bg-white/5 border border-white/10">
+                  {data.practices.map((p, idx) => (
+                    <button
+                      key={p.key}
+                      onClick={() => setActivePracticeIndex(idx)}
+                      className={`px-3 py-1.5 rounded-lg font-mono text-xs font-semibold transition-all ${
+                        activePracticeIndex === idx
+                          ? "bg-blue-600 text-white shadow-md"
+                          : "text-white/60 hover:text-white"
+                      }`}
+                    >
+                      {p.name}
+                    </button>
+                  ))}
+                </div>
               </div>
 
               {/* 3 Step Pipeline */}
@@ -1290,6 +1420,7 @@ export default function AdminPage() {
                   <option value="vimeo">Vimeo</option>
                   <option value="direct">Direct MP4 URL</option>
                   <option value="embed">Custom HTML Embed</option>
+                  <option value="none">Project / Live Link Only (No Video)</option>
                 </select>
               </div>
 
@@ -1305,21 +1436,57 @@ export default function AdminPage() {
               </div>
             </div>
 
-            <div>
-              <label className="block font-mono text-xs text-white/70 mb-1">Video URL</label>
-              <input
-                type="url"
-                placeholder="https://www.youtube.com/watch?v=..."
-                value={editingProject.videoUrl || ""}
-                onChange={(e) => setEditingProject({ ...editingProject, videoUrl: e.target.value })}
-                className="w-full px-3 py-2 rounded bg-black/40 border border-white/10 font-mono text-xs text-white"
-              />
+            {editingProject.videoSource !== "none" && (
+              <div>
+                <label className="block font-mono text-xs text-white/70 mb-1">Video URL</label>
+                <input
+                  type="url"
+                  placeholder="https://www.youtube.com/watch?v=..."
+                  value={editingProject.videoUrl || ""}
+                  onChange={(e) => setEditingProject({ ...editingProject, videoUrl: e.target.value })}
+                  className="w-full px-3 py-2 rounded bg-black/40 border border-white/10 font-mono text-xs text-white"
+                />
+              </div>
+            )}
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block font-mono text-xs text-white/70 mb-1">Live Demo URL (Optional)</label>
+                <input
+                  type="url"
+                  placeholder="https://..."
+                  value={editingProject.liveUrl || ""}
+                  onChange={(e) => setEditingProject({ ...editingProject, liveUrl: e.target.value })}
+                  className="w-full px-3 py-2 rounded bg-black/40 border border-white/10 font-mono text-xs text-white"
+                />
+              </div>
+
+              <div>
+                <label className="block font-mono text-xs text-white/70 mb-1">GitHub / Source Repo URL (Optional)</label>
+                <input
+                  type="url"
+                  placeholder="https://github.com/..."
+                  value={editingProject.repoUrl || ""}
+                  onChange={(e) => setEditingProject({ ...editingProject, repoUrl: e.target.value })}
+                  className="w-full px-3 py-2 rounded bg-black/40 border border-white/10 font-mono text-xs text-white"
+                />
+              </div>
             </div>
+
+            <TagListEditor
+              label="Tech Stack / Production Tools (Optional)"
+              helperText="Displayed on Software Engineering & project cards"
+              items={editingProject.techStack || []}
+              syncKey={`modal-stack-${editingProject.id}`}
+              onChange={(next) => setEditingProject({ ...editingProject, techStack: next })}
+              placeholder="e.g. Next.js, TypeScript, Tailwind CSS"
+              addPlaceholder="Add stack item..."
+            />
 
             <div>
               <label className="block font-mono text-xs text-white/70 mb-1">Poster Thumbnail Image URL</label>
               <input
-                type="url"
+                type="text"
                 value={editingProject.resolvedPoster}
                 onChange={(e) => setEditingProject({ ...editingProject, resolvedPoster: e.target.value })}
                 className="w-full px-3 py-2 rounded bg-black/40 border border-white/10 font-mono text-xs text-white"

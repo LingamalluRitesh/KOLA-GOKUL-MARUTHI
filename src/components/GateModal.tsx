@@ -17,6 +17,7 @@ const DEFAULT_HOVER_BG: Record<string, string> = {
   mg: "#C6D0EB",
   ai: "#DBC7C9",
   ve: "#C6DAD1",
+  se: "#D8D0EA",
 };
 
 export function GateModal({
@@ -204,7 +205,7 @@ export function GateModal({
 
           {/* Right Blended Side-Profile Portrait (Photo 2, clean dedicated column) */}
           {settings.gateImage?.url && (
-            <div className="md:col-span-5 pointer-events-none relative flex items-end justify-center md:justify-end self-end z-10 h-[180px] sm:h-[240px] md:h-[320px] lg:h-[390px] xl:h-[440px] min-w-0 w-full">
+            <div className="md:col-span-5 pointer-events-none relative flex items-end justify-center md:justify-end self-end z-10 h-[170px] sm:h-[220px] md:h-[290px] lg:h-[360px] xl:h-[400px] min-w-0 w-full">
               {/* Soft color-matched ambient glow behind subject */}
               <div
                 className="absolute inset-x-8 bottom-4 top-10 rounded-full blur-3xl transition-colors duration-500 -z-10 opacity-25"
@@ -228,18 +229,24 @@ export function GateModal({
           )}
         </div>
 
-        {/* Bottom Docked 3-Option Selection Strip */}
+        {/* Bottom Docked Multi-Practice Selection Strip */}
         <div
           className={`relative z-30 w-full border-t border-rule grid grid-cols-1 ${
-            practices.length === 3
+            practices.length >= 4
+              ? "md:grid-cols-2 lg:grid-cols-4"
+              : practices.length === 3
               ? "md:grid-cols-3"
               : practices.length === 2
               ? "md:grid-cols-2"
               : "md:grid-cols-1"
-          } divide-y md:divide-y-0 md:divide-x divide-rule shrink-0`}
+          } shrink-0`}
         >
           {practices.map((practice, idx) => {
             const isHovered = hoveredKey === practice.key;
+            const gridBorderClasses =
+              practices.length >= 4
+                ? "border-b border-rule last:border-b-0 md:odd:border-r md:[&:nth-last-child(-n+2)]:border-b-0 lg:border-b-0 lg:border-r lg:last:border-r-0"
+                : "border-b border-rule last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0";
             return (
               <button
                 key={practice.key}
@@ -252,12 +259,12 @@ export function GateModal({
                 style={{
                   backgroundColor: isHovered ? practice.accent : "transparent",
                 }}
-                className="group relative flex items-center justify-between gap-4 px-5 sm:px-7 lg:px-10 py-5 sm:py-6 md:py-8 text-left transition-colors duration-300 ease-out focus:outline-none"
+                className={`group relative flex items-center justify-between gap-3 px-5 sm:px-6 lg:px-7 py-5 sm:py-6 md:py-7 text-left transition-colors duration-300 ease-out focus:outline-none ${gridBorderClasses}`}
               >
-                <div className="min-w-0 pr-2">
-                  <div className="flex items-baseline gap-2.5 mb-2">
+                <div className="min-w-0 pr-1">
+                  <div className="flex items-baseline gap-2 mb-1.5">
                     <span
-                      className={`font-mono text-[11px] font-semibold transition-colors duration-300 ${
+                      className={`font-mono text-[11px] font-semibold transition-colors duration-300 shrink-0 ${
                         isHovered ? "text-white/75" : ""
                       }`}
                       style={!isHovered ? { color: practice.accent } : undefined}
@@ -266,7 +273,7 @@ export function GateModal({
                     </span>
 
                     <h2
-                      className={`font-display text-2xl sm:text-3xl font-extrabold tracking-tight transition-colors duration-300 ${
+                      className={`font-display text-xl sm:text-2xl lg:text-[1.45rem] xl:text-[1.65rem] font-extrabold tracking-tight leading-tight transition-colors duration-300 ${
                         isHovered ? "text-white" : "text-ink"
                       }`}
                     >
@@ -275,7 +282,7 @@ export function GateModal({
                   </div>
 
                   <p
-                    className={`font-body text-xs sm:text-sm leading-relaxed max-w-sm transition-colors duration-300 ${
+                    className={`font-body text-xs sm:text-[13px] leading-relaxed transition-colors duration-300 ${
                       isHovered ? "text-white/90" : "text-ink-muted"
                     }`}
                   >
@@ -285,7 +292,7 @@ export function GateModal({
 
                 {/* Circular Arrow Trigger */}
                 <span
-                  className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full border flex items-center justify-center shrink-0 transition-all duration-300 ${
+                  className={`w-9 h-9 rounded-full border flex items-center justify-center shrink-0 transition-all duration-300 ${
                     isHovered
                       ? "border-white/45 text-white translate-x-1"
                       : "border-ink/20 text-ink"

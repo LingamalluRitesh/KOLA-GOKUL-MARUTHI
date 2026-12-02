@@ -46,7 +46,11 @@ export function CrossSellSection({
           </h3>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div
+          className={`grid grid-cols-1 gap-6 ${
+            otherPractices.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2"
+          }`}
+        >
           {otherPractices.map((other) => {
             const isHovered = hoveredKey === other.key;
             return (
@@ -59,12 +63,12 @@ export function CrossSellSection({
                 style={{
                   backgroundColor: isHovered ? other.accent : "transparent",
                 }}
-                className="group relative p-7 sm:p-8 rounded-2xl border border-rule text-left flex items-center justify-between gap-4 transition-all duration-300 hover:shadow-xl overflow-hidden"
+                className="group relative p-6 sm:p-7 rounded-2xl border border-rule text-left flex items-center justify-between gap-4 transition-all duration-300 hover:shadow-xl overflow-hidden"
               >
                 <div className="min-w-0">
-                  <div className="flex items-baseline gap-2.5 mb-2">
+                  <div className="flex items-baseline gap-2 mb-2">
                     <span
-                      className={`font-mono text-xs font-semibold transition-colors ${
+                      className={`font-mono text-xs font-semibold transition-colors shrink-0 ${
                         isHovered ? "text-white/80" : ""
                       }`}
                       style={!isHovered ? { color: other.accent } : undefined}
@@ -72,7 +76,7 @@ export function CrossSellSection({
                       {other.gateNumber}
                     </span>
                     <span
-                      className={`font-display text-2xl sm:text-3xl font-extrabold tracking-tight transition-colors ${
+                      className={`font-display text-xl sm:text-2xl font-extrabold tracking-tight leading-snug transition-colors ${
                         isHovered ? "text-white" : "text-ink"
                       }`}
                     >

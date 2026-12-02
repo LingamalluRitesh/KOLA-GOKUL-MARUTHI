@@ -61,14 +61,14 @@ export function Navbar({
             className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-rule-mid hover:border-ink text-xs font-mono text-ink-muted hover:text-ink transition-all"
           >
             <Compass className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Practices</span>
+            <span className="hidden xl:inline">Practices</span>
           </button>
         </div>
 
-        {/* 3-Practice Toggle Switcher in Navbar (clean dedicated row on mobile, centered on tablet/desktop) */}
+        {/* Multi-Practice Toggle Switcher in Navbar (clean wrapped row on mobile, compact row on tablet/desktop) */}
         <div className="w-full md:w-auto flex justify-center order-3 md:order-2">
           <div
-            className="flex items-center p-1 rounded-full bg-ink/5 border border-rule overflow-x-auto max-w-full"
+            className="flex flex-wrap sm:flex-nowrap items-center justify-center gap-0.5 p-1 rounded-2xl sm:rounded-full bg-ink/5 border border-rule max-w-full"
             onMouseLeave={handleMouseLeave}
           >
             {practices.map((p) => {
@@ -84,7 +84,7 @@ export function Navbar({
                   onFocus={() => handleMouseEnter(p.key)}
                   onBlur={handleMouseLeave}
                   onClick={() => onSelectPractice(p.key)}
-                  className={`relative px-2.5 sm:px-3.5 lg:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-mono font-medium whitespace-nowrap transition-colors duration-300 ${
+                  className={`relative px-2 sm:px-2 lg:px-3 xl:px-3.5 py-1.5 rounded-full text-[10.5px] lg:text-[11px] xl:text-xs font-mono font-medium whitespace-nowrap transition-colors duration-300 ${
                     isHighlighted ? "text-white" : "text-ink-muted hover:text-ink"
                   }`}
                 >
@@ -112,8 +112,8 @@ export function Navbar({
         </div>
 
         {/* Nav Links & CTA */}
-        <div className="flex items-center gap-4 sm:gap-6 shrink-0 order-2 md:order-3">
-          <nav className="hidden lg:flex items-center gap-6 font-mono text-xs text-ink-muted">
+        <div className="flex items-center gap-3 xl:gap-6 shrink-0 order-2 md:order-3">
+          <nav className="hidden xl:flex items-center gap-5 font-mono text-xs text-ink-muted">
             {settings.navLinks?.map((link, idx) => (
               <a
                 key={idx}

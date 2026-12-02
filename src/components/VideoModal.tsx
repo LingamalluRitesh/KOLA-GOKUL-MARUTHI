@@ -2,8 +2,9 @@
 
 import React, { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Play, Clock, Sparkles } from "lucide-react";
+import { X, Play, Clock, Sparkles, ExternalLink, Code2 } from "lucide-react";
 import { ProjectItem } from "@/types/portfolio";
+import { withBasePath } from "@/lib/utils";
 
 interface VideoModalProps {
   project: ProjectItem | null;
@@ -45,7 +46,11 @@ export function VideoModal({ project, onClose, accentColor }: VideoModalProps) {
     return url;
   };
 
-  const embedUrl = getEmbedUrl(project.videoUrl, project.videoSource);
+  const hasVideo = Boolean(
+    project.embedCode || (project.videoUrl && project.videoSource !== "none")
+  );
+  const embedUrl = hasVideo ? getEmbedUrl(project.videoUrl, project.videoSource) : null;
+  const posterSrc = withBasePath(project.resolvedPoster || "");
 
   return (
     <AnimatePresence>
@@ -89,7 +94,7 @@ export function VideoModal({ project, onClose, accentColor }: VideoModalProps) {
             </button>
           </div>
 
-          {/* Video Player Container */}
+          {/* Media / Project Preview Container */}
           <div
             className={`relative bg-black w-full shrink-0 overflow-hidden mx-auto ${
               project.format === "short" ? "aspect-[9/16] max-h-[62vh]" : "aspect-[16/9] max-h-[68vh]"
@@ -100,10 +105,10 @@ export function VideoModal({ project, onClose, accentColor }: VideoModalProps) {
                 className="w-full h-full [&>iframe]:w-full [&>iframe]:h-full"
                 dangerouslySetInnerHTML={{ __html: project.embedCode }}
               />
-            ) : project.videoSource === "direct" && project.videoUrl ? (
+            ) : hasVideo && project.videoSource === "direct" && project.videoUrl ? (
               <video
                 src={project.videoUrl}
-                poster={project.resolvedPoster}
+                poster={posterSrc}
                 controls
                 autoPlay
                 playsInline
@@ -117,18 +122,24 @@ export function VideoModal({ project, onClose, accentColor }: VideoModalProps) {
                 allowFullScreen
                 className="w-full h-full border-0"
               />
+            ) : posterSrc ? (
+              <img
+                src={posterSrc}
+                alt={project.title}
+                className="w-full h-full object-contain bg-[#13121A]"
+              />
             ) : (
               <div className="w-full h-full flex flex-col items-center justify-center text-paper/60 p-8 text-center">
                 <Play className="w-12 h-12 mb-3 opacity-40" />
-                <p className="font-mono text-xs">No video source URL provided.</p>
+                <p className="font-mono text-xs">No preview media provided.</p>
               </div>
             )}
           </div>
 
           {/* Metadata Footer */}
-          <div className="p-6 bg-paper border-t border-rule space-y-3">
-            <div className="flex items-start justify-between gap-4">
-              <div>
+          <div className="p-6 bg-paper border-t border-rule space-y-4">
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div className="min-w-0 flex-1">
                 <h3 className="font-display text-2xl font-bold text-ink">
                   {project.title}
                 </h3>
@@ -150,14 +161,59 @@ export function VideoModal({ project, onClose, accentColor }: VideoModalProps) {
               )}
             </div>
 
-            <div className="flex items-center gap-4 text-xs font-mono text-ink-faint pt-2 border-t border-rule-soft">
+            {project.techStack && project.techStack.length > 0 && (
+              <div className="flex flex-wrap gap-1.5">
+                {project.techStack.map((tech, idx) => (
+                  <span
+                    key={`${tech}-${idx}`}
+                    className="px-2.5 py-1 rounded-lg bg-ink/5 border border-rule-soft font-mono text-xs text-ink"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            )}
+
+            {(project.liveUrl || project.repoUrl) && (
+              <div className="flex flex-wrap items-center gap-3">
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full font-mono text-xs font-semibold text-paper transition-transform hover:scale-105"
+                    style={{ backgroundColor: accentColor }}
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                    <span>Live Project</span>
+                  </a>
+                )}
+                {project.repoUrl && (
+                  <a
+                    href={project.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-rule hover:border-ink font-mono text-xs font-semibold text-ink transition-colors"
+                  >
+                    <Code2 className="w-3.5 h-3.5" />
+                    <span>Source / Repo</span>
+                  </a>
+                )}
+              </div>
+            )}
+
+            <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-ink-faint pt-2 border-t border-rule-soft">
               {project.duration && (
                 <span className="flex items-center gap-1">
                   <Clock className="w-3.5 h-3.5" />
                   {project.duration}
                 </span>
               )}
-              <span>Format: {project.format === "short" ? "9:16 Vertical" : "16:9 Landscape"}</span>
+              <span>
+                {hasVideo
+                  ? `Format: ${project.format === "short" ? "9:16 Vertical" : "16:9 Landscape"}`
+                  : `Category: ${project.category}`}
+              </span>
               <span>Year: {project.year}</span>
             </div>
           </div>

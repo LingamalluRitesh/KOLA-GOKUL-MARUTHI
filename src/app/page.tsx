@@ -3,10 +3,12 @@
 import React, { useState, useEffect } from "react";
 import { PortfolioData, PracticeConfig } from "@/types/portfolio";
 import defaultData from "@/data/portfolio-content.json";
+import { normalizePortfolioData } from "@/lib/normalize-data";
 import { GateModal } from "@/components/GateModal";
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
 import { WorkSection } from "@/components/WorkSection";
+import { ToolsSkillsSection } from "@/components/ToolsSkillsSection";
 import { ProofSection } from "@/components/ProofSection";
 import { CrossSellSection } from "@/components/CrossSellSection";
 import { ContactSection } from "@/components/ContactSection";
@@ -28,7 +30,7 @@ export default function PortfolioPage() {
       try {
         const draft = localStorage.getItem("portfolio_draft_data");
         if (draft) {
-          activeData = JSON.parse(draft) as PortfolioData;
+          activeData = normalizePortfolioData(JSON.parse(draft) as PortfolioData);
           setData(activeData);
         }
       } catch {
@@ -157,6 +159,9 @@ export default function PortfolioPage() {
 
           {/* Work / Productions Showcase */}
           <WorkSection practice={activePractice} projects={data.projects} />
+
+          {/* Tools & Skills Showcase */}
+          <ToolsSkillsSection practice={activePractice} />
 
           {/* Proof / Working Pipeline & Guarantees */}
           <ProofSection

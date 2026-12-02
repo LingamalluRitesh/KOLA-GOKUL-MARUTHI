@@ -2,9 +2,10 @@
 
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Play, Sparkles, Filter } from "lucide-react";
+import { Play, Sparkles, Filter, Code2, ExternalLink } from "lucide-react";
 import { ProjectItem, PracticeConfig } from "@/types/portfolio";
 import { VideoModal } from "./VideoModal";
+import { withBasePath } from "@/lib/utils";
 
 interface WorkSectionProps {
   practice: PracticeConfig;
@@ -32,10 +33,13 @@ export function WorkSection({ practice, projects }: WorkSectionProps) {
     "all",
     ...Array.from(new Set(practiceProjects.map((p) => p.category).filter(Boolean))),
   ];
+  const hasMultipleFormats =
+    new Set(practiceProjects.map((p) => p.format)).size > 1;
 
   // Apply filters
   const filteredProjects = practiceProjects.filter((p) => {
-    const matchesFormat = selectedFormat === "all" || p.format === selectedFormat;
+    const matchesFormat =
+      !hasMultipleFormats || selectedFormat === "all" || p.format === selectedFormat;
     const matchesCategory = activeCategory === "all" || p.category === activeCategory;
     return matchesFormat && matchesCategory;
   });
@@ -66,52 +70,56 @@ export function WorkSection({ practice, projects }: WorkSectionProps) {
         </div>
 
         {/* Filter Controls Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4 p-2.5 sm:p-3 rounded-2xl bg-paper/60 border border-rule mb-10 sm:mb-12">
-          {/* Format Selector */}
-          <div className="flex flex-wrap items-center gap-1 p-1 rounded-xl bg-ink/5">
-            {[
-              { id: "all", label: "All Formats" },
-              { id: "short", label: "Short form (9:16)" },
-              { id: "long", label: "Long form (16:9)" },
-            ].map((tab) => {
-              const isSelected = selectedFormat === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  onClick={() => setSelectedFormat(tab.id as any)}
-                  className={`px-3 sm:px-3.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-mono font-medium transition-all ${
-                    isSelected
-                      ? "bg-paper text-ink shadow-sm border border-rule-soft font-semibold"
-                      : "text-ink-muted hover:text-ink"
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
-          </div>
+        {(hasMultipleFormats || categories.length > 2) && (
+          <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4 p-2.5 sm:p-3 rounded-2xl bg-paper/60 border border-rule mb-10 sm:mb-12">
+            {/* Format Selector */}
+            {hasMultipleFormats && (
+              <div className="flex flex-wrap items-center gap-1 p-1 rounded-xl bg-ink/5">
+                {[
+                  { id: "all", label: "All Formats" },
+                  { id: "short", label: "Short form (9:16)" },
+                  { id: "long", label: "Long form (16:9)" },
+                ].map((tab) => {
+                  const isSelected = selectedFormat === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      onClick={() => setSelectedFormat(tab.id as any)}
+                      className={`px-3 sm:px-3.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-mono font-medium transition-all ${
+                        isSelected
+                          ? "bg-paper text-ink shadow-sm border border-rule-soft font-semibold"
+                          : "text-ink-muted hover:text-ink"
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
 
-          {/* Category Filter Pills */}
-          {categories.length > 2 && (
-            <div className="flex flex-wrap items-center gap-1.5">
-              <Filter className="w-3.5 h-3.5 text-ink-faint mr-1" />
-              {categories.map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => setActiveCategory(cat)}
-                  className={`px-3 py-1 rounded-full text-xs font-mono transition-all ${
-                    activeCategory === cat
-                      ? "text-paper font-semibold"
-                      : "text-ink-muted hover:text-ink hover:bg-ink/5 border border-rule-soft"
-                  }`}
-                  style={activeCategory === cat ? { backgroundColor: practice.accent } : undefined}
-                >
-                  {cat === "all" ? "All Categories" : cat}
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
+            {/* Category Filter Pills */}
+            {categories.length > 2 && (
+              <div className="flex flex-wrap items-center gap-1.5">
+                <Filter className="w-3.5 h-3.5 text-ink-faint mr-1" />
+                {categories.map((cat) => (
+                  <button
+                    key={cat}
+                    onClick={() => setActiveCategory(cat)}
+                    className={`px-3 py-1 rounded-full text-xs font-mono transition-all ${
+                      activeCategory === cat
+                        ? "text-paper font-semibold"
+                        : "text-ink-muted hover:text-ink hover:bg-ink/5 border border-rule-soft"
+                    }`}
+                    style={activeCategory === cat ? { backgroundColor: practice.accent } : undefined}
+                  >
+                    {cat === "all" ? "All Categories" : cat}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
 
         {/* Projects Grid */}
         {filteredProjects.length === 0 ? (
@@ -125,6 +133,13 @@ export function WorkSection({ practice, projects }: WorkSectionProps) {
             <AnimatePresence>
               {filteredProjects.map((project, idx) => {
                 const isShort = project.format === "short";
+                const hasVideo = Boolean(
+                  project.embedCode || (project.videoUrl && project.videoSource !== "none")
+                );
+                const posterSrc = withBasePath(
+                  project.resolvedPoster ||
+                    "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=80"
+                );
                 return (
                   <motion.div
                     key={project.id || idx}
@@ -143,7 +158,7 @@ export function WorkSection({ practice, projects }: WorkSectionProps) {
                       }`}
                     >
                       <img
-                        src={project.resolvedPoster || "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=80"}
+                        src={posterSrc}
                         alt={project.title}
                         className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                       />
@@ -154,7 +169,11 @@ export function WorkSection({ practice, projects }: WorkSectionProps) {
                       {/* Top Badges */}
                       <div className="absolute top-3 left-3 right-3 flex flex-wrap items-center justify-between gap-1.5 z-10">
                         <span className="px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-mono font-medium tracking-tight bg-black/70 backdrop-blur-md text-paper border border-white/10 shrink-0">
-                          {isShort ? "9:16 Vertical" : "16:9 Landscape"}
+                          {hasVideo
+                            ? isShort
+                              ? "9:16 Vertical"
+                              : "16:9 Landscape"
+                            : project.category}
                         </span>
 
                         {project.results && (
@@ -168,12 +187,16 @@ export function WorkSection({ practice, projects }: WorkSectionProps) {
                         )}
                       </div>
 
-                      {/* Play Button Overlay */}
+                      {/* Play / Inspect Button Overlay */}
                       <div className="absolute inset-0 flex items-center justify-center">
-                        <div
-                          className="w-14 h-14 rounded-full flex items-center justify-center text-white backdrop-blur-md bg-black/50 border border-white/20 shadow-xl group-hover:scale-110 group-hover:bg-white group-hover:text-black transition-all duration-300"
-                        >
-                          <Play className="w-6 h-6 ml-1 fill-current" />
+                        <div className="w-14 h-14 rounded-full flex items-center justify-center text-white backdrop-blur-md bg-black/50 border border-white/20 shadow-xl group-hover:scale-110 group-hover:bg-white group-hover:text-black transition-all duration-300">
+                          {hasVideo ? (
+                            <Play className="w-6 h-6 ml-1 fill-current" />
+                          ) : project.liveUrl ? (
+                            <ExternalLink className="w-5 h-5" />
+                          ) : (
+                            <Code2 className="w-5 h-5" />
+                          )}
                         </div>
                       </div>
 
@@ -202,12 +225,25 @@ export function WorkSection({ practice, projects }: WorkSectionProps) {
                             {project.description}
                           </p>
                         )}
+
+                        {project.techStack && project.techStack.length > 0 && (
+                          <div className="flex flex-wrap gap-1.5 mt-3">
+                            {project.techStack.slice(0, 4).map((tech, tIdx) => (
+                              <span
+                                key={`${tech}-${tIdx}`}
+                                className="px-2 py-0.5 rounded-md bg-ink/5 border border-rule-soft font-mono text-[10px] text-ink-muted"
+                              >
+                                {tech}
+                              </span>
+                            ))}
+                          </div>
+                        )}
                       </div>
 
                       <div className="mt-4 pt-3 border-t border-rule-soft flex items-center justify-between font-mono text-xs text-ink-faint">
                         <span>{project.category}</span>
                         <span className="font-semibold text-ink group-hover:text-accent group-hover:translate-x-0.5 transition-all">
-                          Watch video &rarr;
+                          {hasVideo ? "Watch video →" : "Inspect build →"}
                         </span>
                       </div>
                     </div>
