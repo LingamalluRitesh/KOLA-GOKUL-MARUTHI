@@ -2,20 +2,20 @@
   "settings": {
     "siteName": "Gokul Maruthi",
     "ownerName": "Kola Gokul Maruthi",
-    "ownerTitle": "Video Editor & Cinematographer",
+    "ownerTitle": "Video Editor & Software Engineer",
     "location": "Remote · India (IST)",
     "email": "kolagokulamaruthi@gmail.com",
     "calendarUrl": "tel:+919963416329",
     "gateEnabled": true,
     "gateBadge": "Portfolio",
-    "gateEyebrow": "Cinematographer · Video Editor · B.Tech Graduate · 1+ Years Experience · Remote",
+    "gateEyebrow": "Software Engineer · Video Editor · B.Tech Graduate · Remote",
     "gateHeadline": [
       {
         "text": "Four practices",
         "accent": null
       },
       {
-        "text": "One vision",
+        "text": "One creator",
         "accent": null
       }
     ],
@@ -55,8 +55,8 @@
       }
     ],
     "seo": {
-      "title": "Kola Gokul Maruthi — Cinematographer, Video Editor, Motion Graphics & AI Videos",
-      "description": "Cinematographer and Video Editor with 1+ years of experience across social media, What Works digital marketing agency campaigns, short films, cover songs, trailers, motion graphics, and AI video.",
+      "title": "Kola Gokul Maruthi — Software Engineer, Video Editor, Motion Graphics & AI Videos",
+      "description": "B.Tech graduate, Software Engineer, and Video Editor experienced across full-stack web applications, Motion Graphics, AI Video teasers, and social media productions.",
       "ogImage": "https://gokulmaruthiportfolio.my.canva.site/videoeditor/_assets/media/c3f5dc8f637f8df09ac2400168415da4.jpg"
     }
   },
@@ -122,8 +122,14 @@
         "What Works Agency",
         "Gokul Editz",
         "Sidarth Hospitals",
-        "SR Housing",
-        "Spaces by MTC"
+        "Pavan pixora",
+        "Spaces by MTC",
+        "Nyssa de luxuria",
+        "Retina Paints",
+        "Yula Constructions",
+        "Bricks Marvell",
+        "Ang Fintech",
+        "Maargh"
       ],
       "workHeading": "My Works — Motion Graphics & Kinetic Reels.",
       "workingHeading": "Smart and professional editing, delivered within deadlines.",
@@ -197,9 +203,12 @@
       "tools": [
         "Adobe After Effects",
         "Adobe Premiere Pro",
-        "Adobe Photoshop",
-        "Adobe Illustrator",
-        "Canva Pro"
+        "Canva Pro",
+        "higgsfield ai",
+        "claude ai",
+        "chatgpt astra",
+        "google gemini",
+        "google flow"
       ],
       "skillsLabel": "Core Motion & Design Skills",
       "skills": [
@@ -252,7 +261,7 @@
           "suffix": null
         },
         {
-          "label": "spaces by MTC ",
+          "label": "",
           "value": "5",
           "suffix": " cuts"
         },
@@ -269,11 +278,17 @@
       ],
       "clientsLabel": "Brands & Projects Featured",
       "clients": [
+        "What Works Agency",
         "Gokul Editz",
         "Sidarth Hospitals",
-        "The Spaces MTC",
-        "Setspace",
-        "What Works Agency"
+        "Pavan pixora",
+        "Spaces by MTC",
+        "Nyssa de luxuria",
+        "Retina Paints",
+        "Yula Constructions",
+        "Bricks Marvell",
+        "Ang Fintech",
+        "Maargh"
       ],
       "workHeading": "My Works — AI Video Teasers & Commercial Reels.",
       "workingHeading": "Smart and professional editing, delivered within deadlines.",
@@ -349,7 +364,13 @@
         "Kling AI",
         "ElevenLabs",
         "Adobe Premiere Pro",
-        "Adobe After Effects"
+        "Adobe After Effects",
+        "higgsfield ai",
+        "chatgpt astra",
+        "cladue ai",
+        "seedance ai",
+        "google gemini pro",
+        "google flow ai"
       ],
       "skillsLabel": "AI Video & VFX Skills",
       "skills": [
@@ -358,7 +379,9 @@
         "AI VFX Reels",
         "Promotional Brand Ads",
         "Narrative Pacing",
-        "Sound Design & Mixing"
+        "Sound Design & Mixing",
+        "cinematic visuals",
+        "prompting"
       ]
     },
     {
@@ -426,9 +449,14 @@
         "What Works Agency",
         "Gokul Editz",
         "Sidarth Hospitals",
-        "SR Housing",
-        "Garuda Academy",
-        "The Spaces MTC"
+        "Pavan pixora",
+        "Spaces by MTC",
+        "Nyssa de luxuria",
+        "Retina Paints",
+        "Yula Constructions",
+        "Bricks Marvell",
+        "Ang Fintech",
+        "Maargh"
       ],
       "workHeading": "My Works — Reels, Trailers, Short Films & Corporate Ads.",
       "workingHeading": "Skilled in video editing, color correction, motion graphics, and audio enhancement.",
@@ -501,10 +529,14 @@
       "toolsLabel": "Editing & Finishing Suite",
       "tools": [
         "Adobe Premiere Pro",
-        "DaVinci Resolve",
         "Adobe After Effects",
         "Adobe Audition",
-        "CapCut Pro"
+        "CapCut Pro",
+        "higgsfield",
+        "google gemini pro",
+        "chatgpt astra",
+        "filmora",
+        "google flow ai"
       ],
       "skillsLabel": "Video Editing & Storytelling Skills",
       "skills": [
@@ -670,12 +702,29 @@
   ],
   "projects": [
     {
+      "id": "p-1796209700681",
+      "slug": "new-production-1796209700681",
+      "title": "Aids day video ",
+      "clientName": "Sidarth Hospital",
+      "category": "Motion graphics",
+      "practiceKey": "mg,ve",
+      "format": "short",
+      "year": 2026,
+      "duration": "0:30",
+      "results": "motion graphics",
+      "description": "doesn’t spread through hugs, but kindness does.",
+      "videoSource": "direct",
+      "videoUrl": "https://www.instagram.com/reel/DgZMA1FyOLD/?utm_source=ig_web_copy_link&jplx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+      "resolvedPoster": "https://www.instagram.com/reel/DgZMA1FyOLD/?utm_source=ig_web_copy_link&jplx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+      "featured": true
+    },
+    {
       "id": "canva-reel-01",
       "slug": "instagram-reel-01",
       "title": "Instagram Reel 01",
       "clientName": "Gokul Editz",
       "category": "Kinetic Reels",
-      "practiceKey": "mg",
+      "practiceKey": "ve",
       "format": "short",
       "year": 2025,
       "duration": null,
@@ -692,7 +741,7 @@
       "title": "Instagram Reel 04",
       "clientName": "Gokul Editz",
       "category": "Talking Head Motion",
-      "practiceKey": "mg",
+      "practiceKey": "ve",
       "format": "short",
       "year": 2025,
       "duration": null,
@@ -743,7 +792,7 @@
       "title": "Instagram Reel 12 — Color Grid Motion",
       "clientName": "Gokul Editz",
       "category": "Kinetic Reels",
-      "practiceKey": "mg",
+      "practiceKey": "ve",
       "format": "short",
       "year": 2025,
       "duration": null,
@@ -811,7 +860,7 @@
       "title": "Instagram Reel 08",
       "clientName": "Sidarth Hospitals",
       "category": "AI VFX Reels",
-      "practiceKey": "ai",
+      "practiceKey": "ve",
       "format": "short",
       "year": 2025,
       "duration": null,
@@ -828,7 +877,7 @@
       "title": "Instagram Reel 10",
       "clientName": "Setspace",
       "category": "AI Commercials",
-      "practiceKey": "ai",
+      "practiceKey": "ve",
       "format": "short",
       "year": 2025,
       "duration": null,
@@ -964,7 +1013,7 @@
       "title": "Trailer Cut 01",
       "clientName": "Gokul Editz",
       "category": "Trailer Cuts",
-      "practiceKey": "ve,cine",
+      "practiceKey": "ve",
       "format": "long",
       "year": 2025,
       "duration": null,
