@@ -525,7 +525,7 @@ export default function AdminPage() {
                 <div>
                   <h2 className="font-mono text-xl font-bold">Practices & Color Themes ({data.practices.length})</h2>
                   <p className="font-mono text-xs text-white/50 mt-1">
-                    Control all sections (Motion Graphics, AI Video, Video Editor, Software Engineering), metrics, tools &amp; skills, and live palettes
+                    Control all sections (Motion Graphics, AI Video, Video Editor), metrics, tools &amp; skills, and live palettes
                   </p>
                 </div>
 

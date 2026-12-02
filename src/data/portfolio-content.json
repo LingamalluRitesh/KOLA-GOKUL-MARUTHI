@@ -2,20 +2,20 @@
   "settings": {
     "siteName": "Gokul Maruthi",
     "ownerName": "Kola Gokul Maruthi",
-    "ownerTitle": "Video Editor & Software Engineer",
+    "ownerTitle": "Video Editor",
     "location": "Remote · India (IST)",
     "email": "kolagokulamaruthi@gmail.com",
     "calendarUrl": "tel:+919963416329",
     "gateEnabled": true,
     "gateBadge": "Portfolio",
-    "gateEyebrow": "Software Engineer · Video Editor · B.Tech Graduate · Remote",
+    "gateEyebrow": "Video Editor · B.Tech Graduate · 1+ Years Experience · Remote",
     "gateHeadline": [
       {
-        "text": "Four practices",
+        "text": "Three practices",
         "accent": null
       },
       {
-        "text": "One creator",
+        "text": "One editor",
         "accent": null
       }
     ],
@@ -55,8 +55,8 @@
       }
     ],
     "seo": {
-      "title": "Kola Gokul Maruthi — Software Engineer, Video Editor, Motion Graphics & AI Videos",
-      "description": "B.Tech graduate, Software Engineer, and Video Editor experienced across full-stack web applications, Motion Graphics, AI Video teasers, and social media productions.",
+      "title": "Kola Gokul Maruthi — Video Editor, Motion Graphics & AI Videos",
+      "description": "Video Editor with 1+ years of experience in social media content creation and digital marketing agency productions at What Works. Skilled in video editing, color correction, motion graphics, and audio enhancement.",
       "ogImage": "https://gokulmaruthiportfolio.my.canva.site/videoeditor/_assets/media/c3f5dc8f637f8df09ac2400168415da4.jpg"
     }
   },
@@ -515,160 +515,6 @@
         "Wedding Videos & Invitations",
         "Color Grading & Audio Enhancement"
       ]
-    },
-    {
-      "key": "se",
-      "name": "Software Engineering",
-      "accent": "#5B21B6",
-      "accentDeep": "#3B0764",
-      "accentLift": "#8B5CF6",
-      "hoverBg": "#D8D0EA",
-      "gateNumber": "04",
-      "gateTitle": "Software Engineering",
-      "gateDescription": "Full-stack web apps, React & Next.js interfaces, REST APIs, automation workflows, and scalable builds.",
-      "heroEyebrow": [
-        "Full-Stack Web Apps",
-        "React & TypeScript",
-        "APIs & Automation"
-      ],
-      "heroHeadline": [
-        {
-          "text": "Clean code,",
-          "accent": null
-        },
-        {
-          "text": "reliable systems",
-          "accent": true
-        },
-        {
-          "text": "built to ship",
-          "accent": null
-        }
-      ],
-      "heroSub": "B.Tech graduate building responsive web applications, interactive digital portfolios, REST APIs, and workflow automation with clean architecture and dependable execution.",
-      "heroImage": {
-        "url": "/images/hero-portrait.png",
-        "alt": "Gokul Maruthi"
-      },
-      "metrics": [
-        {
-          "label": "Qualification",
-          "value": "B.Tech",
-          "suffix": null
-        },
-        {
-          "label": "Primary Stack",
-          "value": "Full-Stack",
-          "suffix": null
-        },
-        {
-          "label": "Focus Areas",
-          "value": "Web + API",
-          "suffix": null
-        },
-        {
-          "label": "Studio",
-          "value": "Remote",
-          "suffix": null
-        }
-      ],
-      "clientsLabel": "Engineering Stack & Ecosystems",
-      "clients": [
-        "Next.js & React",
-        "TypeScript",
-        "Node.js & REST APIs",
-        "Tailwind CSS",
-        "Python Automation",
-        "Git & GitHub Actions"
-      ],
-      "toolsLabel": "Languages, Frameworks & Tools",
-      "tools": [
-        "TypeScript",
-        "JavaScript (ES6+)",
-        "React",
-        "Next.js",
-        "Node.js",
-        "Python",
-        "Tailwind CSS",
-        "Git & GitHub"
-      ],
-      "skillsLabel": "Software Engineering Skills",
-      "skills": [
-        "Frontend Architecture",
-        "REST API Design",
-        "Static Site Generation",
-        "Responsive UI Engineering",
-        "CI/CD & GitHub Pages",
-        "Workflow Automation"
-      ],
-      "workHeading": "Selected Builds — Web Apps, Systems & Engineering Templates.",
-      "workingHeading": "Structured engineering, clean code, and predictable shipping.",
-      "processSteps": [
-        {
-          "number": "01",
-          "title": "Architecture & Requirements",
-          "description": "Breaking product requirements into clear data schemas, user flows, and responsive component boundaries before coding."
-        },
-        {
-          "number": "02",
-          "title": "Clean Full-Stack Build",
-          "description": "Implementing type-safe interfaces, API integrations, and accessible layouts designed for speed and maintainability."
-        },
-        {
-          "number": "03",
-          "title": "QA, Performance & Deployment",
-          "description": "Verifying desktop, tablet, and mobile responsiveness alongside automated static builds and clean Git workflows."
-        }
-      ],
-      "facts": [
-        {
-          "label": "Qualification",
-          "value": "B.Tech",
-          "note": "Engineering graduate combining software fundamentals with creative digital execution."
-        },
-        {
-          "label": "Frontend",
-          "value": "React / Next",
-          "note": "Component-driven interfaces in TypeScript, React, Next.js, and Tailwind CSS."
-        },
-        {
-          "label": "Backend & Tools",
-          "value": "Node / Python",
-          "note": "REST integrations, data pipelines, automation scripts, and static CI/CD workflows."
-        },
-        {
-          "label": "Collaboration",
-          "value": "Remote",
-          "note": "kolagokulamaruthi@gmail.com · +91 9963416329 · Direct Git & sprint handoffs."
-        }
-      ],
-      "crossSellHeading": "Also create Motion Graphics, AI Videos, or Video Edits for brands.",
-      "crossSellButton": "Switch to Motion Graphics",
-      "targetPracticeKey": "mg",
-      "ctaEyebrow": "Work with Me · Software & Creative",
-      "ctaHeadline": [
-        {
-          "text": "Let's build",
-          "accent": null
-        },
-        {
-          "text": "fast software",
-          "accent": true
-        },
-        {
-          "text": "that ships clean",
-          "accent": null
-        }
-      ],
-      "ctaBody": "Available remotely for frontend builds, full-stack web applications, interactive portfolios, and technical collaborations.",
-      "ctaPoints": [
-        "Email: kolagokulamaruthi@gmail.com",
-        "Phone: +91 9963416329",
-        "GitHub & Remote Collaboration · IST"
-      ],
-      "ctaPrimary": "Call 9963416329",
-      "ctaSecondary": "See the builds",
-      "footerTagline": "Kola Gokul Maruthi · Software Engineer & B.Tech Graduate · Remote"
     }
   ],
   "projects": [
@@ -1010,56 +856,6 @@
       "videoSource": "direct",
       "videoUrl": "https://gokulmaruthiportfolio.my.canva.site/videoeditor/_assets/video/0c4bcd5e2a863b5cd725c603219580b0.mp4",
       "resolvedPoster": "https://gokulmaruthiportfolio.my.canva.site/videoeditor/_assets/video/0d93c3f7f23c10e3c6a41796d2e4aa11.jpg",
-      "featured": false
-    },
-    {
-      "id": "se-template-01",
-      "slug": "multi-practice-static-portfolio",
-      "title": "Multi-Practice Static Portfolio Engine",
-      "clientName": "Gokul Engineering (Template)",
-      "category": "Full-Stack / Frontend",
-      "practiceKey": "se",
-      "format": "long",
-      "year": 2026,
-      "duration": null,
-      "results": "100% Static Export",
-      "description": "Starter template: Next.js 14 + TypeScript portfolio featuring live CSS RGB theme morphing across 4 practices and serverless GitHub API CMS publishing. Edit or replace in /admin.",
-      "videoSource": "none",
-      "videoUrl": null,
-      "liveUrl": "https://lingamalluritesh.github.io/KOLA-GOKUL-MARUTHI/",
-      "repoUrl": "https://github.com/LingamalluRitesh/KOLA-GOKUL-MARUTHI",
-      "techStack": [
-        "Next.js",
-        "TypeScript",
-        "Tailwind CSS",
-        "GitHub Actions"
-      ],
-      "resolvedPoster": "/images/se-portfolio-arch.svg",
-      "featured": true
-    },
-    {
-      "id": "se-template-02",
-      "slug": "automated-workflow-api-starter",
-      "title": "Workflow Automation & REST API Starter",
-      "clientName": "Engineering Template",
-      "category": "Backend & Automation",
-      "practiceKey": "se",
-      "format": "long",
-      "year": 2026,
-      "duration": null,
-      "results": "CI/CD Ready",
-      "description": "Starter project slot for your web apps, REST APIs, database services, or automation scripts. Customize links, stack tags, and previews directly in /admin.",
-      "videoSource": "none",
-      "videoUrl": null,
-      "liveUrl": null,
-      "repoUrl": "https://github.com/LingamalluRitesh",
-      "techStack": [
-        "Python",
-        "Node.js",
-        "REST APIs",
-        "Git"
-      ],
-      "resolvedPoster": "/images/se-system-api.svg",
       "featured": false
     }
   ],
